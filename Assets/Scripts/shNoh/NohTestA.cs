@@ -12,6 +12,6 @@ public class NohTestA : MonoBehaviour
 
     private void TempPlayBGM(InputAction.CallbackContext ctx)
     {
-        TempAudioManager.Instance.RequestBGM(BGMType.Title);
+        
     }
 }
