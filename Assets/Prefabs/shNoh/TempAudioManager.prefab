@@ -138,7 +138,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7511736382746580741}
-  - component: {fileID: 5838463078273144559}
+  - component: {fileID: 4751914613359346656}
   m_Layer: 0
   m_Name: TempAudioManager
   m_TagString: Untagged
@@ -163,7 +163,7 @@ Transform:
   - {fileID: 773636092809944472}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5838463078273144559
+--- !u!114 &4751914613359346656
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -174,9 +174,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f31ea03f34fcedd4abd835133879bb02, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TempAudioManager
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
   _isDontDestroyOnLoad: 0
-  _sfxPlayer: {fileID: 4316696086196074520}
   _bgmPlayer: {fileID: 999337100712890871}
   _bgmList:
   - Type: 0
@@ -185,17 +184,18 @@ MonoBehaviour:
     Clip: {fileID: 8300000, guid: 2cebe5ef59f447d4d803665e3ecf1a2f, type: 3}
   - Type: 2
     Clip: {fileID: 8300000, guid: a38893aed5c7d49d6a05b91b06cb3297, type: 3}
+  _sfxPlayer: {fileID: 4316696086196074520}
   _UISFXList:
-  - Type: 0
+  - Type: 1
     Clip: {fileID: 8300000, guid: 98be117b5c5911a4a82451941a465877, type: 3}
   _interfaceSFXList: []
   _playerSFXList:
-  - Type: 200
+  - Type: 0
     Clip: {fileID: 8300000, guid: 58a5d36d6b134014ea5623d9802082e2, type: 3}
-  - Type: 201
+  - Type: 1
     Clip: {fileID: 8300000, guid: c266e86e5ec11e344bf66dede26cbc46, type: 3}
   _monsterSFXList:
-  - Type: 400
+  - Type: 0
     Clip: {fileID: 8300000, guid: 5174415e9879415498f7b0dd794d19c5, type: 3}
 --- !u!1 &4034662218734142116
 GameObject:

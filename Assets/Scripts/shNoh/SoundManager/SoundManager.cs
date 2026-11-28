@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem; // 삭제
 
 public class SoundManager : SingletonBehaviour<SoundManager>
 {
-    [SerializeField] private AudioSource _sfxPlayer;
     [SerializeField] private AudioSource _bgmPlayer;
     [SerializeField] private List<BGMData> _bgmList;
+    [SerializeField] private AudioSource _sfxPlayer;
     [SerializeField] private List<UISFXData> _UISFXList;
     [SerializeField] private List<InterfaceSFXData> _interfaceSFXList;
     [SerializeField] private List<PlayerSFXData> _playerSFXList;
