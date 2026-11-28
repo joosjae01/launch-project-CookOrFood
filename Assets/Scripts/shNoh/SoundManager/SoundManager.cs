@@ -27,8 +27,8 @@ public class SoundManager : SingletonBehaviour<SoundManager>
 
     private void CacheComponents()
     {
-        _bgmPlayer = GetComponent<AudioSource>();
-        _sfxPlayer = GetComponent<AudioSource>();
+        _bgmPlayer = GetComponentInChildren<AudioSource>();
+        _sfxPlayer = GetComponentInChildren<AudioSource>();
     }
 
     private void InitArray() // List와 Dict 초기화

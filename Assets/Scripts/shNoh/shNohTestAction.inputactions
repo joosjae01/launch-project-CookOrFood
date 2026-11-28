@@ -7,9 +7,72 @@
             "id": "a1ddd114-1356-4b4e-8b89-90bc7044eb01",
             "actions": [
                 {
-                    "name": "TestA",
+                    "name": "TestQ",
                     "type": "Button",
                     "id": "69e0a1bb-4f61-4add-926c-18baddf54c15",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "TestW",
+                    "type": "Button",
+                    "id": "e7f41568-4c1d-4980-90f5-62e8254fdb6d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "TestE",
+                    "type": "Button",
+                    "id": "494a229d-fc3a-433e-acc8-68c94a5149ec",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "TestR",
+                    "type": "Button",
+                    "id": "6aa7abe7-d1bb-46b5-892e-cb890a1eab59",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "TestA",
+                    "type": "Button",
+                    "id": "4637b2da-fec4-4e48-ac27-181a7d198c6c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "TestS",
+                    "type": "Button",
+                    "id": "f8a3f275-9554-435a-9f1e-d67e2224a278",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "TestD",
+                    "type": "Button",
+                    "id": "6f59d8b5-2527-4a46-855e-f251bcce62e4",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "TestF",
+                    "type": "Button",
+                    "id": "21314e06-ba53-4cb8-8c96-ab1a6c121d53",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -20,11 +83,88 @@
                 {
                     "name": "",
                     "id": "70add688-fdb9-4016-810c-fcdd4d9bce00",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";NohTest",
+                    "action": "TestQ",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "13a757c4-c5a9-42d1-b54e-17e1ba183776",
+                    "path": "<Keyboard>/w",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";NohTest",
+                    "action": "TestW",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7e13646f-26fd-4057-bfa0-bb81da79f4b8",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";NohTest",
+                    "action": "TestE",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "804de242-b10c-4d32-8577-e8e54ae477f9",
                     "path": "<Keyboard>/r",
                     "interactions": "",
                     "processors": "",
                     "groups": ";NohTest",
+                    "action": "TestR",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "11f2a43c-f8bb-4ef0-b6bc-d4d1c79752bf",
+                    "path": "<Keyboard>/a",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";NohTest",
                     "action": "TestA",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "74f9ff76-27f7-4723-83a1-5ddab42efc32",
+                    "path": "<Keyboard>/s",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";NohTest",
+                    "action": "TestS",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4ed4768d-cd16-4142-afbb-d7d9fc35633f",
+                    "path": "<Keyboard>/d",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";NohTest",
+                    "action": "TestD",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4c84f88f-0c5b-432d-850f-96a26e7ede49",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";NohTest",
+                    "action": "TestF",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
