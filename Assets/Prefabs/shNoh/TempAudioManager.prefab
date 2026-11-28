@@ -185,12 +185,17 @@ MonoBehaviour:
     Clip: {fileID: 8300000, guid: 2cebe5ef59f447d4d803665e3ecf1a2f, type: 3}
   - Type: 2
     Clip: {fileID: 8300000, guid: a38893aed5c7d49d6a05b91b06cb3297, type: 3}
-  _sfxList:
+  _UISFXList:
   - Type: 0
+    Clip: {fileID: 8300000, guid: 98be117b5c5911a4a82451941a465877, type: 3}
+  _interfaceSFXList: []
+  _playerSFXList:
+  - Type: 200
     Clip: {fileID: 8300000, guid: 58a5d36d6b134014ea5623d9802082e2, type: 3}
-  - Type: 1
+  - Type: 201
     Clip: {fileID: 8300000, guid: c266e86e5ec11e344bf66dede26cbc46, type: 3}
-  - Type: 2
+  _monsterSFXList:
+  - Type: 400
     Clip: {fileID: 8300000, guid: 5174415e9879415498f7b0dd794d19c5, type: 3}
 --- !u!1 &4034662218734142116
 GameObject:
