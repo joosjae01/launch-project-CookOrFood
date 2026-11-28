@@ -4,26 +4,24 @@ using UnityEngine.InputSystem; // 삭제
 
 public class TempAudioManager : SingletonBehaviour<TempAudioManager>
 {
-    [SerializeField] private AudioSource _sfxPrefab; // 효과음 재생 프리팹
-    [SerializeField] private AudioSource _bgmPrefab; // 배경음 재생 프리팹
+    [SerializeField] private AudioSource _sfxPlayer;
+    [SerializeField] private AudioSource _bgmPlayer;
     [SerializeField] private List<BGMData> _bgmList;
     [SerializeField] private List<SFXData> _sfxList;
     
     private Dictionary<SFXType, AudioClip> _sfxDict;
     private Dictionary<BGMType, AudioClip> _bgmDict;
-    private AudioSource _sfxPlayer;
-    private AudioSource _bgmPlayer;
 
     private void Awake()
     {
-        InitFields();
+        InitArray();
         SetAudioDict();
         SetSingleton();
     }
 
     private void OnEnable()
     {
-        InitPlayerInstance();
+        
     }
 
     private void Start()
@@ -38,11 +36,9 @@ public class TempAudioManager : SingletonBehaviour<TempAudioManager>
 
     private void InitPlayerInstance() // 각 오디오 재생자 생성
     {
-        _sfxPlayer = Instantiate(_sfxPrefab, transform);
-        _bgmPlayer = Instantiate(_bgmPrefab, transform);
     }
 
-    private void InitFields() // List와 Dict 초기화
+    private void InitArray() // List와 Dict 초기화
     {
         _bgmList = new();
         _sfxList = new();
