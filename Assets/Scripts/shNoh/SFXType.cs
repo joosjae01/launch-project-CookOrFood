@@ -2,7 +2,13 @@ using UnityEngine;
 
 public enum SFXType
 {
-    PlayerHit,
+    // 0 ~ 99 : UI 효과음
+    
+    
+    // 200 ~ 299 : 플레이어 효과음
+    PlayerHit = 200,
     PlayerThrowWeapon,
-    MonsterHit
+    
+    // 400 ~ : 몬스터 효과음
+    MonsterHit = 400,
 }
