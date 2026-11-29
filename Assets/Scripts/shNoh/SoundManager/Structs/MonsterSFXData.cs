@@ -1,6 +1,7 @@
+using System;
 using UnityEngine;
 
-[System.Serializable]
+[Serializable]
 public struct MonsterSFXData
 {
     public MonsterSFXType Type;

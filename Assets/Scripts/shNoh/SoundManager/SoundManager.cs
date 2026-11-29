@@ -6,16 +6,18 @@ public class SoundManager : SingletonBehaviour<SoundManager>
     [SerializeField] private AudioSource _bgmPlayer;
     [SerializeField] private List<BGMData> _bgmList;
     [SerializeField] private AudioSource _sfxPlayer;
-    [SerializeField] private List<UISFXData> _UISFXList;
+    [SerializeField] private List<UISFXData> _uiSFXList;
     [SerializeField] private List<InterfaceSFXData> _interfaceSFXList;
     [SerializeField] private List<PlayerSFXData> _playerSFXList;
+    [SerializeField] private List<AttackSFXData> _attackSFXList;
     [SerializeField] private List<MonsterSFXData> _monsterSFXList;
     
-    private Dictionary<UISFXType, AudioClip> _UISFXDict;
+    private Dictionary<BGMType, AudioClip> _bgmDict;
+    private Dictionary<UISFXType, AudioClip> _uiSFXDict;
     private Dictionary<InterfaceSFXType, AudioClip> _interfaceSFXDict;
     private Dictionary<PlayerSFXType, AudioClip> _playerSFXDict;
+    private Dictionary<AttackSFXType, AudioClip> _attackSFXDict;
     private Dictionary<MonsterSFXType, AudioClip> _monsterSFXDict;
-    private Dictionary<BGMType, AudioClip> _bgmDict;
 
     private void Awake()
     {
@@ -26,7 +28,7 @@ public class SoundManager : SingletonBehaviour<SoundManager>
 
     private void InitArray() // List와 Dict 초기화
     {
-        _UISFXDict = new ();
+        _uiSFXDict = new ();
         _interfaceSFXDict = new ();
         _playerSFXDict = new ();
         _monsterSFXDict = new ();
@@ -35,9 +37,14 @@ public class SoundManager : SingletonBehaviour<SoundManager>
 
     private void SetAudioDict() // List를 순회하며 Dict를 채움
     {
-        foreach (UISFXData sfx in _UISFXList)
+        foreach (BGMData bgm in _bgmList)
         {
-            _UISFXDict.Add(sfx.Type, sfx.Clip);
+            _bgmDict.Add(bgm.Type, bgm.Clip);
+        }
+        
+        foreach (UISFXData sfx in _uiSFXList)
+        {
+            _uiSFXDict.Add(sfx.Type, sfx.Clip);
         }
 
         foreach (InterfaceSFXData sfx in _interfaceSFXList)
@@ -54,17 +61,28 @@ public class SoundManager : SingletonBehaviour<SoundManager>
         {
             _monsterSFXDict.Add(sfx.Type, sfx.Clip);
         }
-        
-        foreach (BGMData bgm in _bgmList)
+
+        foreach (AttackSFXData sfx in _attackSFXList)
         {
-            _bgmDict.Add(bgm.Type, bgm.Clip);
+            _attackSFXDict.Add(sfx.Type, sfx.Clip);
         }
+    }
+    // 배경음 요청 메서드 -----------------------------------------------------
+    public void RequestBGM(BGMType bgmType)
+    {
+        _bgmPlayer.clip = _bgmDict[bgmType];
+        _bgmPlayer.Play();
+    }
+
+    public void SetBgmVolume(float volume)
+    {
+        _bgmPlayer.volume = volume;
     }
 
     // 효과음 요청 메서드 --------------------------------------------------
     public void RequestUISFX(UISFXType sfxType) // UI
     {
-        _sfxPlayer.PlayOneShot(_UISFXDict[sfxType]);
+        _sfxPlayer.PlayOneShot(_uiSFXDict[sfxType]);
     }
 
     public void RequestInterfaceSFX(InterfaceSFXType sfxType) // 인터페이스
@@ -77,15 +95,19 @@ public class SoundManager : SingletonBehaviour<SoundManager>
         _sfxPlayer.PlayOneShot(_playerSFXDict[sfxType]);
     }
 
+    public void RequestAttackSFX(AttackSFXType sfxType)
+    {
+        _sfxPlayer.PlayOneShot(_attackSFXDict[sfxType]);
+    }
+
     public void RequestMonsterSFX(MonsterSFXType sfxType) // 몬스터
     {
         _sfxPlayer.PlayOneShot(_monsterSFXDict[sfxType]);
     }
-
-    // 배경음 요청 메서드 -----------------------------------------------------
-    public void RequestBGM(BGMType bgmType)
+    
+    public void SetSFXVolume(float volume)
     {
-        _bgmPlayer.clip = _bgmDict[bgmType];
-        _bgmPlayer.Play();
+        _sfxPlayer.volume = volume;
     }
+    
 }
