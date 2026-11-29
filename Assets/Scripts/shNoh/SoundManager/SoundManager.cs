@@ -20,15 +20,8 @@ public class SoundManager : SingletonBehaviour<SoundManager>
     private void Awake()
     {
         InitArray();
-        CacheComponents();
         SetAudioDict();
         SetSingleton();
-    }
-
-    private void CacheComponents()
-    {
-        _bgmPlayer = GetComponentInChildren<AudioSource>();
-        _sfxPlayer = GetComponentInChildren<AudioSource>();
     }
 
     private void InitArray() // List와 Dict 초기화
