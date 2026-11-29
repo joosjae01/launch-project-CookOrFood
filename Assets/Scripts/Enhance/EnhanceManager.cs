@@ -5,10 +5,11 @@ using UnityEngine;
 
 public class EnhanceManager : SingletonBehaviour<EnhanceManager>
 {
-    [SerializeField] private List<EnhanceBase> _currentEnhace = new();
-    [SerializeField] private List<EnhanceBase> _totalEnhance = new();
-    [SerializeField] private EnhanceController _enhanceController;
+    [SerializeField] private List<EnhanceBase> _currentEnhace;
+    [SerializeField] private List<EnhanceBase> _totalEnhance;
     [SerializeField] private List<EnhanceBase> _basicLogic;
+    [SerializeField] private EnhanceController _enhanceController;
+    
 
     private void Awake() => SetSingleton();
     private void Start() => Init();
