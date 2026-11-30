@@ -15,20 +15,17 @@ public sealed class DotAttackLogic : AttackLogicEnhance
     [SerializeField] private float _interval;
 
     [Header("대미지 종류")]
-    [SerializeField] private DamageType _damageType;
-
-    private WaitForSeconds _waitForInterval;
+    [SerializeField] private DamageTypeSO _damageType;
 
     public override void Attack(IDamageable damageable, WeaponData weaponData)
     {
         CheckHashSet(weaponData);
         if (weaponData.CurrentTargets[_damageType].Contains(damageable)) return;
-        weaponData.GetComponent<MonoBehaviour>().StartCoroutine(DotRoutine(damageable, weaponData));
+        weaponData.StartCoroutine(DotRoutine(damageable, weaponData));
     }
 
     private IEnumerator DotRoutine(IDamageable target, WeaponData weaponData)
     {
-        _waitForInterval = new WaitForSeconds(_interval);
         weaponData.CurrentTargets[_damageType].Add(target);
 
         float elapsed = 0;
@@ -36,7 +33,7 @@ public sealed class DotAttackLogic : AttackLogicEnhance
         while (elapsed < _duration)
         {
             target.TakeDamage(_damageRate * weaponData.AttackValue);
-            yield return _waitForInterval;
+            yield return WaitCache.GetWait(_interval);
             elapsed += _interval;
         }
 

@@ -23,7 +23,7 @@ public class WeaponData : MonoBehaviour
     public UnityEvent<Transform, bool> OnFired;
 
     [Header("현재 공격하고 있는 적들")]
-    [SerializeReference] public Dictionary<DamageType, HashSet<IDamageable>> CurrentTargets = new();
+    [SerializeReference] public Dictionary<DamageTypeSO, HashSet<IDamageable>> CurrentTargets = new();
 
     [Header("현재 메인 타겟")]
     [SerializeField] public MonsterBase CurrentTarget;
