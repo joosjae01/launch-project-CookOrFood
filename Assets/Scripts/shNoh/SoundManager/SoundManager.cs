@@ -75,7 +75,7 @@ public class SoundManager : SingletonBehaviour<SoundManager>
         _bgmPlayer.Play();
     }
 
-    public void SetBgmVolume(float volume)
+    public void SetBGMVolume(float volume)
     {
         _bgmPlayer.volume = volume;
     }
@@ -105,25 +105,15 @@ public class SoundManager : SingletonBehaviour<SoundManager>
     {
         _sfxPlayer.PlayOneShot(_monsterSFXDict[sfxType]);
     }
-
-    public void SetBGMVolume(float volume)
-    {
-        _bgmPlayer.volume = volume;
-    }
     
     public void SetSFXVolume(float volume)
     {
         _sfxPlayer.volume = volume;
     }
 
-    public void SetBGMMute(bool state)
+    public void SetMute(bool state)
     {
         _bgmPlayer.mute = state;
-    }
-
-    public void SetSFXMute(bool state)
-    {
         _sfxPlayer.mute = state;
     }
-    
 }
