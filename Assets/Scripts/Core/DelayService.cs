@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class DelayService
+public class DelayService : IDelayService
 {
     private MonoBehaviour _runner;
 
