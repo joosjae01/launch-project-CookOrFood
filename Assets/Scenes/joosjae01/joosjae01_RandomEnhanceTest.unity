@@ -527,10 +527,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RouletteController
   _cursor: {fileID: 1558823368}
-  _items: []
+  _items:
+  - {fileID: 1016140909}
+  - {fileID: 1369863599}
+  - {fileID: 863990722}
+  - {fileID: 87527897}
+  - {fileID: 310203714}
+  - {fileID: 944052259}
   _startButton: {fileID: 1691605811}
-  _minTorque: 30
-  _maxTorque: 50
+  _minTorque: 1000
+  _maxTorque: 2000
   _rigidBody: {fileID: 1339789780}
 --- !u!1 &748624296
 GameObject:
