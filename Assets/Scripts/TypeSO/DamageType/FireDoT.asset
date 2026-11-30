@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00aaf9e50ea772b43a0a99d5bcaaa603, type: 3}
   m_Name: FireDoT
   m_EditorClassIdentifier: Assembly-CSharp::DamageTypeSO
+  _desc: "\uD654\uC5FC \uD53C\uD574\uB97C \uC785\uD78C\uB2E4"

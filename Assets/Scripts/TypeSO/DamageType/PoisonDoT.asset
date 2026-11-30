@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00aaf9e50ea772b43a0a99d5bcaaa603, type: 3}
   m_Name: PoisonDoT
   m_EditorClassIdentifier: Assembly-CSharp::DamageTypeSO
+  _desc: "\uB3C5 \uD53C\uD574\uB97C \uC785\uD78C\uB2E4"
