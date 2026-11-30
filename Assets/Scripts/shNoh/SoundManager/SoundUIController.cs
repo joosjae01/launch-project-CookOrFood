@@ -1,10 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.Audio;
 
 public class SoundUIController : MonoBehaviour
 {
-    [SerializeField] private AudioMixer _audioMixer;
     
     [SerializeField] private Slider _bgmSlider;
     [SerializeField] private Slider _sfxSlider;
@@ -31,5 +29,10 @@ public class SoundUIController : MonoBehaviour
     {
         // 로그 연산 값 전달
         _audioMixer.SetFloat("SFX", Mathf.Log10(volume) * 20);
+    }
+
+    public void SetMute()
+    {
+        
     }
 }
