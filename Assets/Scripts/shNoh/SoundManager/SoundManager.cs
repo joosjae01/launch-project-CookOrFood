@@ -28,11 +28,12 @@ public class SoundManager : SingletonBehaviour<SoundManager>
 
     private void InitArray() // List와 Dict 초기화
     {
+        _bgmDict = new ();
         _uiSFXDict = new ();
         _interfaceSFXDict = new ();
         _playerSFXDict = new ();
+        _attackSFXDict = new();
         _monsterSFXDict = new ();
-        _bgmDict = new ();
     }
 
     private void SetAudioDict() // List를 순회하며 Dict를 채움

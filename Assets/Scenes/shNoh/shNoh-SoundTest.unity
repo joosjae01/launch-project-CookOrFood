@@ -270,7 +270,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 80.8}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1065043243
@@ -317,13 +317,25 @@ MonoBehaviour:
   m_FillRect: {fileID: 2004392433}
   m_HandleRect: {fileID: 1353469081}
   m_Direction: 0
-  m_MinValue: 0
+  m_MinValue: 0.0001
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1879962416}
+        m_TargetAssemblyTypeName: SoundUIController, Assembly-CSharp
+        m_MethodName: SetBgmVolme
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1116200634
 GameObject:
   m_ObjectHideFlags: 0
@@ -651,13 +663,25 @@ MonoBehaviour:
   m_FillRect: {fileID: 2049657336}
   m_HandleRect: {fileID: 1670939416}
   m_Direction: 0
-  m_MinValue: 0
+  m_MinValue: 0.0001
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1879962416}
+        m_TargetAssemblyTypeName: SoundUIController, Assembly-CSharp
+        m_MethodName: SetSFXVolme
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1353469080
 GameObject:
   m_ObjectHideFlags: 0
@@ -948,6 +972,7 @@ GameObject:
   - component: {fileID: 1879962414}
   - component: {fileID: 1879962413}
   - component: {fileID: 1879962412}
+  - component: {fileID: 1879962416}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1030,8 +1055,8 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1335485942}
   - {fileID: 1065043242}
+  - {fileID: 1335485942}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1039,6 +1064,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1879962416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1879962411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3e980d7447a6ba45b7ffd5c63c0b10e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundUIController
+  _audioMixer: {fileID: 24100000, guid: e9c73a7d531d84945bcdfd48126cb7ea, type: 2}
+  _bgmSlider: {fileID: 1065043243}
+  _sfxSlider: {fileID: 1335485943}
 --- !u!1 &1966964247
 GameObject:
   m_ObjectHideFlags: 0
@@ -1328,18 +1368,50 @@ PrefabInstance:
       propertyPath: Loop
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 999337100712890871, guid: 1d89e371ee0dc644b847bc577b508da4, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: 4349692252838179678, guid: e9c73a7d531d84945bcdfd48126cb7ea, type: 2}
     - target: {fileID: 3821200311213875309, guid: 1d89e371ee0dc644b847bc577b508da4, type: 3}
       propertyPath: m_Name
       value: TempAudioManager
       objectReference: {fileID: 0}
+    - target: {fileID: 4316696086196074520, guid: 1d89e371ee0dc644b847bc577b508da4, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: 6185636994644775078, guid: e9c73a7d531d84945bcdfd48126cb7ea, type: 2}
     - target: {fileID: 4751914613359346656, guid: 1d89e371ee0dc644b847bc577b508da4, type: 3}
       propertyPath: _uiSFXList.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4751914613359346656, guid: 1d89e371ee0dc644b847bc577b508da4, type: 3}
+      propertyPath: _attackSFXList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4751914613359346656, guid: 1d89e371ee0dc644b847bc577b508da4, type: 3}
+      propertyPath: _interfaceSFXList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4751914613359346656, guid: 1d89e371ee0dc644b847bc577b508da4, type: 3}
       propertyPath: _uiSFXList.Array.data[0].Clip
       value: 
-      objectReference: {fileID: 8300000, guid: 98be117b5c5911a4a82451941a465877, type: 3}
+      objectReference: {fileID: 8300000, guid: f483f2d8b08a31c4081deb797b0997c3, type: 3}
+    - target: {fileID: 4751914613359346656, guid: 1d89e371ee0dc644b847bc577b508da4, type: 3}
+      propertyPath: _uiSFXList.Array.data[0].Type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4751914613359346656, guid: 1d89e371ee0dc644b847bc577b508da4, type: 3}
+      propertyPath: _attackSFXList.Array.data[0].Clip
+      value: 
+      objectReference: {fileID: 8300000, guid: f1cb5d83282f2904a85f73111d068616, type: 3}
+    - target: {fileID: 4751914613359346656, guid: 1d89e371ee0dc644b847bc577b508da4, type: 3}
+      propertyPath: _attackSFXList.Array.data[0].Type
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4751914613359346656, guid: 1d89e371ee0dc644b847bc577b508da4, type: 3}
+      propertyPath: _interfaceSFXList.Array.data[0].Clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 1d494028c43c62f4a840034270c44188, type: 3}
     - target: {fileID: 7511736382746580741, guid: 1d89e371ee0dc644b847bc577b508da4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 16.96319
