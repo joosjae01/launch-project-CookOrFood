@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 87527898}
   - component: {fileID: 87527900}
   - component: {fileID: 87527899}
+  - component: {fileID: 87527901}
   m_Layer: 5
   m_Name: '[I] 4th'
   m_TagString: Untagged
@@ -176,7 +177,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 3c938afc5b64c084b96ff555eac8faaf, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -194,6 +195,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 87527897}
   m_CullTransparentMesh: 1
+--- !u!114 &87527901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 87527897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 877f602fec1f36a48948aabb27c39eea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RouletteNode
+  _default: {fileID: 21300000, guid: 3c938afc5b64c084b96ff555eac8faaf, type: 3}
+  _icon: {fileID: 87527899}
+  _amount: 40
 --- !u!1 &240821944
 GameObject:
   m_ObjectHideFlags: 0
@@ -258,6 +274,7 @@ GameObject:
   - component: {fileID: 310203715}
   - component: {fileID: 310203717}
   - component: {fileID: 310203716}
+  - component: {fileID: 310203718}
   m_Layer: 5
   m_Name: '[I] 5th'
   m_TagString: Untagged
@@ -304,7 +321,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 3c938afc5b64c084b96ff555eac8faaf, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -322,6 +339,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 310203714}
   m_CullTransparentMesh: 1
+--- !u!114 &310203718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 310203714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 877f602fec1f36a48948aabb27c39eea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RouletteNode
+  _default: {fileID: 21300000, guid: 3c938afc5b64c084b96ff555eac8faaf, type: 3}
+  _icon: {fileID: 310203716}
+  _amount: 40
 --- !u!1 &337915801
 GameObject:
   m_ObjectHideFlags: 0
@@ -332,7 +364,7 @@ GameObject:
   m_Component:
   - component: {fileID: 337915802}
   m_Layer: 5
-  m_Name: Images
+  m_Name: RouletteNodes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -528,15 +560,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RouletteController
   _cursor: {fileID: 1558823368}
   _items:
-  - {fileID: 1016140909}
-  - {fileID: 1369863599}
-  - {fileID: 863990722}
-  - {fileID: 87527897}
-  - {fileID: 310203714}
-  - {fileID: 944052259}
+  - {fileID: 1016140913}
+  - {fileID: 1369863603}
+  - {fileID: 863990726}
+  - {fileID: 87527901}
+  - {fileID: 310203718}
+  - {fileID: 944052263}
   _startButton: {fileID: 1691605811}
   _minTorque: 1000
   _maxTorque: 2000
+  _count: 3
   _rigidBody: {fileID: 1339789780}
 --- !u!1 &748624296
 GameObject:
@@ -698,6 +731,7 @@ GameObject:
   - component: {fileID: 863990723}
   - component: {fileID: 863990725}
   - component: {fileID: 863990724}
+  - component: {fileID: 863990726}
   m_Layer: 5
   m_Name: '[I] 3rd'
   m_TagString: Untagged
@@ -744,7 +778,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 3c938afc5b64c084b96ff555eac8faaf, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -762,6 +796,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 863990722}
   m_CullTransparentMesh: 1
+--- !u!114 &863990726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 863990722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 877f602fec1f36a48948aabb27c39eea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RouletteNode
+  _default: {fileID: 21300000, guid: 3c938afc5b64c084b96ff555eac8faaf, type: 3}
+  _icon: {fileID: 863990724}
+  _amount: 40
 --- !u!1 &898679871
 GameObject:
   m_ObjectHideFlags: 0
@@ -865,6 +914,7 @@ GameObject:
   - component: {fileID: 944052260}
   - component: {fileID: 944052262}
   - component: {fileID: 944052261}
+  - component: {fileID: 944052263}
   m_Layer: 5
   m_Name: '[I] 6th'
   m_TagString: Untagged
@@ -911,7 +961,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 3c938afc5b64c084b96ff555eac8faaf, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -929,6 +979,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 944052259}
   m_CullTransparentMesh: 1
+--- !u!114 &944052263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 944052259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 877f602fec1f36a48948aabb27c39eea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RouletteNode
+  _default: {fileID: 21300000, guid: 3c938afc5b64c084b96ff555eac8faaf, type: 3}
+  _icon: {fileID: 944052261}
+  _amount: 40
 --- !u!1 &1016140909
 GameObject:
   m_ObjectHideFlags: 0
@@ -940,6 +1005,7 @@ GameObject:
   - component: {fileID: 1016140910}
   - component: {fileID: 1016140912}
   - component: {fileID: 1016140911}
+  - component: {fileID: 1016140913}
   m_Layer: 5
   m_Name: '[I] 1st'
   m_TagString: Untagged
@@ -986,7 +1052,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 3c938afc5b64c084b96ff555eac8faaf, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1004,6 +1070,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1016140909}
   m_CullTransparentMesh: 1
+--- !u!114 &1016140913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1016140909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 877f602fec1f36a48948aabb27c39eea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RouletteNode
+  _default: {fileID: 21300000, guid: 3c938afc5b64c084b96ff555eac8faaf, type: 3}
+  _icon: {fileID: 1016140911}
+  _amount: 40
 --- !u!1 &1312653258
 GameObject:
   m_ObjectHideFlags: 0
@@ -1176,6 +1257,7 @@ GameObject:
   - component: {fileID: 1369863600}
   - component: {fileID: 1369863602}
   - component: {fileID: 1369863601}
+  - component: {fileID: 1369863603}
   m_Layer: 5
   m_Name: '[I] 2nd'
   m_TagString: Untagged
@@ -1222,7 +1304,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 3c938afc5b64c084b96ff555eac8faaf, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1240,6 +1322,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1369863599}
   m_CullTransparentMesh: 1
+--- !u!114 &1369863603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1369863599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 877f602fec1f36a48948aabb27c39eea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RouletteNode
+  _default: {fileID: 21300000, guid: 3c938afc5b64c084b96ff555eac8faaf, type: 3}
+  _icon: {fileID: 1369863601}
+  _amount: 40
 --- !u!1 &1485901953
 GameObject:
   m_ObjectHideFlags: 0
