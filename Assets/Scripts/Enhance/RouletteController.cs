@@ -11,7 +11,6 @@ public class RouletteController : MonoBehaviour
 
     [SerializeField] private float _minTorque;
     [SerializeField] private float _maxTorque;
-    [SerializeField] private int _count;
 
     [SerializeField] private Rigidbody2D _rigidBody;
 
@@ -25,6 +24,8 @@ public class RouletteController : MonoBehaviour
 
     private void Set()
     {
+        int count = Random.Range(3, 6);
+
         for (int i = _items.Count; i > 0; i--)
         {
             int index = Random.Range(0, i);
@@ -32,7 +33,7 @@ public class RouletteController : MonoBehaviour
             (_items[i - 1], _items[index]) = (_items[index], _items[i - 1]);
         }
 
-        for(int i = 0; i < _count; i++)
+        for(int i = 0; i < count; i++)
         {
             _items[i].SetEnhance();
         }

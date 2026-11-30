@@ -8,10 +8,6 @@ public class RouletteNode : MonoBehaviour
     [SerializeField] private float _amount;
 
     private EnhanceBase _enhance;
-    private void OnEnable()
-    {
-        _icon.sprite = _default;
-    }
 
     public void SetEnhance()
     {
@@ -37,5 +33,6 @@ public class RouletteNode : MonoBehaviour
     private void OnDisable()
     {
         _enhance = null;
+        _icon.sprite = _default;
     }
 }
