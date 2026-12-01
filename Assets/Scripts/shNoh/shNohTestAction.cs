@@ -93,9 +93,72 @@ public partial class @ShNohTestAction: IInputActionCollection2, IDisposable
             ""id"": ""a1ddd114-1356-4b4e-8b89-90bc7044eb01"",
             ""actions"": [
                 {
-                    ""name"": ""TestA"",
+                    ""name"": ""TestQ"",
                     ""type"": ""Button"",
                     ""id"": ""69e0a1bb-4f61-4add-926c-18baddf54c15"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""TestW"",
+                    ""type"": ""Button"",
+                    ""id"": ""e7f41568-4c1d-4980-90f5-62e8254fdb6d"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""TestE"",
+                    ""type"": ""Button"",
+                    ""id"": ""494a229d-fc3a-433e-acc8-68c94a5149ec"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""TestR"",
+                    ""type"": ""Button"",
+                    ""id"": ""6aa7abe7-d1bb-46b5-892e-cb890a1eab59"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""TestA"",
+                    ""type"": ""Button"",
+                    ""id"": ""4637b2da-fec4-4e48-ac27-181a7d198c6c"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""TestS"",
+                    ""type"": ""Button"",
+                    ""id"": ""f8a3f275-9554-435a-9f1e-d67e2224a278"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""TestD"",
+                    ""type"": ""Button"",
+                    ""id"": ""6f59d8b5-2527-4a46-855e-f251bcce62e4"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""TestF"",
+                    ""type"": ""Button"",
+                    ""id"": ""21314e06-ba53-4cb8-8c96-ab1a6c121d53"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -106,11 +169,88 @@ public partial class @ShNohTestAction: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""70add688-fdb9-4016-810c-fcdd4d9bce00"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";NohTest"",
+                    ""action"": ""TestQ"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""13a757c4-c5a9-42d1-b54e-17e1ba183776"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";NohTest"",
+                    ""action"": ""TestW"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7e13646f-26fd-4057-bfa0-bb81da79f4b8"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";NohTest"",
+                    ""action"": ""TestE"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""804de242-b10c-4d32-8577-e8e54ae477f9"",
                     ""path"": ""<Keyboard>/r"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";NohTest"",
+                    ""action"": ""TestR"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""11f2a43c-f8bb-4ef0-b6bc-d4d1c79752bf"",
+                    ""path"": ""<Keyboard>/a"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";NohTest"",
                     ""action"": ""TestA"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""74f9ff76-27f7-4723-83a1-5ddab42efc32"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";NohTest"",
+                    ""action"": ""TestS"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4ed4768d-cd16-4142-afbb-d7d9fc35633f"",
+                    ""path"": ""<Keyboard>/d"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";NohTest"",
+                    ""action"": ""TestD"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4c84f88f-0c5b-432d-850f-96a26e7ede49"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";NohTest"",
+                    ""action"": ""TestF"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -127,7 +267,14 @@ public partial class @ShNohTestAction: IInputActionCollection2, IDisposable
 }");
         // NohTest
         m_NohTest = asset.FindActionMap("NohTest", throwIfNotFound: true);
+        m_NohTest_TestQ = m_NohTest.FindAction("TestQ", throwIfNotFound: true);
+        m_NohTest_TestW = m_NohTest.FindAction("TestW", throwIfNotFound: true);
+        m_NohTest_TestE = m_NohTest.FindAction("TestE", throwIfNotFound: true);
+        m_NohTest_TestR = m_NohTest.FindAction("TestR", throwIfNotFound: true);
         m_NohTest_TestA = m_NohTest.FindAction("TestA", throwIfNotFound: true);
+        m_NohTest_TestS = m_NohTest.FindAction("TestS", throwIfNotFound: true);
+        m_NohTest_TestD = m_NohTest.FindAction("TestD", throwIfNotFound: true);
+        m_NohTest_TestF = m_NohTest.FindAction("TestF", throwIfNotFound: true);
     }
 
     ~@ShNohTestAction()
@@ -208,7 +355,14 @@ public partial class @ShNohTestAction: IInputActionCollection2, IDisposable
     // NohTest
     private readonly InputActionMap m_NohTest;
     private List<INohTestActions> m_NohTestActionsCallbackInterfaces = new List<INohTestActions>();
+    private readonly InputAction m_NohTest_TestQ;
+    private readonly InputAction m_NohTest_TestW;
+    private readonly InputAction m_NohTest_TestE;
+    private readonly InputAction m_NohTest_TestR;
     private readonly InputAction m_NohTest_TestA;
+    private readonly InputAction m_NohTest_TestS;
+    private readonly InputAction m_NohTest_TestD;
+    private readonly InputAction m_NohTest_TestF;
     /// <summary>
     /// Provides access to input actions defined in input action map "NohTest".
     /// </summary>
@@ -221,9 +375,37 @@ public partial class @ShNohTestAction: IInputActionCollection2, IDisposable
         /// </summary>
         public NohTestActions(@ShNohTestAction wrapper) { m_Wrapper = wrapper; }
         /// <summary>
+        /// Provides access to the underlying input action "NohTest/TestQ".
+        /// </summary>
+        public InputAction @TestQ => m_Wrapper.m_NohTest_TestQ;
+        /// <summary>
+        /// Provides access to the underlying input action "NohTest/TestW".
+        /// </summary>
+        public InputAction @TestW => m_Wrapper.m_NohTest_TestW;
+        /// <summary>
+        /// Provides access to the underlying input action "NohTest/TestE".
+        /// </summary>
+        public InputAction @TestE => m_Wrapper.m_NohTest_TestE;
+        /// <summary>
+        /// Provides access to the underlying input action "NohTest/TestR".
+        /// </summary>
+        public InputAction @TestR => m_Wrapper.m_NohTest_TestR;
+        /// <summary>
         /// Provides access to the underlying input action "NohTest/TestA".
         /// </summary>
         public InputAction @TestA => m_Wrapper.m_NohTest_TestA;
+        /// <summary>
+        /// Provides access to the underlying input action "NohTest/TestS".
+        /// </summary>
+        public InputAction @TestS => m_Wrapper.m_NohTest_TestS;
+        /// <summary>
+        /// Provides access to the underlying input action "NohTest/TestD".
+        /// </summary>
+        public InputAction @TestD => m_Wrapper.m_NohTest_TestD;
+        /// <summary>
+        /// Provides access to the underlying input action "NohTest/TestF".
+        /// </summary>
+        public InputAction @TestF => m_Wrapper.m_NohTest_TestF;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -250,9 +432,30 @@ public partial class @ShNohTestAction: IInputActionCollection2, IDisposable
         {
             if (instance == null || m_Wrapper.m_NohTestActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_NohTestActionsCallbackInterfaces.Add(instance);
+            @TestQ.started += instance.OnTestQ;
+            @TestQ.performed += instance.OnTestQ;
+            @TestQ.canceled += instance.OnTestQ;
+            @TestW.started += instance.OnTestW;
+            @TestW.performed += instance.OnTestW;
+            @TestW.canceled += instance.OnTestW;
+            @TestE.started += instance.OnTestE;
+            @TestE.performed += instance.OnTestE;
+            @TestE.canceled += instance.OnTestE;
+            @TestR.started += instance.OnTestR;
+            @TestR.performed += instance.OnTestR;
+            @TestR.canceled += instance.OnTestR;
             @TestA.started += instance.OnTestA;
             @TestA.performed += instance.OnTestA;
             @TestA.canceled += instance.OnTestA;
+            @TestS.started += instance.OnTestS;
+            @TestS.performed += instance.OnTestS;
+            @TestS.canceled += instance.OnTestS;
+            @TestD.started += instance.OnTestD;
+            @TestD.performed += instance.OnTestD;
+            @TestD.canceled += instance.OnTestD;
+            @TestF.started += instance.OnTestF;
+            @TestF.performed += instance.OnTestF;
+            @TestF.canceled += instance.OnTestF;
         }
 
         /// <summary>
@@ -264,9 +467,30 @@ public partial class @ShNohTestAction: IInputActionCollection2, IDisposable
         /// <seealso cref="NohTestActions" />
         private void UnregisterCallbacks(INohTestActions instance)
         {
+            @TestQ.started -= instance.OnTestQ;
+            @TestQ.performed -= instance.OnTestQ;
+            @TestQ.canceled -= instance.OnTestQ;
+            @TestW.started -= instance.OnTestW;
+            @TestW.performed -= instance.OnTestW;
+            @TestW.canceled -= instance.OnTestW;
+            @TestE.started -= instance.OnTestE;
+            @TestE.performed -= instance.OnTestE;
+            @TestE.canceled -= instance.OnTestE;
+            @TestR.started -= instance.OnTestR;
+            @TestR.performed -= instance.OnTestR;
+            @TestR.canceled -= instance.OnTestR;
             @TestA.started -= instance.OnTestA;
             @TestA.performed -= instance.OnTestA;
             @TestA.canceled -= instance.OnTestA;
+            @TestS.started -= instance.OnTestS;
+            @TestS.performed -= instance.OnTestS;
+            @TestS.canceled -= instance.OnTestS;
+            @TestD.started -= instance.OnTestD;
+            @TestD.performed -= instance.OnTestD;
+            @TestD.canceled -= instance.OnTestD;
+            @TestF.started -= instance.OnTestF;
+            @TestF.performed -= instance.OnTestF;
+            @TestF.canceled -= instance.OnTestF;
         }
 
         /// <summary>
@@ -321,11 +545,60 @@ public partial class @ShNohTestAction: IInputActionCollection2, IDisposable
     public interface INohTestActions
     {
         /// <summary>
+        /// Method invoked when associated input action "TestQ" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnTestQ(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "TestW" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnTestW(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "TestE" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnTestE(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "TestR" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnTestR(InputAction.CallbackContext context);
+        /// <summary>
         /// Method invoked when associated input action "TestA" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnTestA(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "TestS" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnTestS(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "TestD" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnTestD(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "TestF" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnTestF(InputAction.CallbackContext context);
     }
 }
