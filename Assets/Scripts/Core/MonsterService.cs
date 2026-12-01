@@ -3,26 +3,26 @@ using UnityEngine;
 
 public class MonsterService : IMonsterService
 {
-    private readonly Dictionary<GameObject, MonsterBase> _monsters = new();
-    private readonly List<MonsterBase> _currentMonster = new();
+    private readonly Dictionary<GameObject, MonsterController> _monsters = new();
+    private readonly List<MonsterController> _currentMonster = new();
 
     public void Add(GameObject monster)
     {
         if (!_monsters.ContainsKey(monster)) return;
-        _monsters[monster] = monster.GetComponent<MonsterBase>();
+        _monsters[monster] = monster.GetComponent<MonsterController>();
     }
 
-    public MonsterBase Get(GameObject monster)
+    public MonsterController Get(GameObject monster)
     {
         if (!_monsters.ContainsKey(monster)) return null;
         return _monsters[monster];
     }
 
-    public List<MonsterBase> GetList()
+    public List<MonsterController> GetList()
     {
         _currentMonster.Clear();
 
-        foreach(KeyValuePair<GameObject, MonsterBase> montser in _monsters)
+        foreach(KeyValuePair<GameObject, MonsterController> montser in _monsters)
         {
             _currentMonster.Add(montser.Value);
         }

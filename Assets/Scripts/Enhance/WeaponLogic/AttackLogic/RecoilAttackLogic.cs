@@ -11,7 +11,7 @@ public sealed class RecoilAttackLogic : AttackLogicEnhance
 
     public override void Attack(IDamageable damageable, WeaponData weaponData)
     {
-        foreach(MonsterBase monster in ServiceLocator.Get<IMonsterService>().GetList())
+        foreach(MonsterController monster in ServiceLocator.Get<IMonsterService>().GetList())
         {
             if(Vector3.SqrMagnitude(damageable.GameObject.transform.position - monster.transform.position) <= _range * _range)
             {
@@ -20,9 +20,9 @@ public sealed class RecoilAttackLogic : AttackLogicEnhance
         }
     }
 
-    private void Recoil(MonsterBase target, List<MonsterBase> list)
+    private void Recoil(MonsterController target, List<MonsterController> list)
     {
-        foreach (MonsterBase monster in list)
+        foreach (MonsterController monster in list)
         {
             if (Vector3.SqrMagnitude(target.transform.position - monster.transform.position) <= _range * _range && monster != target)
             {
