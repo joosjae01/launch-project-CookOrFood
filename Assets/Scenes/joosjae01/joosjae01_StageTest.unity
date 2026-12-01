@@ -386,6 +386,7 @@ MonoBehaviour:
   _totalEnhance:
   - {fileID: 11400000, guid: 7ce6561d8d38acc42a034cbbe55eebe3, type: 2}
   - {fileID: 11400000, guid: 6dfd5258d4417e3498d143185a630779, type: 2}
+  - {fileID: 11400000, guid: 26c39cd06e24b5e4f95c31a3ee79061d, type: 2}
   _basicLogic: []
   _enhanceController: {fileID: 863426804}
 --- !u!4 &523522797
@@ -908,6 +909,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnLateFire:
+    m_PersistentCalls:
+      m_Calls: []
   CurrentTarget: {fileID: 0}
 --- !u!114 &1338533319
 MonoBehaviour:
