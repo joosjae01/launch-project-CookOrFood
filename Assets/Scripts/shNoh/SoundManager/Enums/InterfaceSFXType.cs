@@ -1,6 +1,6 @@
 
 public enum InterfaceSFXType
 {
-    RulletRotate,
+    Roulette_Rotate,
     ShowEnhance,
 }

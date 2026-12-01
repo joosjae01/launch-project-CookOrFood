@@ -75,11 +75,6 @@ public class SoundManager : SingletonBehaviour<SoundManager>
         _bgmPlayer.Play();
     }
 
-    public void SetBGMVolume(float volume)
-    {
-        _bgmPlayer.volume = volume;
-    }
-
     // 효과음 요청 메서드 --------------------------------------------------
     public void RequestUISFX(UISFXType sfxType) // UI
     {
@@ -104,6 +99,12 @@ public class SoundManager : SingletonBehaviour<SoundManager>
     public void RequestMonsterSFX(MonsterSFXType sfxType) // 몬스터
     {
         _sfxPlayer.PlayOneShot(_monsterSFXDict[sfxType]);
+    }
+    
+    // 볼륨 조절 요청 ----------------------------------------------
+    public void SetBGMVolume(float volume)
+    {
+        _bgmPlayer.volume = volume;
     }
     
     public void SetSFXVolume(float volume)

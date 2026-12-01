@@ -93,7 +93,8 @@ public class NohTestA : MonoBehaviour
 
     private void TestR(InputAction.CallbackContext ctx)
     {
-        
+        SoundManager.Instance.RequestAttackSFX(AttackSFXType.ChainAttack);
+        Debug.Log($"체인 공격 SFX 재생");
     }
 
     private void TestA(InputAction.CallbackContext ctx)
@@ -116,6 +117,7 @@ public class NohTestA : MonoBehaviour
 
     private void TestF(InputAction.CallbackContext ctx)
     {
-        
+        SoundManager.Instance.RequestInterfaceSFX(InterfaceSFXType.Roulette_Rotate);
+        Debug.Log($"룰렛 회전 소리 재생");
     }
 }
