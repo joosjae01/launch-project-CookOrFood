@@ -5,6 +5,6 @@ public interface IMonsterService
 {
     public void Add(GameObject monster);
     public void Remove(GameObject monster);
-    public MonsterBase Get(GameObject monster);
-    public List<MonsterBase> GetList();
+    public MonsterController Get(GameObject monster);
+    public List<MonsterController> GetList();
 }

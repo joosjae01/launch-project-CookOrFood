@@ -20,11 +20,16 @@ public class MonsterData : MonoBehaviour
     
     public string Name => _name;
     public float Damage => _damage;
-    public float Speed => _speed;
+    
     public float CoolDown => _coolDown;
     public float AttackRange => _attackRange;
     public float AttackCoolTime => _attackCoolTime;
 
+    public float Speed
+    {
+        get => _speed;
+        set => _speed = value;
+    }
 
     private BehaviorGraphAgent agent;
     private void Awake()
