@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab5587907cafdf24b975a6dd6f1d151d, type: 3}
+  m_Name: PoisionDamage
+  m_EditorClassIdentifier: Assembly-CSharp::DotAttackLogic
+  Name: "\uC911\uB3C5"
+  Desc: "\uC801\uC5D0\uAC8C \uB3C4\uD2B8 \uD53C\uD574\uB97C \uC785\uD798"
+  EnhanceImage: {fileID: 0}
+  Grade: 0
+  CanOverlap: 0
+  CanCoExist: 1
+  _damageRate: 0.1
+  _duration: 3
+  _interval: 0.5
+  _damageType: {fileID: 11400000, guid: f2e4f007a8b3e454cbedf5c2ce4e76d1, type: 2}

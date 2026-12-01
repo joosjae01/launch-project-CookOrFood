@@ -14,7 +14,7 @@ public class ChainAttackLogic : AttackLogicEnhance
     [SerializeField] private LayerMask _enemyLayer;
 
     [Header("대미지 종류")]
-    [SerializeField] private DamageType _damageType;
+    [SerializeField] private DamageTypeSO _damageType;
 
     public override void Attack(IDamageable damageable, WeaponData weaponData)
     {

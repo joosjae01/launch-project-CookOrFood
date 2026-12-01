@@ -1,0 +1,21 @@
+using System;
+using System.Collections.Generic;
+
+public static class ServiceLocator
+{
+    public static IDictionary<Type, object> Services { get => _services; }
+    private static Dictionary<Type, object> _services = new();
+
+    public static void Register<T>(T serivce)
+    {
+        if (!_services.ContainsKey(typeof(T)))
+        {
+            _services[typeof(T)] = serivce;
+        }
+    }
+
+    public static T Get<T>()
+    {
+        return (T)_services[typeof(T)];
+    }
+}

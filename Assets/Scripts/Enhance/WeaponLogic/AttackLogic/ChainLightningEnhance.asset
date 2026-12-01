@@ -12,16 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7d9ed6b85274ee4f8f56ff8a880b558, type: 3}
   m_Name: ChainLightningEnhance
   m_EditorClassIdentifier: Assembly-CSharp::ChainAttackLogic
-  Name: 
-  Desc: 
+  Name: "\uC5F0\uC1C4 \uBC88\uAC1C"
+  Desc: "\uC801\uC5D0\uAC8C \uC5F0\uC1C4 \uD53C\uD574\uB97C \uC785\uD798"
   EnhanceImage: {fileID: 0}
   Grade: 0
   CanOverlap: 0
   CanCoExist: 1
   _radius: 3
-  _interval: 0
   _damageRate: 0.5
   _enemyLayer:
     serializedVersion: 2
     m_Bits: 256
-  _damageType: 2
+  _damageType: {fileID: 11400000, guid: bfa9940e1e5c25a42b4cea82c323fa51, type: 2}

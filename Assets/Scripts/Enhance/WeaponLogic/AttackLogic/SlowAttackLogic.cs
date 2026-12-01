@@ -1,0 +1,39 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "SlowLogicEnhance", menuName = "Scriptable Objects/Enhance/Attack/SlowLogicEnhance")]
+public sealed class SlowAttackLogic : AttackLogicEnhance
+{
+    [Header("둔화 데미지 타입")]
+    [SerializeField] private DamageTypeSO _damageType;
+
+    [Header("둔화 시간")]
+    [SerializeField] private float _time;
+
+    [Header("둔화율")]
+    [SerializeField] private float _slowRate;
+
+    public override void Attack(IDamageable damageable, WeaponData weaponData)
+    {
+        CheckHashSet(weaponData);
+        if (weaponData.CurrentTargets[_damageType].Contains(damageable)) return;
+
+        DelayService delayService = new DelayService(weaponData);
+
+        damageable.GameObject.GetComponent<MonsterData>().Speed *= _slowRate;
+
+        delayService.Run(_time, () =>
+        {
+            damageable.GameObject.GetComponent<MonsterData>().Speed /= _slowRate;
+        });
+    }
+
+    private void CheckHashSet(WeaponData weaponData)
+    {
+        if (!weaponData.CurrentTargets.ContainsKey(_damageType))
+        {
+            HashSet<IDamageable> damageableSet = new();
+            weaponData.CurrentTargets.Add(_damageType, damageableSet);
+        }
+    }
+}
