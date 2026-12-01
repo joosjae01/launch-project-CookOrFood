@@ -140,7 +140,7 @@ GameObject:
   - component: {fileID: 7511736382746580741}
   - component: {fileID: 4751914613359346656}
   m_Layer: 0
-  m_Name: TempAudioManager
+  m_Name: SoundManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
