@@ -37,6 +37,11 @@ public class PlayerController : MonoBehaviour, IDamageable
         // 사망 검사
         else if (health <= 0.0f )
         {
+            if(_playerData.ReviveCount.Value > 0)
+            {
+                _playerData.ReviveCount.Value--;
+                _playerData.CurrentHealth.Value = _playerData.MaxHealth.Value * 0.5f;
+            }
             _playerData.IsDead.Value = true;
         }
     }
@@ -60,10 +65,13 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     public void TakeDamage(float damage)
     {
+        if (_playerData.IsInvincible.Value) return;
+
         _playerData.CurrentHealth.Value -= damage;
 
         if (_playerData.CurrentHealth.Value <= 0)
         {
+            _playerData.CurrentHealth.Value = 0;
             Debug.Log("플레이어 사망");
         }
     }
