@@ -40,8 +40,8 @@ public class StageManager : SingletonBehaviour<StageManager>
     private void OnEnable()
     {
         // 맵 변경 테스트용 InputSystem
-        _changeStageAction.action.Enable();
-        _changeStageAction.action.performed += ActionExit;
+        //_changeStageAction.action.Enable();
+        //_changeStageAction.action.performed += ActionExit;
     }
 
     private void Start()

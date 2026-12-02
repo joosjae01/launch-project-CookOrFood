@@ -23,7 +23,7 @@ public class TutorialStage : CombatStageBase
             MonsterType type = (MonsterType)rand;
             
             Monster = PoolManager.Instance.Take(type);
-
+            
             if (!Monster.GameObject.TryGetComponent(out MonsterController monster)) return;
 
             monster.transform.position = MonsterSpawnPoints[i].position;
