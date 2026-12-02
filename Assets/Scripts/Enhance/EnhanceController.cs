@@ -15,6 +15,7 @@ public class EnhanceController : MonoBehaviour
         else if (enhance is MoveLogicEnhance) AddEnhance(enhance as MoveLogicEnhance);
         else if (enhance is AttackLogicEnhance) AddEnhance(enhance as AttackLogicEnhance);
         else if (enhance is BlockLogicEnhance) AddEnhance(enhance as BlockLogicEnhance);
+        else if (enhance is LateFireLogicEnhance) AddEnhance(enhance as LateFireLogicEnhance);
     }
 
     public void RemoveEnhance(EnhanceBase enhance)
@@ -23,6 +24,7 @@ public class EnhanceController : MonoBehaviour
         else if (enhance is MoveLogicEnhance) RemoveEnhance(enhance as MoveLogicEnhance);
         else if (enhance is AttackLogicEnhance) RemoveEnhance(enhance as AttackLogicEnhance);
         else if (enhance is BlockLogicEnhance) RemoveEnhance(enhance as BlockLogicEnhance);
+        else if (enhance is LateFireLogicEnhance) RemoveEnhance(enhance as LateFireLogicEnhance);
     }
 
     public void AddEnhance(PlayerStatEnhance enhance)
@@ -59,6 +61,11 @@ public class EnhanceController : MonoBehaviour
         _projectileData.OnBlocked.AddListener(enhance.Block);
     }
 
+    public void AddEnhance(LateFireLogicEnhance enhance)
+    {
+        _weaponData.OnLateFire.AddListener(enhance.LateFire);
+    }
+
     public void RemoveEnhance(FireLogicEnhance enhance)
     {
         _weaponData.OnFired.RemoveListener(enhance.Fire);
@@ -77,5 +84,10 @@ public class EnhanceController : MonoBehaviour
     public void RemoveEnhance(BlockLogicEnhance enhance)
     {
         _projectileData.OnBlocked.RemoveListener(enhance.Block);
+    }
+
+    public void RemoveEnhance(LateFireLogicEnhance enhance)
+    {
+        _weaponData.OnLateFire.RemoveListener(enhance.LateFire);
     }
 }

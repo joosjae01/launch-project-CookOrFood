@@ -22,6 +22,9 @@ public class WeaponData : MonoBehaviour
     [Header("사격 시 이벤트")]
     public UnityEvent<Transform, bool> OnFired;
 
+    [Header("강화 적용 사격 이벤트")]
+    public UnityEvent<Transform, WeaponData> OnLateFire;
+
     [Header("현재 공격하고 있는 적들")]
     [SerializeReference] public Dictionary<DamageTypeSO, HashSet<IDamageable>> CurrentTargets = new();
 

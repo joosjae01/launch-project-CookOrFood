@@ -394,13 +394,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f193c1edf532a604f9581bb5fae50339, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterData
-  Name: 
-  Damage: 0
-  Speed: 0
-  CoolDown: 0
-  AttackRange: 0
-  Health:
+  _name: 
+  _damage: 0
+  _speed: 0
+  _coolDown: 0
+  _attackRange: 0
+  _attackCoolTime: 0
+  CurrentHealth:
     _value: 0
+  IsDead: 0
+  <MaxHealth>k__BackingField: 0
 --- !u!65 &844617807
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -676,6 +679,7 @@ MonoBehaviour:
   OnFired:
     m_PersistentCalls:
       m_Calls: []
+  CurrentTarget: {fileID: 0}
 --- !u!114 &1248575445 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5947981734619388202, guid: ee9f8af86bde97e478404e49db53a4da, type: 3}
@@ -832,13 +836,13 @@ MonoBehaviour:
   _isDontDestroyOnLoad: 0
   _currentEnhace: []
   _totalEnhance:
-  - {fileID: 11400000, guid: 695beb05632fc7549afeb670634247af, type: 2}
+  - {fileID: 11400000, guid: 7ce6561d8d38acc42a034cbbe55eebe3, type: 2}
   - {fileID: 11400000, guid: 26c39cd06e24b5e4f95c31a3ee79061d, type: 2}
-  _enhanceController: {fileID: 1790612071}
   _basicLogic:
   - {fileID: 11400000, guid: 8997681581a240a40a930b854ef1184b, type: 2}
   - {fileID: 11400000, guid: 3a84ee7e13ae7d7409443d8a2cef8a9d, type: 2}
   - {fileID: 11400000, guid: 7a5657c61d98288459711f59425d3ed4, type: 2}
+  _enhanceController: {fileID: 1790612071}
 --- !u!114 &1790612071
 MonoBehaviour:
   m_ObjectHideFlags: 0

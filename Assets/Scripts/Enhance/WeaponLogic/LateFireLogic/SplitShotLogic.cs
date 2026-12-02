@@ -1,0 +1,19 @@
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "SplitShotLogicEnhance", menuName = "Scriptable Objects/Enhance/Fire/SplitShotLogicEnhance")]
+public class SplitShotLogic : LateFireLogicEnhance
+{
+    [Header("생성 각도")]
+    [SerializeField] private float _angle;
+
+    public override void LateFire(Transform muzzlePoint, WeaponData weaponData)
+    {
+        muzzlePoint.Rotate(Vector3.up, _angle, Space.Self);
+        weaponData.OnFired?.Invoke(muzzlePoint, false);
+
+        muzzlePoint.Rotate(Vector3.up, _angle * -2.0f, Space.Self);
+        weaponData.OnFired?.Invoke(muzzlePoint, false);
+
+        muzzlePoint.Rotate(Vector3.up, _angle, Space.Self);
+    }
+}
