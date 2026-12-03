@@ -1,6 +1,7 @@
 using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem;
 
 public class MonsterController : MonoBehaviour,IPoolable,IDamageable
 {
@@ -25,6 +26,16 @@ public class MonsterController : MonoBehaviour,IPoolable,IDamageable
     
     private void Awake() => CacheComponents();
 
+    //private void OnEnable()
+    //{
+    //    TestKeyBinder.Instance.TestKeyInput.performed += DeadBind;
+    //}
+
+    //private void OnDisable()
+    //{
+    //    TestKeyBinder.Instance.TestKeyInput.performed -= DeadBind;
+    //}
+    
     private void Start() => Init();
     
     // ----------------------------------
@@ -58,10 +69,15 @@ public class MonsterController : MonoBehaviour,IPoolable,IDamageable
         Data.OnKilled.Invoke(this);
         Data.IsDead = true;
         
-        // TODO 죽는 애니메이션 실행
+        _animator.SetTrigger("Dead");
         
         DataReset();
         ReturnToPool();
+    }
+
+    public void DeadBind(InputAction.CallbackContext context)
+    {
+        Dead();
     }
     
     public void DataReset()

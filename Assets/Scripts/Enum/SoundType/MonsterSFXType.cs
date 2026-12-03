@@ -10,5 +10,5 @@ public enum MonsterSFXType
     ChargeAttack,
     
     // 원거리 몬스터 --------------------
-    RangeAttack,
+    ChiliAttack,
 }
