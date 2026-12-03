@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class RangedAttack : AttackBase
+public class ChiliRangeAttack : AttackBase
 {
     [SerializeField] private MonsterProjectile _projectilePrefab;
     [SerializeField] private Transform _muzzlePoint;
