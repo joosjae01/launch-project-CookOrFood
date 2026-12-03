@@ -4,7 +4,7 @@ using UnityEngine;
 public class PlayerStatEnhance : EnhanceBase
 {
     [Header("체력 변화량")]
-    public float HealthAmount;
+    public int HealthAmount;
 
     [Header("이동 속도 변화량")]
     public float SpeedAmount;
