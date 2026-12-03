@@ -4,14 +4,12 @@ using UnityEngine;
 public abstract class AttackBase : MonoBehaviour
 {
     [SerializeField] protected PlayerController _targetPlayer;
-    [SerializeField] protected MonsterData _monsterData;
-    [SerializeField] protected Animator _animator;
+    [SerializeField] protected MonsterController _monsterController;
     
     public void Awake()
     {
-        if(_targetPlayer == null) _targetPlayer = GameManager.Instance.CurrentPlayer;
-        if (_monsterData == null) _monsterData = GetComponent<MonsterData>();
-        if (_animator == null) _animator = GetComponentInChildren<Animator>();
+        _targetPlayer = GameManager.Instance.CurrentPlayer;
+        _monsterController = GetComponent<MonsterController>();
     }
 
     public abstract void StartAttack();

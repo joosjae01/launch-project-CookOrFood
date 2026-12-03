@@ -10,12 +10,15 @@ public class MonsterController : MonoBehaviour,IPoolable,IDamageable
     
     [Header("몬스터 공격 타입")]
     [SerializeField] private AttackBase _attackType;
+    
+    [Header("몬스터 SO")]
+    [SerializeField] private MonsterSO _monsterSO;
+    
+    [Header("애니메이터")]
     [SerializeField] private Animator _animator;
     
-    protected PlayerController _player;
+    private PlayerController _player;
     private BehaviorGraphAgent _behaviorAgent;
-    protected NavMeshAgent _monsterAgent;
-    protected Rigidbody _rigidbody;
     
     public MonsterData Data { get; private set; }
     public GameObject GameObject { get => gameObject; }
@@ -25,16 +28,6 @@ public class MonsterController : MonoBehaviour,IPoolable,IDamageable
     // ---------- Event Method ----------
     
     private void Awake() => CacheComponents();
-
-    //private void OnEnable()
-    //{
-    //    TestKeyBinder.Instance.TestKeyInput.performed += DeadBind;
-    //}
-
-    //private void OnDisable()
-    //{
-    //    TestKeyBinder.Instance.TestKeyInput.performed -= DeadBind;
-    //}
     
     private void Start() => Init();
     
@@ -43,8 +36,9 @@ public class MonsterController : MonoBehaviour,IPoolable,IDamageable
     private void CacheComponents()
     {
         if (_attackType == null) _attackType = GetComponent<AttackBase>();
-        if (Data == null) Data = GetComponent<MonsterData>();
-        _behaviorAgent = GetComponent<BehaviorGraphAgent>();
+        if (Data == null) Data = new MonsterData(_monsterSO);
+        if (_behaviorAgent == null) _behaviorAgent = GetComponent<BehaviorGraphAgent>();
+        
     }
 
     private void Init()
@@ -52,6 +46,10 @@ public class MonsterController : MonoBehaviour,IPoolable,IDamageable
         _player = GameManager.Instance.CurrentPlayer;
         _behaviorAgent.SetVariableValue("player", _player.transform);
         _behaviorAgent.SetVariableValue("attackType", _attackType);
+        _behaviorAgent.SetVariableValue("moveSpeed", Data.Speed);
+        _behaviorAgent.SetVariableValue("attackRange", Data.AttackRange);
+        _behaviorAgent.SetVariableValue("attackCoolTime", Data.AttackCoolTime);
+        
     }
     
     public void TakeDamage(float damage)
@@ -67,23 +65,18 @@ public class MonsterController : MonoBehaviour,IPoolable,IDamageable
     public void Dead()
     {
         Data.OnKilled.Invoke(this);
-        Data.IsDead = true;
+        Data.SetIsDeadData(true);
         
         _animator.SetTrigger("Dead");
         
         DataReset();
         ReturnToPool();
     }
-
-    public void DeadBind(InputAction.CallbackContext context)
-    {
-        Dead();
-    }
     
     public void DataReset()
     {
-        Data.CurrentHealth.Value = Data.MaxHealth;
-        Data.IsDead = false;
+        Data.CurrentHealth.Value = Data.MaxHealth.Value;
+        Data.SetIsDeadData(false);
     }
     
     public void ReturnToPool()
