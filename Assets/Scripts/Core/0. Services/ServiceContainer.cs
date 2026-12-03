@@ -4,21 +4,24 @@ public class ServiceContainer : MonoBehaviour
 {
     private DelayService _delayService;
     private MonsterService _monsterService;
+    private MockEffectService _effectService;
 
     private void Awake()
     {
         Init();
-        Inject();
+        Register();
     }
 
     private void Init()
     {
         _delayService = new(this);
         _monsterService = new();
+        _effectService = new();
     }
-    private void Inject()
+    private void Register()
     {
         ServiceLocator.Register<IDelayService>(_delayService);
         ServiceLocator.Register<IMonsterService>(_monsterService);
+        ServiceLocator.Register<IEffectService>(_effectService);
     }
 }

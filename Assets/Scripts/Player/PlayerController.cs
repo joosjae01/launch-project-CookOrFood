@@ -1,10 +1,10 @@
 using UnityEngine;
-using System;
-using Unity.VisualScripting;
+using System.Collections.Generic;
 
 public class PlayerController : MonoBehaviour, IDamageable
 {
     [SerializeField] private PlayerData _playerData;
+    private Dictionary<PlayerUpdateEnhance, float> _coolDict = new();
     
     public GameObject GameObject { get; }
 
@@ -20,6 +20,17 @@ public class PlayerController : MonoBehaviour, IDamageable
         _playerData.CurrentHealth.AddListener(ClampHealth);
     }
 
+    private void Update()
+    {
+        foreach(KeyValuePair<PlayerUpdateEnhance, float> pair in _coolDict)
+        {
+            if(Time.time - pair.Value >= pair.Key.Interval)
+            {
+
+            }
+        }
+    }
+
     private void OnDisable()
     {
         _playerData.CurrentExp.RemoveListener(LevelUp);
@@ -27,30 +38,25 @@ public class PlayerController : MonoBehaviour, IDamageable
         _playerData.CurrentHealth.RemoveListener(ClampHealth);
     }
 
-    private void ClampHealth(float health) // 최대체력 이상, 0 이하(사망)을 검사
+    private void ClampHealth(int health)
     {
         // 최대 체력 이상 검사
         if (health > _playerData.MaxHealth.Value)
         {
             _playerData.CurrentHealth.Value = _playerData.MaxHealth.Value;
         }
-        // 사망 검사
-        else if (health <= 0.0f )
-        {
-            _playerData.IsDead.Value = true;
-        }
     }
 
     private void LevelUp(float currentExp)
     {
-        if (currentExp >= _playerData.MAX_EXP) // 레벨업 과 잔류 경험치 처리
+        if (currentExp >= _playerData.MAX_EXP)
         {
             _playerData.CurrentLevel.Value++;
             _playerData.CurrentExp.Value = currentExp - _playerData.MAX_EXP;
         }
     }
     
-    private void ClampLevel(int level) // 최대 레벨 검사
+    private void ClampLevel(int level)
     {
         if (level >= _playerData.MAX_LEVEL)
         {
@@ -60,11 +66,23 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     public void TakeDamage(float damage)
     {
-        _playerData.CurrentHealth.Value -= damage;
+        if (_playerData.IsInvincible.Value || _playerData.IsDead.Value) return;
+
+        _playerData.CurrentHealth.Value -= (int)damage;
 
         if (_playerData.CurrentHealth.Value <= 0)
         {
-            Debug.Log("플레이어 사망");
+            if (_playerData.ReviveCount.Value > 0)
+            {
+                _playerData.ReviveCount.Value--;
+                _playerData.CurrentHealth.Value = (int)(_playerData.MaxHealth.Value * 0.5f);
+                Debug.Log($"{name} : 플레이어 부활");
+                return;
+            }
+
+            _playerData.CurrentHealth.Value = 0;
+            _playerData.IsDead.Value = true;
+            Debug.Log($"{name} : 플레이어 사망");
         }
     }
 }

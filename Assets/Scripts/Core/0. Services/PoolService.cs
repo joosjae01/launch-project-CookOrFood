@@ -1,0 +1,51 @@
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class PoolService : MonoBehaviour, IPoolService
+{
+    [SerializeField] private PoolableDataSO _dataSO;
+    private Dictionary<GameObject, ObjectPool> _pool = new();
+
+    private void Awake()
+    {
+        Init();
+        ServiceLocator.Register<IPoolService>(this);
+    }
+
+    public void Init()
+    {
+        foreach (PoolContext context in _dataSO.PoolContexts) CreatePool(context);
+    }
+
+    public void CreatePool(PoolContext context)
+    {
+        if (_pool.ContainsKey(context.Prefab)) return;
+
+        GameObject root = new GameObject(context.Prefab.name);
+        root.transform.parent = transform;
+        ObjectPool tempPool = new(context.Count);
+
+        for (int i = 0; i < context.Count; i++)
+        {
+            IPoolable tempObject = Instantiate(context.Prefab, root.transform).GetComponent<IPoolable>();
+
+            tempObject.Source = tempPool;
+            tempObject.GameObject.SetActive(false);
+            tempPool.Push(tempObject);
+        }
+
+        _pool[context.Prefab] = tempPool;
+    }
+
+    public void Push(IPoolable poolable)
+    {
+        poolable.ReturnToPool();
+    }
+
+    public IPoolable Take(GameObject prefab)
+    {
+        if (!_pool.ContainsKey(prefab)) return null;
+        return _pool[prefab].Take();
+    }
+}
