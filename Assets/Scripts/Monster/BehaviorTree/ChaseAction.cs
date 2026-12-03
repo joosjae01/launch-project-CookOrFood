@@ -1,25 +1,27 @@
 using System;
 using Unity.Behavior;
 using UnityEngine;
+using UnityEngine.AI;
 using Action = Unity.Behavior.Action;
 using Unity.Properties;
 
 [Serializable, GeneratePropertyBag]
-[NodeDescription(name: "Chase", story: "[Monster] chase to [Player] with [MoveSpeed]", category: "Action", id: "c761d52142953a4b9db1c9f57ead8da1")]
+[NodeDescription(name: "Chase", story: "[Monster] Chase [Player] with [NavMesh]", category: "Action", id: "6a6392042a3d8fa6e1f5681928f0c8d5")]
 public partial class ChaseAction : Action
 {
-    [SerializeReference] public BlackboardVariable<Transform> Monster;
-    [SerializeReference] public BlackboardVariable<Transform> Player;
-    [SerializeReference] public BlackboardVariable<float> MoveSpeed;
+    [SerializeReference] public BlackboardVariable<GameObject> Monster;
+    [SerializeReference] public BlackboardVariable<GameObject> Player;
+    [SerializeReference] public BlackboardVariable<NavMeshAgent> NavMesh;
     protected override Status OnStart()
     {
+        NavMesh.Value.enabled = true;
         return Status.Running;
     }
 
     protected override Status OnUpdate()
     {
-        // Vector3 moveDir = (Player.Value.position - Monster.Value.position).normalized;
-        Monster.Value.Translate( Monster.Value.forward * MoveSpeed.Value * Time.deltaTime, Space.World);
+        NavMesh.Value.SetDestination(Player.Value.transform.position);
+        
         return Status.Success;
     }
 

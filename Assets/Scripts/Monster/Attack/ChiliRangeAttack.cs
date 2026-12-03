@@ -9,6 +9,7 @@ public class ChiliRangeAttack : AttackBase
     
     public override void StartAttack()
     {
+        _animator.SetTrigger("Attack");
         _temp = PoolManager.Instance.Take(_projectilePrefab.PoolableType);
         _temp.GameObject.transform.position = _muzzlePoint.position;
         _temp.GameObject.transform.rotation = _muzzlePoint.rotation;
