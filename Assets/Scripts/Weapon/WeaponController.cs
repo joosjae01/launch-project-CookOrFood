@@ -8,7 +8,6 @@ public class WeaponController : MonoBehaviour
     [SerializeField] private WeaponData _weaponData;
     [SerializeField] private Transform _muzzlePoint;
 
-    private IEffectService _effectService;
     private MonsterScanner _scanner;
     private Vector3 _targetPos;
 
@@ -19,7 +18,6 @@ public class WeaponController : MonoBehaviour
     private void Awake() => CacheComponenet();
     private void Start()
     {
-        _effectService = ServiceLocator.Get<IEffectService>();
         StartFire();
     }
     private void OnEnable() => BindInput();
@@ -32,7 +30,6 @@ public class WeaponController : MonoBehaviour
     private void StartFire()
     {
         if (_fireRoutine != null) return;
-        _effectService.PlayVFX(gameObject);
         _fireRoutine = StartCoroutine(FireRoutine());
     }
 
