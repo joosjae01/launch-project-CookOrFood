@@ -9,7 +9,8 @@ public class RangedAttack : AttackBase
     
     public override void StartAttack()
     {
-        _temp = PoolManager.Instance.Take(_projectilePrefab.PoolableType);
+        IPoolService poolService = ServiceLocator.Get<IPoolService>();
+        _temp = poolService.Take(_projectilePrefab.gameObject);
         _temp.GameObject.transform.position = _muzzlePoint.position;
         _temp.GameObject.transform.rotation = _muzzlePoint.rotation;
 

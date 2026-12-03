@@ -1,10 +1,10 @@
 using UnityEngine;
-using System;
-using Unity.VisualScripting;
+using System.Collections.Generic;
 
 public class PlayerController : MonoBehaviour, IDamageable
 {
     [SerializeField] private PlayerData _playerData;
+    private Dictionary<PlayerUpdateEnhance, float> _coolDict = new();
     
     public GameObject GameObject { get; }
 
@@ -18,6 +18,17 @@ public class PlayerController : MonoBehaviour, IDamageable
         _playerData.CurrentExp.AddListener(LevelUp);
         _playerData.CurrentLevel.AddListener(ClampLevel);
         _playerData.CurrentHealth.AddListener(ClampHealth);
+    }
+
+    private void Update()
+    {
+        foreach(KeyValuePair<PlayerUpdateEnhance, float> pair in _coolDict)
+        {
+            if(Time.time - pair.Value >= pair.Key.Interval)
+            {
+
+            }
+        }
     }
 
     private void OnDisable()

@@ -8,10 +8,15 @@ public class TrophySpawner : MonoBehaviour
 
     private IPoolable _temp;
     private ICollectable _collectable;
+    private IPoolService _poolService;
     private int _randomRange;
     
 
     private void Awake() => CacheComponent();
+    private void Start()
+    {
+        _poolService = ServiceLocator.Get<IPoolService>();
+    }
     private void OnEnable() => BindEvent();
     private void OnDisable() => UnBindEvent();
 
@@ -23,10 +28,9 @@ public class TrophySpawner : MonoBehaviour
     private void SpawnTrophy(GameObject trophy)
     {
         _randomRange = Random.Range(0, 10);
-        _collectable = trophy.GetComponent<ICollectable>();
         if(_randomRange <= _collectable.DropRate * 10)
         {
-            _temp = PoolManager.Instance.Take(_collectable.Type);
+            _temp = _poolService.Take(trophy);
 
             if (_temp == null) return;
 
