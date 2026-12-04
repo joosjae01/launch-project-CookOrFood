@@ -1,24 +1,15 @@
 using System.Collections.Generic;
-using UnityEngine;
 
-public class ObjectPool : MonoBehaviour
+public class ObjectPool
 {
-    private Stack<IPoolable> _pool = new();
+    private Stack<IPoolable> _pool;
     private int _currentCount;
     private int _size;
-    public void Init(int size, GameObject prefab, Transform parent)
+
+    public ObjectPool(int size)
     {
         _size = size;
-        IPoolable temp;
-
-        for (int i = 0; i < _size; i++)
-        {
-            if (!Instantiate(prefab, parent).TryGetComponent<IPoolable>(out temp)) return;
-            temp.GameObject.SetActive(false);
-            temp.Source = this;
-            _pool.Push(temp);
-            _currentCount++;
-        }
+        _pool = new(_size);
     }
 
     public IPoolable Take()
@@ -34,7 +25,7 @@ public class ObjectPool : MonoBehaviour
 
     public void Push(IPoolable pool) {
         if (_currentCount == _size) return;
-        
+
         pool.GameObject.SetActive(false);
         _pool.Push(pool);
         _currentCount++;
