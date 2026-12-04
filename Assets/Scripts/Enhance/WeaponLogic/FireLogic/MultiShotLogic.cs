@@ -23,4 +23,14 @@ public sealed class MultiShotLogic : FireLogicEnhance
             _temp.GameObject.transform.SetPositionAndRotation(position, muzzlePoint.rotation);
         }
     }
+
+    public override void Apply(EnhanceContext context)
+    {
+        context.WeaponData.OnFired.AddListener(Fire);
+    }
+
+    public override void Remove(EnhanceContext context)
+    {
+        context.WeaponData.OnFired.RemoveListener(Fire);
+    }
 }

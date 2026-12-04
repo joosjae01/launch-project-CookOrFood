@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "DotLogicEnhance", menuName = "Scriptable Objects/Enhance/Attack/DotLogicEnhance")]
@@ -47,5 +48,15 @@ public sealed class DotAttackLogic : AttackLogicEnhance
             HashSet<IDamageable> damageableSet = new();
             weaponData.CurrentTargets.Add(_damageType, damageableSet);
         }
+    }
+
+    public override void Apply(EnhanceContext context)
+    {
+        context.ProjectileData.OnAttacked.AddListener(Attack);
+    }
+
+    public override void Remove(EnhanceContext context)
+    {
+        context.ProjectileData.OnAttacked.RemoveListener(Attack);
     }
 }

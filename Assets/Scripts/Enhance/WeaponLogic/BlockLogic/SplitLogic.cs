@@ -22,4 +22,14 @@ public sealed class SplitLogic : BlockLogicEnhance
         hit.Rotate(Vector3.up, _angle * -2.0f);
         _basicFire.Fire(hit, true, weaponData.Prefab);
     }
+
+    public override void Apply(EnhanceContext context)
+    {
+        context.ProjectileData.OnBlocked.AddListener(Block);
+    }
+
+    public override void Remove(EnhanceContext context)
+    {
+        context.ProjectileData.OnBlocked.RemoveListener(Block);
+    }
 }

@@ -13,12 +13,14 @@ public sealed class SlowAttackLogic : AttackLogicEnhance
     [Header("둔화율")]
     [SerializeField] private float _slowRate;
 
+    
+
     public override void Attack(IDamageable damageable, WeaponData weaponData)
     {
         CheckHashSet(weaponData);
         if (weaponData.CurrentTargets[_damageType].Contains(damageable)) return;
 
-        DelayService delayService = new DelayService(weaponData);
+        IDelayService delayService = ServiceLocator.Get<IDelayService>();
 
         damageable.GameObject.GetComponent<MonsterController>().Data.Speed *= _slowRate;
 
@@ -35,5 +37,15 @@ public sealed class SlowAttackLogic : AttackLogicEnhance
             HashSet<IDamageable> damageableSet = new();
             weaponData.CurrentTargets.Add(_damageType, damageableSet);
         }
+    }
+
+    public override void Apply(EnhanceContext context)
+    {
+        context.ProjectileData.OnAttacked.AddListener(Attack);
+    }
+
+    public override void Remove(EnhanceContext context)
+    {
+        context.ProjectileData.OnAttacked.RemoveListener(Attack);
     }
 }

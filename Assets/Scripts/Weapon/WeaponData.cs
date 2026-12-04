@@ -33,4 +33,7 @@ public class WeaponData : MonoBehaviour
 
     [Header("탄환 프리팹")]
     [field:SerializeField] public GameObject Prefab { get; private set; }
+
+    [Header("투사체 데이터")]
+    [SerializeField] public ProjectileData ProjectileData;
 }

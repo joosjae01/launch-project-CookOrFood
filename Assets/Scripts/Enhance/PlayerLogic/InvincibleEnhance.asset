@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edf5a90438b974a43873e29fed656404, type: 3}
+  m_Name: InvincibleEnhance
+  m_EditorClassIdentifier: Assembly-CSharp::InvincibleLogic
+  Name: "\uBB34\uC801"
+  Desc: "\uC8FC\uAE30\uB9C8\uB2E4 \uBB34\uC801\uC774 \uB41C\uB2E4"
+  EnhanceImage: {fileID: 0}
+  Grade: 0
+  CanOverlap: 0
+  CanCoExist: 1
+  <Interval>k__BackingField: 10
+  _duration: 2
+  _vfx: {fileID: 9181640222369714934, guid: 1022f437632982d45b28c7d3c7c58ca4, type: 3}
