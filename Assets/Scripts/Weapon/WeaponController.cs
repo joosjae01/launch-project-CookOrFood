@@ -8,6 +8,7 @@ public class WeaponController : MonoBehaviour
     [SerializeField] private WeaponData _weaponData;
     [SerializeField] private Transform _muzzlePoint;
 
+    private PlayerController _player;
     private MonsterScanner _scanner;
     private Vector3 _targetPos;
 
@@ -22,6 +23,7 @@ public class WeaponController : MonoBehaviour
     }
     private void Start()
     {
+        _player = ServiceLocator.Get<PlayerController>();
         StartFire();
     }
     private void OnEnable() => BindInput();
@@ -54,7 +56,7 @@ public class WeaponController : MonoBehaviour
             {
                 _targetPos = _weaponData.CurrentTarget.transform.position;
                 _targetPos.y = _muzzlePoint.position.y;
-                GameManager.Instance.CurrentPlayer.transform.LookAt(_targetPos);
+                _player.transform.LookAt(_targetPos);
                 _weaponData.OnFired?.Invoke(_muzzlePoint, false, _weaponData.Prefab);
                 _weaponData.OnLateFire?.Invoke(_muzzlePoint, _weaponData);
             }
