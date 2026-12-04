@@ -190,12 +190,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b86b4d3962db0e44bad8078cbe453d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterController
-  _testKey: {fileID: -7962046033624909815, guid: 492e65a18d5d1884b8015eb57bcd280a, type: 3}
+  _testKey: {fileID: 2191065428650045207, guid: bed11bd3d146b674397888890237a394, type: 3}
   <Type>k__BackingField: 0
   _attackType: {fileID: 0}
   _monsterSO: {fileID: 11400000, guid: f8b8a78890b6adc4abe5ce9fb045d042, type: 2}
   _animator: {fileID: 2589454834091833427}
-  isDead: 0
+  isKeyPressed: 0
 --- !u!114 &5195263592951300336
 MonoBehaviour:
   m_ObjectHideFlags: 0
