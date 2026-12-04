@@ -1,10 +1,9 @@
 using System;
 using UnityEngine;
 
-public class TemporaryVFX : MonoBehaviour
+public class TemporaryVFX : MonoBehaviour, IPoolable
 {
     private ParticleSystem _particleSystem;
-    private PoolService _poolService;
     private float _elapsedTime;
 
     private void OnEnable()
@@ -14,12 +13,20 @@ public class TemporaryVFX : MonoBehaviour
 
     private void Update()
     {
-        /*if (!_particleSystem.isPlaying)
+        if (!_particleSystem.isPlaying)
         {
-            Debug.Log($"파티클 시스템 종료됨");
-            Debug.Log(_particleSystem.main.duration);
-            transform.gameObject.SetActive(false);
-        }*/
+            Debug.Log($"{name} : 파티클 시스템 종료됨");
+            Debug.Log($"{name} : 파티클 시간 {_particleSystem.main.duration} 초");
+            ReturnToPool();
+        }
+    }
+    
+    public GameObject GameObject { get => gameObject; }
+    public ObjectPool Source { get; set; }
+
+    public void ReturnToPool()
+    {
+        Source.Push(this);
     }
 
     /*private void OnParticleSystemStopped()

@@ -1,19 +1,26 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class MockEffectService : MonoBehaviour, IEffectService
 {
     private Dictionary<Transform, HashSet<GameObject>> _currentTargets = new();
+    private IPoolService _poolService;
 
     private void Awake()
     {
         ServiceLocator.Register<MockEffectService>(this);
     }
 
+    private void Start()
+    {
+        _poolService = ServiceLocator.Get<IPoolService>();
+    }
+
     public void PlayInstantVFX(GameObject prefab, Vector3 position)
     {
         Debug.Log($"{name} : {prefab.name} 효과, {position}에서 부름");
-        Instantiate(prefab, position, Quaternion.identity);
+        _poolService.Take(prefab);
     }
 
     public void PlayAura(GameObject prefab, Transform target)
