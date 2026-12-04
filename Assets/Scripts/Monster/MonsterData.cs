@@ -3,44 +3,50 @@ using System;
 using Unity.Behavior;
 using Action = System.Action;
 
-public class MonsterData : MonoBehaviour
+public class MonsterData
 {
-    [SerializeField] private string _name;
-    [SerializeField] private float _damage;
-    [SerializeField] private float _speed;
-    [SerializeField] private float _coolDown;
-    [SerializeField] private float _attackRange;
-    [SerializeField] private float _attackCoolTime;
-    
-    [HideInInspector] public ObservableProperty<float> CurrentHealth;
-    public Action<MonsterController> OnKilled;
-    public bool IsDead;
-    
-    [field: SerializeField] public float MaxHealth { get; private set; }
-    
+    private string _name;
+    private float _damage;
+    private float _speed;
+    private float _attackRange;
+    private float _attackCoolTime;
+    private bool _isDead;
+
     public string Name => _name;
     public float Damage => _damage;
-    
-    public float CoolDown => _coolDown;
+    public float Speed => _speed;
     public float AttackRange => _attackRange;
     public float AttackCoolTime => _attackCoolTime;
+    public bool IsDead => _isDead;
 
-    public float Speed
+    public ObservableProperty<float> CurrentHealth = new(0);
+    public ObservableProperty<float> MaxHealth= new(0);
+    public Action<MonsterController> OnKilled;
+
+    public MonsterData(MonsterSO so)
     {
-        get => _speed;
-        set => _speed = value;
+        SetData(so);
     }
 
-    private BehaviorGraphAgent agent;
-    private void Awake()
+    public void SetData(MonsterSO so)
     {
-        agent = GetComponent<BehaviorGraphAgent>();
+        _name = so.name;
+        _damage = so.damage;
+        _speed = so.speed;
+        _attackRange = so.attackRange;
+        _attackCoolTime = so.attackCoolTime;
+        MaxHealth.Value = so.maxHealth;
+        CurrentHealth.Value = so.maxHealth;
+        _isDead = false;
     }
 
-    private void Start()
+    public void SetSpeedData(float value)
     {
-        agent.BlackboardReference.SetVariableValue("attackRange", _attackRange);
-        agent.BlackboardReference.SetVariableValue("moveSpeed", _speed);
-        agent.BlackboardReference.SetVariableValue("attackCoolTime", _attackCoolTime);
+        _speed = value;
+    }
+
+    public void SetIsDeadData(bool value)
+    {
+        _isDead = value;
     }
 }

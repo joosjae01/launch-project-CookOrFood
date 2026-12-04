@@ -22,11 +22,14 @@ public sealed class SlowAttackLogic : AttackLogicEnhance
 
         IDelayService delayService = ServiceLocator.Get<IDelayService>();
 
-        damageable.GameObject.GetComponent<MonsterController>().Data.Speed *= _slowRate;
-
+        MonsterData monsterData = damageable.GameObject.GetComponent<MonsterController>().Data;
+        
+        monsterData.SetSpeedData(monsterData.Speed * _slowRate);
+        
+        
         delayService.Run(_time, () =>
         {
-            damageable.GameObject.GetComponent<MonsterController>().Data.Speed /= _slowRate;
+            monsterData.SetSpeedData(monsterData.Speed / _slowRate);
         });
     }
 

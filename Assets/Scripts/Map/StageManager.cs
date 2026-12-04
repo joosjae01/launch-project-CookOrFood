@@ -6,7 +6,6 @@ using Random = UnityEngine.Random;
 
 public class StageManager : SingletonBehaviour<StageManager>
 {
-    [SerializeField] private InputActionReference _changeStageAction;
     [SerializeField] private GameObject _player;
     [SerializeField] private List<StageBase> _stages;
     [SerializeField] private List<SO_ChapterMonster> _chapterMonsters;
@@ -35,13 +34,6 @@ public class StageManager : SingletonBehaviour<StageManager>
         
         InitStages();
         _stageIndex = 0;
-    }
-
-    private void OnEnable()
-    {
-        // 맵 변경 테스트용 InputSystem
-        //_changeStageAction.action.Enable();
-        //_changeStageAction.action.performed += ActionExit;
     }
 
     private void Start()
