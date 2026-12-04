@@ -16,4 +16,14 @@ public class SplitShotLogic : LateFireLogicEnhance
 
         muzzlePoint.Rotate(Vector3.up, _angle, Space.Self);
     }
+
+    public override void Apply(EnhanceContext context)
+    {
+        context.WeaponData.OnLateFire.AddListener(LateFire);
+    }
+
+    public override void Remove(EnhanceContext context)
+    {
+        context.WeaponData.OnLateFire.RemoveListener(LateFire);
+    }
 }

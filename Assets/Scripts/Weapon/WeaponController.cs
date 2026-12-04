@@ -15,7 +15,11 @@ public class WeaponController : MonoBehaviour
     private WaitForSeconds _coolDown;
     
 
-    private void Awake() => CacheComponenet();
+    private void Awake()
+    {
+        CacheComponenets();
+        Register();
+    }
     private void Start()
     {
         StartFire();
@@ -57,10 +61,17 @@ public class WeaponController : MonoBehaviour
         }
     }
 
-    private void CacheComponenet()
+    private void CacheComponenets()
     {
         _scanner = GetComponent<MonsterScanner>();
         _coolDown = new WaitForSeconds(1 / _weaponData.AttackSpeed);
+    }
+
+    private void Register()
+    {
+        ServiceLocator.Register<WeaponController>(this);
+        ServiceLocator.Register<WeaponData>(_weaponData);
+        ServiceLocator.Register<ProjectileData>(_weaponData.ProjectileData);
     }
 
     private void BindInput()

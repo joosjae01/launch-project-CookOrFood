@@ -9,6 +9,7 @@ public sealed class RecoilAttackLogic : AttackLogicEnhance
     [Header("전파 될 사거리")]
     [SerializeField] private float _range;
 
+    
     public override void Attack(IDamageable damageable, WeaponData weaponData)
     {
         foreach(MonsterController monster in ServiceLocator.Get<IMonsterService>().GetList())
@@ -30,5 +31,15 @@ public sealed class RecoilAttackLogic : AttackLogicEnhance
                 //화살 발사
             }
         }
+    }
+
+    public override void Apply(EnhanceContext context)
+    {
+        context.ProjectileData.OnAttacked.AddListener(Attack);
+    }
+
+    public override void Remove(EnhanceContext context)
+    {
+        context.ProjectileData.OnAttacked.RemoveListener(Attack);
     }
 }

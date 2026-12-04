@@ -15,4 +15,20 @@ public class WeaponStatEnhance : EnhanceBase
 
     [Header("치명타 대미지 변화량")]
     public float CritDamageAmount;
+
+    public override void Apply(EnhanceContext context)
+    {
+        context.WeaponData.AttackValue += AttackValueAmount;
+        context.WeaponData.AttackSpeed += AttackSpeedAmount;
+        context.WeaponData.CritRate += CritRateAmount;
+        context.WeaponData.CritDamage += CritDamageAmount;
+    }
+
+    public override void Remove(EnhanceContext context)
+    {
+        context.WeaponData.AttackValue -= AttackValueAmount;
+        context.WeaponData.AttackSpeed -= AttackSpeedAmount;
+        context.WeaponData.CritRate -= CritRateAmount;
+        context.WeaponData.CritDamage -= CritDamageAmount;
+    }
 }

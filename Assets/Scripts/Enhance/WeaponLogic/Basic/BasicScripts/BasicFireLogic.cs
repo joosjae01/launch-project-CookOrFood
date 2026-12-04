@@ -11,4 +11,14 @@ public class BasicFireLogic : FireLogicEnhance
         if (isSecond) SetSecondCreated(_temp); 
         _temp.GameObject.transform.SetPositionAndRotation(muzzlePoint.position, muzzlePoint.rotation);
     }
+
+    public override void Apply(EnhanceContext context)
+    {
+        context.WeaponData.OnFired.AddListener(Fire);
+    }
+
+    public override void Remove(EnhanceContext context)
+    {
+        context.WeaponData.OnFired.RemoveListener(Fire);
+    }
 }

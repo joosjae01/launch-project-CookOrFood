@@ -238,7 +238,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8919cc4fac9049946bcdb61e5345b4c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnhanceTester
-  _enhanceController: {fileID: 863426804}
   _testInput: {fileID: -2099379676528639254, guid: bed11bd3d146b674397888890237a394, type: 3}
 --- !u!4 &442472052
 Transform:
@@ -296,7 +295,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6dfd5258d4417e3498d143185a630779, type: 2}
   - {fileID: 11400000, guid: 26c39cd06e24b5e4f95c31a3ee79061d, type: 2}
   _basicLogic: []
-  _enhanceController: {fileID: 863426804}
 --- !u!4 &523522797
 Transform:
   m_ObjectHideFlags: 0
@@ -342,53 +340,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1338533317}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &863426803
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 863426805}
-  - component: {fileID: 863426804}
-  m_Layer: 0
-  m_Name: EnhanceController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &863426804
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 863426803}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62955195379e86147af0f634de2ac61a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnhanceController
-  _playerData: {fileID: 1972146387}
-  _weaponData: {fileID: 1338533318}
-  _projectileData: {fileID: 11400000, guid: 4d2baf9761697ff4698d039560bede31, type: 2}
---- !u!4 &863426805
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 863426803}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.61284, y: -0, z: 2.14176}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &883849378
 GameObject:
@@ -1343,6 +1294,5 @@ SceneRoots:
   - {fileID: 941812735}
   - {fileID: 1389284029}
   - {fileID: 523522797}
-  - {fileID: 863426805}
   - {fileID: 442472052}
   - {fileID: 1717408285}

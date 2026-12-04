@@ -5,12 +5,15 @@ public class PlayerController : MonoBehaviour, IDamageable
 {
     [SerializeField] private PlayerData _playerData;
     private Dictionary<PlayerUpdateEnhance, float> _coolDict = new();
-    
+    private List<PlayerUpdateEnhance> _coolCache = new();
+
     public GameObject GameObject { get; }
 
     private void Awake()
     {
         GameManager.Instance.CurrentPlayer = this;
+        ServiceLocator.Register<PlayerController>(this);
+        ServiceLocator.Register<PlayerData>(_playerData);
     }
     
     private void OnEnable()
@@ -22,12 +25,18 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     private void Update()
     {
+        
         foreach(KeyValuePair<PlayerUpdateEnhance, float> pair in _coolDict)
         {
-            if(Time.time - pair.Value >= pair.Key.Interval)
+            if(Time.time >= pair.Value)
             {
-
+                pair.Key.Perform(_playerData);
             }
+        }
+
+        foreach(PlayerUpdateEnhance enhance in _coolCache)
+        {
+            _coolDict[enhance] = Time.time + enhance.Interval;
         }
     }
 
@@ -66,9 +75,16 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     public void TakeDamage(float damage)
     {
-        if (_playerData.IsInvincible.Value || _playerData.IsDead.Value) return;
+        if (_playerData.IsInvincible.Value)
+        {
+            Debug.Log($"{name} : 플레이어 무적");
+        }
+        else if (_playerData.IsDead.Value)
+        {
+            Debug.Log($"{name} : 플레이어 사망");
+        }
 
-        _playerData.CurrentHealth.Value -= (int)damage;
+            _playerData.CurrentHealth.Value -= (int)damage;
 
         if (_playerData.CurrentHealth.Value <= 0)
         {
@@ -84,5 +100,20 @@ public class PlayerController : MonoBehaviour, IDamageable
             _playerData.IsDead.Value = true;
             Debug.Log($"{name} : 플레이어 사망");
         }
+    }
+
+    public void SetUpdateEnhance(PlayerUpdateEnhance enhance)
+    {
+        if (!_coolDict.ContainsKey(enhance))
+        {
+            _coolDict[enhance] = Time.time;
+        }
+    }
+
+    public void RemoveUpdateEnhance(PlayerUpdateEnhance enhance)
+    {
+        if (!_coolDict.ContainsKey(enhance)) return;
+
+        _coolDict.Remove(enhance);
     }
 }
