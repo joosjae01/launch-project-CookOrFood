@@ -291,8 +291,7 @@ MonoBehaviour:
   _isDontDestroyOnLoad: 0
   _currentEnhace: []
   _totalEnhance:
-  - {fileID: 11400000, guid: 2f83dbf6fdde4f24d99cf05c4c2cf4f8, type: 2}
-  - {fileID: 11400000, guid: 26c39cd06e24b5e4f95c31a3ee79061d, type: 2}
+  - {fileID: 11400000, guid: 5dc957d37b3339042888d756c7c5a046, type: 2}
   _basicLogic: []
 --- !u!4 &523522797
 Transform:
@@ -370,6 +369,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageManager
   _isDontDestroyOnLoad: 0
+  _changeStageAction: {fileID: 1120369429361536294, guid: bed11bd3d146b674397888890237a394, type: 3}
   _player: {fileID: 1972146383}
   _stages:
   - {fileID: 363761365846086956, guid: d2f63347cc66b3e4e81005935b460c15, type: 3}
