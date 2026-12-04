@@ -34,7 +34,7 @@ public class ObjectPool : MonoBehaviour
 
     public void Push(IPoolable pool) {
         if (_currentCount == _size) return;
-
+        
         pool.GameObject.SetActive(false);
         _pool.Push(pool);
         _currentCount++;

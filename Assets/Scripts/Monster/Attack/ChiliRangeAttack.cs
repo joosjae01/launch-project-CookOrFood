@@ -9,12 +9,23 @@ public class ChiliRangeAttack : AttackBase
     
     public override void StartAttack()
     {
-        _temp = PoolManager.Instance.Take(_projectilePrefab.PoolableType);
-        _temp.GameObject.transform.position = _muzzlePoint.position;
-        _temp.GameObject.transform.rotation = _muzzlePoint.rotation;
+        _monsterController.Animator.SetTrigger("Attack");
 
-        if (!_temp.GameObject.TryGetComponent(out MonsterProjectile projectile)) return;
+        IDelayService delayService = ServiceLocator.Get<IDelayService>();
+
+        delayService.Run(0.3f, () =>
+        {
+            _temp = PoolManager.Instance.Take(_projectilePrefab.PoolableType);
+            _temp.GameObject.transform.position = _muzzlePoint.position;
+            _temp.GameObject.transform.rotation = _muzzlePoint.rotation;
+
+            if (!_temp.GameObject.TryGetComponent(out MonsterProjectile projectile)) return;
         
-        projectile.Damage = _monsterController.Data.Damage;
+            projectile.Damage = _monsterController.Data.Damage;
+            Vector3 dir = (_targetPlayer.transform.position - transform.position).normalized;
+            
+            projectile.moveDir = new Vector3(dir.x, 0, dir.z);
+        });
+        
     }
 }

@@ -15,6 +15,6 @@ MonoBehaviour:
   name: Chili
   damage: 10
   speed: 3
-  attackRange: 10
-  attackCoolTime: 1
+  attackRange: 100
+  attackCoolTime: 1.175
   maxHealth: 50

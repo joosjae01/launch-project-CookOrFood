@@ -23,6 +23,7 @@ public class MonsterProjectile : MonoBehaviour, IPoolable
     private WaitForSeconds _waitForReturn;
 
     [HideInInspector] public float Damage;
+    [HideInInspector] public Vector3 moveDir;
     public GameObject GameObject { get => gameObject; }
     public ObjectPool Source { get; set; }
 
@@ -42,7 +43,7 @@ public class MonsterProjectile : MonoBehaviour, IPoolable
 
     private void FixedUpdate()
     {
-        transform.Translate(transform.forward * (_projectileSpeed * Time.deltaTime), Space.World);
+        transform.Translate(moveDir * (_projectileSpeed * Time.deltaTime), Space.World);
     }
 
     private void OnTriggerEnter(Collider other)
