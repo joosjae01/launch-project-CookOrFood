@@ -1,0 +1,41 @@
+{
+    "version": 1,
+    "name": "VFXTestInput",
+    "maps": [
+        {
+            "name": "VFXTester",
+            "id": "ebaad8dd-1eac-4c46-977e-35937b6060b3",
+            "actions": [
+                {
+                    "name": "RequestVFX",
+                    "type": "Button",
+                    "id": "94136b3e-9efe-43e9-a246-10d1f0279a69",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "21d89f1b-8cef-4625-a098-b2233ffa2ade",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "RequestVFX",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": [
+        {
+            "name": "PC",
+            "bindingGroup": "PC",
+            "devices": []
+        }
+    ]
+}

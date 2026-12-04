@@ -7,12 +7,13 @@ public class MockEffectService : MonoBehaviour, IEffectService
 
     private void Awake()
     {
-        ServiceLocator.Register<IEffectService>(this);
+        ServiceLocator.Register<MockEffectService>(this);
     }
 
     public void PlayInstantVFX(GameObject prefab, Vector3 position)
     {
         Debug.Log($"{name} : {prefab.name} 효과, {position}에서 부름");
+        Instantiate(prefab, position, Quaternion.identity);
     }
 
     public void PlayAura(GameObject prefab, Transform target)
