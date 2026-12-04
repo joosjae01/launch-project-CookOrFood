@@ -20,4 +20,7 @@ public abstract class EnhanceBase : ScriptableObject
 
     [Header("상생 가능 여부")]
     public bool CanCoExist;
+
+    public abstract void Apply(EnhanceContext context);
+    public abstract void Remove(EnhanceContext context);
 }

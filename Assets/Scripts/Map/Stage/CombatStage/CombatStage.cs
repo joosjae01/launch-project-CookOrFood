@@ -3,7 +3,8 @@ using Random = UnityEngine.Random;
 public class CombatStage : CombatStageBase
 {
     public override StageType StageType { get => StageType.Combat; }
-    
+    private IPoolService _poolService;
+
     protected override void CombatStageEnter()
     {
         SpawnMonster();
@@ -16,12 +17,12 @@ public class CombatStage : CombatStageBase
 
     protected override void SpawnMonster()
     {
+        _poolService = ServiceLocator.Get<IPoolService>();
         for (int i = 0; i < MonsterSpawnPoints.Length; i++)
         {
             int rand = Random.Range(0, MonsterList.Count);
-            MonsterType type = (MonsterType)rand;
             
-            Monster = PoolManager.Instance.Take(type);
+            Monster = _poolService.Take(MonsterList[rand]);
 
             if (!Monster.GameObject.TryGetComponent(out MonsterController monster)) return;
 

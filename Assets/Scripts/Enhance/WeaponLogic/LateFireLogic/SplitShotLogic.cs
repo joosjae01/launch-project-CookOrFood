@@ -9,11 +9,21 @@ public class SplitShotLogic : LateFireLogicEnhance
     public override void LateFire(Transform muzzlePoint, WeaponData weaponData)
     {
         muzzlePoint.Rotate(Vector3.up, _angle, Space.Self);
-        weaponData.OnFired?.Invoke(muzzlePoint, false);
+        weaponData.OnFired?.Invoke(muzzlePoint, false, weaponData.Prefab);
 
         muzzlePoint.Rotate(Vector3.up, _angle * -2.0f, Space.Self);
-        weaponData.OnFired?.Invoke(muzzlePoint, false);
+        weaponData.OnFired?.Invoke(muzzlePoint, false, weaponData.Prefab);
 
         muzzlePoint.Rotate(Vector3.up, _angle, Space.Self);
+    }
+
+    public override void Apply(EnhanceContext context)
+    {
+        context.WeaponData.OnLateFire.AddListener(LateFire);
+    }
+
+    public override void Remove(EnhanceContext context)
+    {
+        context.WeaponData.OnLateFire.RemoveListener(LateFire);
     }
 }

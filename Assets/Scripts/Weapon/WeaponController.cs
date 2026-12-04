@@ -1,5 +1,4 @@
 using System.Collections;
-using Unity.Android.Gradle.Manifest;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,6 +7,7 @@ public class WeaponController : MonoBehaviour
     [SerializeField] private InputActionReference _moveInput;
     [SerializeField] private WeaponData _weaponData;
     [SerializeField] private Transform _muzzlePoint;
+
     private MonsterScanner _scanner;
     private Vector3 _targetPos;
 
@@ -15,8 +15,15 @@ public class WeaponController : MonoBehaviour
     private WaitForSeconds _coolDown;
     
 
-    private void Awake() => CacheComponenet();
-    private void Start() => StartFire();
+    private void Awake()
+    {
+        CacheComponenets();
+        Register();
+    }
+    private void Start()
+    {
+        StartFire();
+    }
     private void OnEnable() => BindInput();
     private void OnDisable() => UnBindInput();
 
@@ -48,16 +55,23 @@ public class WeaponController : MonoBehaviour
                 _targetPos = _weaponData.CurrentTarget.transform.position;
                 _targetPos.y = _muzzlePoint.position.y;
                 GameManager.Instance.CurrentPlayer.transform.LookAt(_targetPos);
-                _weaponData.OnFired?.Invoke(_muzzlePoint, false);
+                _weaponData.OnFired?.Invoke(_muzzlePoint, false, _weaponData.Prefab);
                 _weaponData.OnLateFire?.Invoke(_muzzlePoint, _weaponData);
             }
         }
     }
 
-    private void CacheComponenet()
+    private void CacheComponenets()
     {
         _scanner = GetComponent<MonsterScanner>();
         _coolDown = new WaitForSeconds(1 / _weaponData.AttackSpeed);
+    }
+
+    private void Register()
+    {
+        ServiceLocator.Register<WeaponController>(this);
+        ServiceLocator.Register<WeaponData>(_weaponData);
+        ServiceLocator.Register<ProjectileData>(_weaponData.ProjectileData);
     }
 
     private void BindInput()

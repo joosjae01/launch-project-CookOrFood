@@ -60,7 +60,7 @@ public class ProjectileController : MonoBehaviour, IPoolable
             return;
         }
 
-        _projectileData.Block(transform);
+        _projectileData.Block(transform, WeaponData);
         ReturnToPool();
     }
 

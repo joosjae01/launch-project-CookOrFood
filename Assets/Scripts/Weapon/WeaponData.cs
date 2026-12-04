@@ -20,7 +20,7 @@ public class WeaponData : MonoBehaviour
     [field:SerializeField] public float CritDamage { get; set; }
 
     [Header("사격 시 이벤트")]
-    public UnityEvent<Transform, bool> OnFired;
+    public UnityEvent<Transform, bool, GameObject> OnFired;
 
     [Header("강화 적용 사격 이벤트")]
     public UnityEvent<Transform, WeaponData> OnLateFire;
@@ -30,4 +30,10 @@ public class WeaponData : MonoBehaviour
 
     [Header("현재 메인 타겟")]
     [SerializeField] public MonsterController CurrentTarget;
+
+    [Header("탄환 프리팹")]
+    [field:SerializeField] public GameObject Prefab { get; private set; }
+
+    [Header("투사체 데이터")]
+    [SerializeField] public ProjectileData ProjectileData;
 }

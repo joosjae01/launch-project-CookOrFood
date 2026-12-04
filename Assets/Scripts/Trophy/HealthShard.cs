@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class HealthShard : MonoBehaviour, ICollectable, IPoolable
 {
-    [SerializeField] private float _healthAmount;
+    [SerializeField] private int _healthAmount;
     [SerializeField] private LayerMask _playerLayer;
     [SerializeField] private PlayerData _playerData;
 
@@ -40,7 +40,7 @@ public class HealthShard : MonoBehaviour, ICollectable, IPoolable
         }
     }
 
-    private void CheckPlayerHealth(float health)
+    private void CheckPlayerHealth(int health)
     {
         if (health < _playerData.MaxHealth.Value)
         {

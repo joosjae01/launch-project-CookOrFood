@@ -5,7 +5,7 @@ public class RouletteNode : MonoBehaviour
 {
     [SerializeField] private Sprite _default;
     [SerializeField] private Image _icon;
-    [SerializeField] private float _amount;
+    [SerializeField] private int _amount;
 
     private EnhanceBase _enhance;
 

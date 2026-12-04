@@ -6,10 +6,18 @@ public class ChiliRangeAttack : AttackBase
     [SerializeField] private Transform _muzzlePoint;
     
     private IPoolable _temp;
+    private IPoolService _poolService;
     
     public override void StartAttack()
     {
         _monsterController.Animator.SetTrigger("Attack");
+        if(_poolService == null)
+        {
+            _poolService = ServiceLocator.Get<IPoolService>();
+        }
+        _temp = _poolService.Take(_projectilePrefab.gameObject);
+        _temp.GameObject.transform.position = _muzzlePoint.position;
+        _temp.GameObject.transform.rotation = _muzzlePoint.rotation;
 
         IDelayService delayService = ServiceLocator.Get<IDelayService>();
 

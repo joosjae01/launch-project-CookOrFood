@@ -16,6 +16,16 @@ public class ChainAttackLogic : AttackLogicEnhance
     [Header("대미지 종류")]
     [SerializeField] private DamageTypeSO _damageType;
 
+    public override void Apply(EnhanceContext context)
+    {
+        context.ProjectileData.OnAttacked.AddListener(Attack);
+    }
+
+    public override void Remove(EnhanceContext context)
+    {
+        context.ProjectileData.OnAttacked.RemoveListener(Attack);
+    }
+
     public override void Attack(IDamageable damageable, WeaponData weaponData)
     {
         CheckHashSet(weaponData);
