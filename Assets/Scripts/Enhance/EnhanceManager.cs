@@ -35,7 +35,6 @@ public class EnhanceManager : SingletonBehaviour<EnhanceManager>
     {
         if (_totalEnhance.Count == 0) return null;
         int select = Random.Range(0, _totalEnhance.Count);
-        Debug.Log(_totalEnhance[select]);
         return _totalEnhance[select];
     }
 

@@ -31,6 +31,7 @@ public class PlayerController : MonoBehaviour, IDamageable
             if(Time.time >= pair.Value)
             {
                 pair.Key.Perform(_playerData);
+                _coolCache.Add(pair.Key);
             }
         }
 
@@ -38,6 +39,8 @@ public class PlayerController : MonoBehaviour, IDamageable
         {
             _coolDict[enhance] = Time.time + enhance.Interval;
         }
+
+        _coolCache.Clear();
     }
 
     private void OnDisable()

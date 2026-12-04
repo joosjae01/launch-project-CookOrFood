@@ -291,9 +291,7 @@ MonoBehaviour:
   _isDontDestroyOnLoad: 0
   _currentEnhace: []
   _totalEnhance:
-  - {fileID: 11400000, guid: 7ce6561d8d38acc42a034cbbe55eebe3, type: 2}
-  - {fileID: 11400000, guid: 6dfd5258d4417e3498d143185a630779, type: 2}
-  - {fileID: 11400000, guid: 26c39cd06e24b5e4f95c31a3ee79061d, type: 2}
+  - {fileID: 11400000, guid: 5dc957d37b3339042888d756c7c5a046, type: 2}
   _basicLogic: []
 --- !u!4 &523522797
 Transform:
@@ -304,7 +302,7 @@ Transform:
   m_GameObject: {fileID: 523522795}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.67257, y: -0, z: 2.12619}
+  m_LocalPosition: {x: 0, y: -0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -701,6 +699,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1179586761
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1179586763}
+  - component: {fileID: 1179586762}
+  m_Layer: 0
+  m_Name: MockEffectService
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1179586762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1179586761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a9ec0f264e5d194bbf044de535d8861, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MockEffectService
+--- !u!4 &1179586763
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1179586761}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1338533316
 GameObject:
   m_ObjectHideFlags: 0
@@ -773,6 +815,7 @@ MonoBehaviour:
       m_Calls: []
   CurrentTarget: {fileID: 0}
   <Prefab>k__BackingField: {fileID: 8163741608181358528, guid: 6727e92d53256a84cb3fb24b7ce7bb3e, type: 3}
+  ProjectileData: {fileID: 0}
 --- !u!114 &1338533319
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1296,3 +1339,4 @@ SceneRoots:
   - {fileID: 523522797}
   - {fileID: 442472052}
   - {fileID: 1717408285}
+  - {fileID: 1179586763}
