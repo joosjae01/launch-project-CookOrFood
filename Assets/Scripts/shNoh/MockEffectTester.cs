@@ -3,14 +3,18 @@ using UnityEngine.InputSystem;
 
 public class MockEffectTester : MonoBehaviour
 {
-    [SerializeField] private InputActionReference _vfxInput;
-    [SerializeField] private GameObject _prefab;
+    [SerializeField] private InputActionReference _windInput;
+    [SerializeField] private InputActionReference _levelUpInput;
+    [SerializeField] private GameObject _windVFXPrefab;
+    [SerializeField] private GameObject _levelUpVFXPrefab;
     MockEffectService _effectService;
 
     private void OnEnable()
     {
-        _vfxInput.action.Enable();
-        _vfxInput.action.performed += OnRequestVFX;
+        _windInput.action.Enable();
+        _levelUpInput.action.Enable();
+        _windInput.action.performed += OnRequestWind;
+        _levelUpInput.action.performed += OnRequestLevelUp;
     }
     
     void Start()
@@ -28,12 +32,19 @@ public class MockEffectTester : MonoBehaviour
 
     private void OnDisable()
     {
-        _vfxInput.action.Disable();
-        _vfxInput.action.performed -= OnRequestVFX;
+        _windInput.action.performed -= OnRequestWind;
+        _levelUpInput.action.performed -= OnRequestLevelUp;
+        _levelUpInput.action.Disable();
+        _windInput.action.Disable();
     }
 
-    private void OnRequestVFX(InputAction.CallbackContext ctx)
+    private void OnRequestWind(InputAction.CallbackContext ctx)
     {
-        _effectService.PlayInstantVFX(_prefab, transform.position);
+        _effectService.PlayInstantVFX(_windVFXPrefab, transform.position);
+    }
+
+    private void OnRequestLevelUp(InputAction.CallbackContext ctx)
+    {
+        _effectService.PlayInstantVFX(_levelUpVFXPrefab, transform.position);
     }
 }

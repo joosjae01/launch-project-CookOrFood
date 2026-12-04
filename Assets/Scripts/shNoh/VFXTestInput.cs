@@ -93,9 +93,18 @@ public partial class @VFXTestInput: IInputActionCollection2, IDisposable
             ""id"": ""ebaad8dd-1eac-4c46-977e-35937b6060b3"",
             ""actions"": [
                 {
-                    ""name"": ""RequestVFX"",
+                    ""name"": ""RequestWind"",
                     ""type"": ""Button"",
                     ""id"": ""94136b3e-9efe-43e9-a246-10d1f0279a69"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""RequestLevelUp"",
+                    ""type"": ""Button"",
+                    ""id"": ""fa223096-cbe9-40bb-86b7-9569a5b716db"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -110,7 +119,18 @@ public partial class @VFXTestInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";PC"",
-                    ""action"": ""RequestVFX"",
+                    ""action"": ""RequestWind"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1f4df2e4-3883-4793-a048-093abca23020"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";PC"",
+                    ""action"": ""RequestLevelUp"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -127,7 +147,8 @@ public partial class @VFXTestInput: IInputActionCollection2, IDisposable
 }");
         // VFXTester
         m_VFXTester = asset.FindActionMap("VFXTester", throwIfNotFound: true);
-        m_VFXTester_RequestVFX = m_VFXTester.FindAction("RequestVFX", throwIfNotFound: true);
+        m_VFXTester_RequestWind = m_VFXTester.FindAction("RequestWind", throwIfNotFound: true);
+        m_VFXTester_RequestLevelUp = m_VFXTester.FindAction("RequestLevelUp", throwIfNotFound: true);
     }
 
     ~@VFXTestInput()
@@ -208,7 +229,8 @@ public partial class @VFXTestInput: IInputActionCollection2, IDisposable
     // VFXTester
     private readonly InputActionMap m_VFXTester;
     private List<IVFXTesterActions> m_VFXTesterActionsCallbackInterfaces = new List<IVFXTesterActions>();
-    private readonly InputAction m_VFXTester_RequestVFX;
+    private readonly InputAction m_VFXTester_RequestWind;
+    private readonly InputAction m_VFXTester_RequestLevelUp;
     /// <summary>
     /// Provides access to input actions defined in input action map "VFXTester".
     /// </summary>
@@ -221,9 +243,13 @@ public partial class @VFXTestInput: IInputActionCollection2, IDisposable
         /// </summary>
         public VFXTesterActions(@VFXTestInput wrapper) { m_Wrapper = wrapper; }
         /// <summary>
-        /// Provides access to the underlying input action "VFXTester/RequestVFX".
+        /// Provides access to the underlying input action "VFXTester/RequestWind".
         /// </summary>
-        public InputAction @RequestVFX => m_Wrapper.m_VFXTester_RequestVFX;
+        public InputAction @RequestWind => m_Wrapper.m_VFXTester_RequestWind;
+        /// <summary>
+        /// Provides access to the underlying input action "VFXTester/RequestLevelUp".
+        /// </summary>
+        public InputAction @RequestLevelUp => m_Wrapper.m_VFXTester_RequestLevelUp;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -250,9 +276,12 @@ public partial class @VFXTestInput: IInputActionCollection2, IDisposable
         {
             if (instance == null || m_Wrapper.m_VFXTesterActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_VFXTesterActionsCallbackInterfaces.Add(instance);
-            @RequestVFX.started += instance.OnRequestVFX;
-            @RequestVFX.performed += instance.OnRequestVFX;
-            @RequestVFX.canceled += instance.OnRequestVFX;
+            @RequestWind.started += instance.OnRequestWind;
+            @RequestWind.performed += instance.OnRequestWind;
+            @RequestWind.canceled += instance.OnRequestWind;
+            @RequestLevelUp.started += instance.OnRequestLevelUp;
+            @RequestLevelUp.performed += instance.OnRequestLevelUp;
+            @RequestLevelUp.canceled += instance.OnRequestLevelUp;
         }
 
         /// <summary>
@@ -264,9 +293,12 @@ public partial class @VFXTestInput: IInputActionCollection2, IDisposable
         /// <seealso cref="VFXTesterActions" />
         private void UnregisterCallbacks(IVFXTesterActions instance)
         {
-            @RequestVFX.started -= instance.OnRequestVFX;
-            @RequestVFX.performed -= instance.OnRequestVFX;
-            @RequestVFX.canceled -= instance.OnRequestVFX;
+            @RequestWind.started -= instance.OnRequestWind;
+            @RequestWind.performed -= instance.OnRequestWind;
+            @RequestWind.canceled -= instance.OnRequestWind;
+            @RequestLevelUp.started -= instance.OnRequestLevelUp;
+            @RequestLevelUp.performed -= instance.OnRequestLevelUp;
+            @RequestLevelUp.canceled -= instance.OnRequestLevelUp;
         }
 
         /// <summary>
@@ -321,11 +353,18 @@ public partial class @VFXTestInput: IInputActionCollection2, IDisposable
     public interface IVFXTesterActions
     {
         /// <summary>
-        /// Method invoked when associated input action "RequestVFX" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "RequestWind" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnRequestVFX(InputAction.CallbackContext context);
+        void OnRequestWind(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "RequestLevelUp" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnRequestLevelUp(InputAction.CallbackContext context);
     }
 }

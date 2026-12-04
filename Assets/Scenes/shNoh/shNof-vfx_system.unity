@@ -163,8 +163,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c18ff029c0d2efe4a83a0abb751bc238, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MockEffectTester
-  _vfxInput: {fileID: -4631708625318312220, guid: d168a7906400e4c49a1a0c3722fb6112, type: 3}
-  _prefab: {fileID: 6426256190938255714, guid: 2b234aa3fbca2cc4bac107ae891e8b5f, type: 3}
+  _windInput: {fileID: -4631708625318312220, guid: d168a7906400e4c49a1a0c3722fb6112, type: 3}
+  _levelUpInput: {fileID: 7373750372423367078, guid: d168a7906400e4c49a1a0c3722fb6112, type: 3}
+  _windVFXPrefab: {fileID: 6426256190938255714, guid: 2b234aa3fbca2cc4bac107ae891e8b5f, type: 3}
+  _levelUpVFXPrefab: {fileID: 4557073698510574151, guid: 152b26d6bb970d14192b83bf861851d0, type: 3}
 --- !u!1 &348391460
 GameObject:
   m_ObjectHideFlags: 0
@@ -310,6 +312,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1825115508}
+  - component: {fileID: 1825115509}
   m_Layer: 0
   m_Name: TempPoolService
   m_TagString: Untagged
@@ -332,6 +335,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1825115509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1825115507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fab5d0920b6549d4ca6e32b095b26dee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PoolService
+  _dataSO: {fileID: 11400000, guid: a14a56ae278a3bd4888c4ce2b5c3fba5, type: 2}
 --- !u!1 &2050878093
 GameObject:
   m_ObjectHideFlags: 0

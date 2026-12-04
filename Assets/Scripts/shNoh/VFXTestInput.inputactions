@@ -7,9 +7,18 @@
             "id": "ebaad8dd-1eac-4c46-977e-35937b6060b3",
             "actions": [
                 {
-                    "name": "RequestVFX",
+                    "name": "RequestWind",
                     "type": "Button",
                     "id": "94136b3e-9efe-43e9-a246-10d1f0279a69",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "RequestLevelUp",
+                    "type": "Button",
+                    "id": "fa223096-cbe9-40bb-86b7-9569a5b716db",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -24,7 +33,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";PC",
-                    "action": "RequestVFX",
+                    "action": "RequestWind",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1f4df2e4-3883-4793-a048-093abca23020",
+                    "path": "<Keyboard>/w",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "RequestLevelUp",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
