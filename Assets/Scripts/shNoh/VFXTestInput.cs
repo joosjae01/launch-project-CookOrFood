@@ -109,6 +109,15 @@ public partial class @VFXTestInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""RequestBurning"",
+                    ""type"": ""Button"",
+                    ""id"": ""a5475197-d503-4f42-9b69-e57b32b2c5a7"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -133,6 +142,17 @@ public partial class @VFXTestInput: IInputActionCollection2, IDisposable
                     ""action"": ""RequestLevelUp"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1abe2ac2-0cfc-4bc9-a194-392d1c88a2ab"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";PC"",
+                    ""action"": ""RequestBurning"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -149,6 +169,7 @@ public partial class @VFXTestInput: IInputActionCollection2, IDisposable
         m_VFXTester = asset.FindActionMap("VFXTester", throwIfNotFound: true);
         m_VFXTester_RequestWind = m_VFXTester.FindAction("RequestWind", throwIfNotFound: true);
         m_VFXTester_RequestLevelUp = m_VFXTester.FindAction("RequestLevelUp", throwIfNotFound: true);
+        m_VFXTester_RequestBurning = m_VFXTester.FindAction("RequestBurning", throwIfNotFound: true);
     }
 
     ~@VFXTestInput()
@@ -231,6 +252,7 @@ public partial class @VFXTestInput: IInputActionCollection2, IDisposable
     private List<IVFXTesterActions> m_VFXTesterActionsCallbackInterfaces = new List<IVFXTesterActions>();
     private readonly InputAction m_VFXTester_RequestWind;
     private readonly InputAction m_VFXTester_RequestLevelUp;
+    private readonly InputAction m_VFXTester_RequestBurning;
     /// <summary>
     /// Provides access to input actions defined in input action map "VFXTester".
     /// </summary>
@@ -250,6 +272,10 @@ public partial class @VFXTestInput: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "VFXTester/RequestLevelUp".
         /// </summary>
         public InputAction @RequestLevelUp => m_Wrapper.m_VFXTester_RequestLevelUp;
+        /// <summary>
+        /// Provides access to the underlying input action "VFXTester/RequestBurning".
+        /// </summary>
+        public InputAction @RequestBurning => m_Wrapper.m_VFXTester_RequestBurning;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -282,6 +308,9 @@ public partial class @VFXTestInput: IInputActionCollection2, IDisposable
             @RequestLevelUp.started += instance.OnRequestLevelUp;
             @RequestLevelUp.performed += instance.OnRequestLevelUp;
             @RequestLevelUp.canceled += instance.OnRequestLevelUp;
+            @RequestBurning.started += instance.OnRequestBurning;
+            @RequestBurning.performed += instance.OnRequestBurning;
+            @RequestBurning.canceled += instance.OnRequestBurning;
         }
 
         /// <summary>
@@ -299,6 +328,9 @@ public partial class @VFXTestInput: IInputActionCollection2, IDisposable
             @RequestLevelUp.started -= instance.OnRequestLevelUp;
             @RequestLevelUp.performed -= instance.OnRequestLevelUp;
             @RequestLevelUp.canceled -= instance.OnRequestLevelUp;
+            @RequestBurning.started -= instance.OnRequestBurning;
+            @RequestBurning.performed -= instance.OnRequestBurning;
+            @RequestBurning.canceled -= instance.OnRequestBurning;
         }
 
         /// <summary>
@@ -366,5 +398,12 @@ public partial class @VFXTestInput: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnRequestLevelUp(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "RequestBurning" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnRequestBurning(InputAction.CallbackContext context);
     }
 }
