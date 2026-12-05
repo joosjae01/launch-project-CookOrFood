@@ -68,6 +68,6 @@ public class MockEffectTester : MonoBehaviour
 
     private void OnRequestBurning(InputAction.CallbackContext ctx)
     {
-        
+        _effectService.PlayAura(_burningVFXPrefab, transform);
     }
 }
