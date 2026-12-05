@@ -4,7 +4,6 @@ using UnityEngine;
 public class TemporaryVFX : MonoBehaviour, IPoolable
 {
     private ParticleSystem _particleSystem;
-    private float _elapsedTime;
 
     private void OnEnable()
     {
