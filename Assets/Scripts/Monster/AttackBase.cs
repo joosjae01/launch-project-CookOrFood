@@ -8,9 +8,14 @@ public abstract class AttackBase : MonoBehaviour
     
     public void Awake()
     {
-        _targetPlayer = GameManager.Instance.CurrentPlayer;
         _monsterController = GetComponent<MonsterController>();
     }
+
+    public void Start()
+    {
+        _targetPlayer = ServiceLocator.Get<PlayerController>();
+    }
+    
 
     public abstract void StartAttack();
 }

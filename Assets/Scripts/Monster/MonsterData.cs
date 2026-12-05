@@ -1,7 +1,4 @@
-using UnityEngine;
 using System;
-using Unity.Behavior;
-using Action = System.Action;
 
 public class MonsterData
 {
@@ -21,7 +18,7 @@ public class MonsterData
 
     public ObservableProperty<float> CurrentHealth = new(0);
     public ObservableProperty<float> MaxHealth= new(0);
-    public Action<MonsterController> OnKilled;
+    public Action<IMonster> OnKilled;
 
     public MonsterData(MonsterSO so)
     {

@@ -28,6 +28,6 @@ public class PlayerData : MonoBehaviour
 
     private void Start()
     {
-        GameManager.Instance.CurrentPlayerData = this;
+        //GameManager.Instance.CurrentPlayerData = this;
     }
 }
