@@ -26,7 +26,7 @@ public partial class WaitCoolTimeAction : Action
         Monster.Value.rotation = Quaternion.Euler(0,Monster.Value.rotation.eulerAngles.y,0);
         
         elapsedTime += Time.deltaTime;
-
+        
         if (elapsedTime < AttackCoolTime)
         {
             return Status.Running;
