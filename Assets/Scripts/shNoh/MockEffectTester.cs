@@ -7,7 +7,7 @@ public class MockEffectTester : MonoBehaviour
     [SerializeField] private InputActionReference _levelUpInput;
     [SerializeField] private GameObject _windVFXPrefab;
     [SerializeField] private GameObject _levelUpVFXPrefab;
-    MockEffectService _effectService;
+    EffectService _effectService;
 
     private void OnEnable()
     {
@@ -19,7 +19,7 @@ public class MockEffectTester : MonoBehaviour
     
     void Start()
     {
-        _effectService = ServiceLocator.Get<MockEffectService>();
+        _effectService = ServiceLocator.Get<EffectService>();
     }
 
     // Update is called once per frame
