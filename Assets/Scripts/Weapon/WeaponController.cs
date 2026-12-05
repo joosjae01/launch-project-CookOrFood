@@ -54,7 +54,7 @@ public class WeaponController : MonoBehaviour
             {
                 _targetPos = _weaponData.CurrentTarget.transform.position;
                 _targetPos.y = _muzzlePoint.position.y;
-                GameManager.Instance.CurrentPlayer.transform.LookAt(_targetPos);
+                ServiceLocator.Get<PlayerController>().transform.LookAt(_targetPos);
                 _weaponData.OnFired?.Invoke(_muzzlePoint, false, _weaponData.Prefab);
                 _weaponData.OnLateFire?.Invoke(_muzzlePoint, _weaponData);
             }
