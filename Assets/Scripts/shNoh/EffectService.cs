@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class EffectService : MonoBehaviour, IEffectService
 {
-    private Dictionary<ContinuousVFXData, IPoolable> _takedPrefabs;
+    private Dictionary<AuraVFXData, IPoolable> _takedPrefabs;
     private IPoolService _poolService;
 
     private void Awake()
@@ -25,23 +25,19 @@ public class EffectService : MonoBehaviour, IEffectService
 
     public void PlayAura(GameObject prefab, Transform target)
     {
-        ContinuousVFXData tempData = new ContinuousVFXData();
-        tempData.Prefab = prefab;
-        tempData.Target = target;
+        AuraVFXData tempData = new AuraVFXData(prefab, target);
         if (_takedPrefabs.ContainsKey(tempData))
         {
             return;
         }
         IPoolable tempObject = _poolService.Take(prefab);
-        tempObject.GameObject.GetComponent<ContinuousVFX>().Target = target;
+        tempObject.GameObject.GetComponent<AuraVFX>().Target = target;
         _takedPrefabs.Add(tempData, tempObject);
     }
 
     public void StopAura(GameObject prefab, Transform target)
     {
-        ContinuousVFXData tempData = new ContinuousVFXData();
-        tempData.Prefab = prefab;
-        tempData.Target = target;
+        AuraVFXData tempData = new AuraVFXData(prefab, target);
         if (!_takedPrefabs.ContainsKey(tempData))
         {
             return;
