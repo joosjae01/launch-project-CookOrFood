@@ -26,8 +26,8 @@ public class EffectService : MonoBehaviour, IEffectService
     public void PlayAura(GameObject prefab, Transform target)
     {
         ContinuousVFXData tempData = new ContinuousVFXData();
-        tempData.prefab = prefab;
-        tempData.target = target;
+        tempData.Prefab = prefab;
+        tempData.Target = target;
         if (_takedPrefabs.ContainsKey(tempData))
         {
             return;
@@ -40,8 +40,8 @@ public class EffectService : MonoBehaviour, IEffectService
     public void StopAura(GameObject prefab, Transform target)
     {
         ContinuousVFXData tempData = new ContinuousVFXData();
-        tempData.prefab = prefab;
-        tempData.target = target;
+        tempData.Prefab = prefab;
+        tempData.Target = target;
         if (!_takedPrefabs.ContainsKey(tempData))
         {
             return;

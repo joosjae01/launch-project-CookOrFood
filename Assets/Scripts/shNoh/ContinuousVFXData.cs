@@ -4,6 +4,6 @@ using System;
 [Serializable]
 public struct ContinuousVFXData
 {
-    public GameObject prefab;
-    public Transform target;
+    public GameObject Prefab;
+    public Transform Target;
 }
