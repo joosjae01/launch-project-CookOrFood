@@ -7,7 +7,7 @@
             "id": "ebaad8dd-1eac-4c46-977e-35937b6060b3",
             "actions": [
                 {
-                    "name": "RequestWind",
+                    "name": "WindVFX",
                     "type": "Button",
                     "id": "94136b3e-9efe-43e9-a246-10d1f0279a69",
                     "expectedControlType": "",
@@ -16,7 +16,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "RequestLevelUp",
+                    "name": "LevelUpVFX",
                     "type": "Button",
                     "id": "fa223096-cbe9-40bb-86b7-9569a5b716db",
                     "expectedControlType": "",
@@ -25,9 +25,18 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "RequestBurning",
+                    "name": "BurningVFX",
                     "type": "Button",
                     "id": "a5475197-d503-4f42-9b69-e57b32b2c5a7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "StopBurningVFX",
+                    "type": "Button",
+                    "id": "70eda2a3-97f9-4c5e-8ea4-c830f51310ef",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -42,7 +51,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";PC",
-                    "action": "RequestWind",
+                    "action": "WindVFX",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -53,7 +62,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";PC",
-                    "action": "RequestLevelUp",
+                    "action": "LevelUpVFX",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -64,7 +73,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";PC",
-                    "action": "RequestBurning",
+                    "action": "BurningVFX",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1f7d8550-3322-4906-9f72-a65334da09ce",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "StopBurningVFX",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

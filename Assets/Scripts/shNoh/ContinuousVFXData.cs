@@ -5,5 +5,5 @@ using System;
 public struct ContinuousVFXData
 {
     public GameObject prefab;
-    public Transform takedPrefab;
+    public Transform target;
 }

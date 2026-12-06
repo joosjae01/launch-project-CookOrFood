@@ -467,6 +467,7 @@ MonoBehaviour:
   _windInput: {fileID: -4631708625318312220, guid: d168a7906400e4c49a1a0c3722fb6112, type: 3}
   _levelUpInput: {fileID: 7373750372423367078, guid: d168a7906400e4c49a1a0c3722fb6112, type: 3}
   _burningInput: {fileID: -8373890661599224740, guid: d168a7906400e4c49a1a0c3722fb6112, type: 3}
+  _stopBurningInput: {fileID: -957039868259816740, guid: d168a7906400e4c49a1a0c3722fb6112, type: 3}
   _windVFXPrefab: {fileID: 1574516568193800055, guid: e563edd5302ec2340a5bc06e57d1e901, type: 3}
   _levelUpVFXPrefab: {fileID: 4557073698510574151, guid: 152b26d6bb970d14192b83bf861851d0, type: 3}
   _burningVFXPrefab: {fileID: 5712219488875869251, guid: 29f4c72f9a1d9d446945740c2819895b, type: 3}
