@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ContinuousVFX : MonoBehaviour, IPoolable
+public class AuraVFX : MonoBehaviour, IPoolable
 {
     public Transform Target;
 
