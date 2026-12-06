@@ -52,6 +52,6 @@ public class MockEffectService : MonoBehaviour, IEffectService
         else
         {
 
-        }
+        } 
     }
 }
