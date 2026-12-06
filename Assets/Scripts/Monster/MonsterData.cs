@@ -18,7 +18,7 @@ public class MonsterData
 
     public ObservableProperty<float> CurrentHealth = new(0);
     public ObservableProperty<float> MaxHealth= new(0);
-    public Action<IMonster> OnKilled;
+    public Action<MonsterController> OnKilled;
 
     public MonsterData(MonsterSO so)
     {

@@ -20,7 +20,7 @@ public class TrophySpawner : MonoBehaviour
     private void OnEnable() => BindEvent();
     private void OnDisable() => UnBindEvent();
 
-    private void SpawnTrophies(IMonster monster)
+    private void SpawnTrophies(MonsterController monster)
     {
         foreach(GameObject trophy in _trophies) SpawnTrophy(trophy);
     }

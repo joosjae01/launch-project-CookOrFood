@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public interface IMonster
-{
-    public GameObject GameObject { get; }
-}
+//public interface IMonster
+//{
+//    public GameObject GameObject { get; }
+//}

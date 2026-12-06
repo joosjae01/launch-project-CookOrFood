@@ -6,7 +6,7 @@ public class MonsterScanner : MonoBehaviour
     //TODO : 테스트 환경을 위해 직렬화 함, 추후 제거할 것
     [SerializeField] private MonsterController _target;
     
-    private List<IMonster> _currentMonster = new();
+    private List<MonsterController> _currentMonster = new();
     private float _minDist;
 
     private void OnEnable() => BindEnterAction();

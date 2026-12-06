@@ -10,6 +10,8 @@ public class BossBurgerEventSender : MonoBehaviour
 
     private HashSet<GameObject> _player = new(); 
 
+    // ---------- Event Method ----------
+    
     private void Awake() => CacheComponents();
 
     private void OnTriggerEnter(Collider other)
@@ -24,12 +26,16 @@ public class BossBurgerEventSender : MonoBehaviour
             other.gameObject.GetComponent<IDamageable>().TakeDamage(_attack.JumpDamage);
         }
     }
+    
+    // ---------- Private Method ----------
 
     private void CacheComponents()
     {
         _attack = GetComponentInParent<BurgerAttack>();
         _collider = GetComponent<BoxCollider>();
     }
+    
+    // ---------- Public Method ----------
 
     public void OnJumpStart()
     {

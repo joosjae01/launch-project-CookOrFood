@@ -22,8 +22,9 @@ public class BurgerAttack : AttackBase
     
     private IEnumerator BezierCurveJump()
     {
-        transform.LookAt(_targetPlayer.transform);   
+        transform.LookAt(_targetPlayer.transform);
         _lastPlayerPos = _targetPlayer.transform.position;
+        
         Vector3 start = transform.position;
         Vector3 end = _lastPlayerPos;
         Vector3 jumpPoint = new Vector3((end.x + start.x) / 2, 10f, (end.z + start.z) / 2);
@@ -77,6 +78,7 @@ public class BurgerAttack : AttackBase
         
         if(_targetPlayer == null) _targetPlayer = ServiceLocator.Get<PlayerController>();
         transform.LookAt(_targetPlayer.transform);
+        _lastPlayerPos = _targetPlayer.transform.position;
     }
 
     public void OnJumpStart()

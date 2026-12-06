@@ -33,7 +33,7 @@ public class CombatStage : CombatStageBase
         }
     }
 
-    protected override void MonsterDead(IMonster monster)
+    protected override void MonsterDead(MonsterController monster)
     {
         RemainMonsterList.Remove(monster);
 
