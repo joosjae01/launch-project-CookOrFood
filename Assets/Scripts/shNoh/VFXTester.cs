@@ -6,10 +6,11 @@ public class VFXTester : MonoBehaviour
     [SerializeField] private InputActionReference _windInput;
     [SerializeField] private InputActionReference _levelUpInput;
     [SerializeField] private InputActionReference _burningInput;
+    [SerializeField] private InputActionReference _stopBurningInput;
     [SerializeField] private GameObject _windVFXPrefab;
     [SerializeField] private GameObject _levelUpVFXPrefab;
     [SerializeField] private GameObject _burningVFXPrefab;
-    VFXService _effectService;
+    IEffectService _effectService;
 
     private void OnEnable()
     {
@@ -19,7 +20,7 @@ public class VFXTester : MonoBehaviour
     
     void Start()
     {
-        _effectService = ServiceLocator.Get<VFXService>();
+        _effectService = ServiceLocator.Get<IEffectService>();
     }
 
     private void OnDisable()
@@ -33,6 +34,7 @@ public class VFXTester : MonoBehaviour
         _windInput.action.Enable();
         _levelUpInput.action.Enable();
         _burningInput.action.Enable();
+        _stopBurningInput.action.Enable();
     }
 
     private void BindDisableInputs()
@@ -40,6 +42,7 @@ public class VFXTester : MonoBehaviour
         _windInput.action.Disable();
         _levelUpInput.action.Disable();
         _burningInput.action.Disable();
+        _stopBurningInput.action.Disable();
     }
 
     private void BindInputActions()
@@ -47,6 +50,7 @@ public class VFXTester : MonoBehaviour
         _windInput.action.performed += OnRequestWind;
         _levelUpInput.action.performed += OnRequestLevelUp;
         _burningInput.action.performed += OnRequestBurning;
+        _stopBurningInput.action.performed += OnStopBurning;
     }
 
     private void UnbindInputActions()
@@ -54,20 +58,26 @@ public class VFXTester : MonoBehaviour
         _windInput.action.performed -= OnRequestWind;
         _levelUpInput.action.performed -= OnRequestLevelUp;
         _burningInput.action.performed -= OnRequestBurning;
+        _stopBurningInput.action.performed -= OnStopBurning;
     }
 
     private void OnRequestWind(InputAction.CallbackContext ctx)
     {
-        _effectService.PlayTemporaryVFX(_windVFXPrefab, transform.position);
+        _effectService.PlayInstantVFX(_windVFXPrefab, transform.position);
     }
 
     private void OnRequestLevelUp(InputAction.CallbackContext ctx)
     {
-        _effectService.PlayContinuousVFX(_levelUpVFXPrefab, transform);
+        _effectService.PlayAura(_levelUpVFXPrefab, transform);
     }
 
     private void OnRequestBurning(InputAction.CallbackContext ctx)
     {
-        _effectService.PlayContinuousVFX(_burningVFXPrefab, transform);
+        _effectService.PlayAura(_burningVFXPrefab, transform);
+    }
+
+    private void OnStopBurning(InputAction.CallbackContext ctx)
+    {
+        _effectService.StopAura(_burningVFXPrefab, transform);
     }
 }

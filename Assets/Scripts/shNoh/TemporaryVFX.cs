@@ -5,19 +5,20 @@ public class TemporaryVFX : MonoBehaviour, IPoolable
 {
     private ParticleSystem _particleSystem;
 
-    private void OnEnable()
+    private void Awake()
     {
         _particleSystem = GetComponent<ParticleSystem>();
     }
 
     private void Update()
     {
-        if (!_particleSystem.isPlaying)
+        // 일시적 VFX가 재생 종료되면 풀로 되돌아간다
+        if (_particleSystem.isPlaying)
         {
-            Debug.Log($"{name} : 파티클 시스템 종료됨");
-            Debug.Log($"{name} : 파티클 시간 {_particleSystem.main.duration} 초");
-            ReturnToPool();
+            return;
         }
+        
+        ReturnToPool();
     }
     
     public GameObject GameObject { get => gameObject; }
@@ -27,9 +28,4 @@ public class TemporaryVFX : MonoBehaviour, IPoolable
     {
         Source.Push(this);
     }
-
-    /*private void OnParticleSystemStopped()
-    {
-        transform.gameObject.SetActive(false);
-    }*/
 }
