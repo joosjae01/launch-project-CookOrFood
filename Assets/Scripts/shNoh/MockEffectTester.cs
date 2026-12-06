@@ -1,73 +1,19 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class MockEffectTester : MonoBehaviour
 {
-    [SerializeField] private InputActionReference _windInput;
-    [SerializeField] private InputActionReference _levelUpInput;
-    [SerializeField] private InputActionReference _burningInput;
-    [SerializeField] private GameObject _windVFXPrefab;
-    [SerializeField] private GameObject _levelUpVFXPrefab;
-    [SerializeField] private GameObject _burningVFXPrefab;
-    EffectService _effectService;
-
-    private void OnEnable()
-    {
-        BindEnableInputs();
-        BindInputActions();
-    }
-    
+    [SerializeField] private GameObject _prefab;
+    IEffectService _effectService;
     void Start()
     {
-        _effectService = ServiceLocator.Get<EffectService>();
+        _effectService = ServiceLocator.Get<IEffectService>();
     }
 
-    private void OnDisable()
+    // Update is called once per frame
+    void Update()
     {
-        UnbindInputActions();
-        BindDisableInputs();
-    }
-
-    private void BindEnableInputs()
-    {
-        _windInput.action.Enable();
-        _levelUpInput.action.Enable();
-        _burningInput.action.Enable();
-    }
-
-    private void BindDisableInputs()
-    {
-        _windInput.action.Disable();
-        _levelUpInput.action.Disable();
-        _burningInput.action.Disable();
-    }
-
-    private void BindInputActions()
-    {
-        _windInput.action.performed += OnRequestWind;
-        _levelUpInput.action.performed += OnRequestLevelUp;
-        _burningInput.action.performed += OnRequestBurning;
-    }
-
-    private void UnbindInputActions()
-    {
-        _windInput.action.performed -= OnRequestWind;
-        _levelUpInput.action.performed -= OnRequestLevelUp;
-        _burningInput.action.performed -= OnRequestBurning;
-    }
-
-    private void OnRequestWind(InputAction.CallbackContext ctx)
-    {
-        _effectService.PlayInstantVFX(_windVFXPrefab, transform.position);
-    }
-
-    private void OnRequestLevelUp(InputAction.CallbackContext ctx)
-    {
-        _effectService.PlayAura(_levelUpVFXPrefab, transform);
-    }
-
-    private void OnRequestBurning(InputAction.CallbackContext ctx)
-    {
-        _effectService.PlayAura(_burningVFXPrefab, transform);
+        _effectService.PlayInstantVFX(gameObject, transform.position);
+        _effectService.PlayAura(_prefab, transform);
+        _effectService.StopAura(_prefab, transform);
     }
 }

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,7 +7,7 @@ public class MockEffectService : MonoBehaviour, IEffectService
 
     private void Awake()
     {
-        ServiceLocator.Register<MockEffectService>(this);
+        ServiceLocator.Register<IEffectService>(this);
     }
 
     public void PlayInstantVFX(GameObject prefab, Vector3 position)
@@ -53,6 +52,6 @@ public class MockEffectService : MonoBehaviour, IEffectService
         else
         {
 
-        }
+        } 
     }
 }
