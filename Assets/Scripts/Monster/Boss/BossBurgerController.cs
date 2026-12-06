@@ -1,3 +1,4 @@
+using Unity.Behavior;
 using UnityEngine;
 
 public class BossBurgerController : MonoBehaviour, IPoolable, IMonster
@@ -15,6 +16,7 @@ public class BossBurgerController : MonoBehaviour, IPoolable, IMonster
     [SerializeField] private Animator _animator;
     
     private PlayerController _player;
+    [SerializeField] private BehaviorGraphAgent _behaviorAgent;
     
     public MonsterData Data { get; private set; }
     public GameObject GameObject { get => gameObject; }
@@ -34,11 +36,15 @@ public class BossBurgerController : MonoBehaviour, IPoolable, IMonster
     {
         if (_attackType == null) _attackType = GetComponent<AttackBase>();
         if (Data == null) Data = new MonsterData(_monsterSO);
+        if (_behaviorAgent == null) _behaviorAgent = GetComponent<BehaviorGraphAgent>();
     }
 
     private void Init()
     {
         _player = ServiceLocator.Get<PlayerController>();
+        _behaviorAgent.SetVariableValue("Player", _player.transform);
+        _behaviorAgent.SetVariableValue("AttackType", _attackType);
+        _behaviorAgent.SetVariableValue("AttackCoolTime", Data.AttackCoolTime);
     }
     
     // ---------- Public Method ----------

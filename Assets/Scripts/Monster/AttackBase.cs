@@ -4,11 +4,11 @@ using UnityEngine;
 public abstract class AttackBase : MonoBehaviour
 {
     [SerializeField] protected PlayerController _targetPlayer;
-    [SerializeField] protected MonsterController _monsterController;
+    protected IMonster _monster;
     
     public void Awake()
     {
-        _monsterController = GetComponent<MonsterController>();
+        _monster = GetComponent<IMonster>();
     }
 
     public void Start()

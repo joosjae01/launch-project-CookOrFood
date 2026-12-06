@@ -37,7 +37,6 @@ public class MonsterController : MonoBehaviour,IPoolable,IDamageable, IMonster
         if (_attackType == null) _attackType = GetComponent<AttackBase>();
         if (Data == null) Data = new MonsterData(_monsterSO);
         if (_behaviorAgent == null) _behaviorAgent = GetComponent<BehaviorGraphAgent>();
-        
     }
 
     private void Init()
@@ -48,7 +47,6 @@ public class MonsterController : MonoBehaviour,IPoolable,IDamageable, IMonster
         _behaviorAgent.SetVariableValue("moveSpeed", Data.Speed);
         _behaviorAgent.SetVariableValue("attackRange", Data.AttackRange);
         _behaviorAgent.SetVariableValue("attackCoolTime", Data.AttackCoolTime);
-        
     }
     
     // ---------- Public Method ----------

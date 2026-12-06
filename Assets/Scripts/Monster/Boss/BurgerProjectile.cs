@@ -1,16 +1,87 @@
 using UnityEngine;
 
-public class BurgerProjectile : MonoBehaviour
+public class BurgerProjectile : MonoBehaviour, IPoolable
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [Header("Player Layer")]
+    [SerializeField] private LayerMask _playerLayerMask;
+    
+    [Header("Wall Layer")]
+    [SerializeField] private LayerMask _wallLayerMask;
+    
+    [Header("Speed")]
+    [SerializeField] private float _projectileSpeed;
+    
+    [Header("Life Time")]
+    [SerializeField] private float _lifeTime;
+    
+    private Coroutine _returnRoutine;
+    private WaitForSeconds _waitForReturn;
+
+    [HideInInspector] public float Damage;
+    [HideInInspector] public Vector3 moveDir;
+    public GameObject GameObject { get => gameObject; }
+    public ObjectPool Source { get; set; }
+
+    // ---------- Event Method ----------
+
+    private void Awake() => CacheComponents();
+    
+    private void OnEnable()
     {
-        
+        StartReturnRoutine();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnDisable()
     {
-        
+        StopReturnRoutine();
+    }
+
+    private void FixedUpdate()
+    {
+        transform.Translate(moveDir * (_projectileSpeed * Time.deltaTime), Space.World);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (_playerLayerMask.Contains(other))
+        {
+            other.GetComponent<IDamageable>().TakeDamage(Damage);
+            ReturnToPool();
+        }
+        else if (_wallLayerMask.Contains(other))
+        {
+            ReturnToPool();
+        }
+    }
+
+    // ----------------------------------
+
+    private void CacheComponents()
+    {
+        _waitForReturn = new WaitForSeconds(_lifeTime);
+    }
+    
+    private void StartReturnRoutine()
+    {
+        if (_returnRoutine != null) return;
+        _returnRoutine = StartCoroutine(ReturnRoutine());
+    }
+
+    private void StopReturnRoutine()
+    {
+        if (_returnRoutine == null) return;
+        StopCoroutine(_returnRoutine);
+        _returnRoutine = null;
+    }
+    
+    private IEnumerator ReturnRoutine()
+    {
+        yield return _waitForReturn;
+        ReturnToPool();
+    }
+    
+    public void ReturnToPool()
+    {
+        Source.Push(this);
     }
 }
