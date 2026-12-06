@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TempVFXPoolData
   m_EditorClassIdentifier: Assembly-CSharp::PoolableDataSO
   _poolContexts:
-  - Prefab: {fileID: 6426256190938255714, guid: 2b234aa3fbca2cc4bac107ae891e8b5f, type: 3}
+  - Prefab: {fileID: 1574516568193800055, guid: e563edd5302ec2340a5bc06e57d1e901, type: 3}
     Count: 7
   - Prefab: {fileID: 4557073698510574151, guid: 152b26d6bb970d14192b83bf861851d0, type: 3}
     Count: 13
