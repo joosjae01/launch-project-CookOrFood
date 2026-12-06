@@ -11,6 +11,8 @@ public class ChiliRangeAttack : AttackBase
     
     public override void StartAttack()
     {
+        IsAttacking = true;
+        
         _controller = _monster.GameObject.GetComponent<MonsterController>();
         
         _controller.Animator.SetTrigger("Attack");
@@ -36,6 +38,7 @@ public class ChiliRangeAttack : AttackBase
             
             projectile.moveDir = new Vector3(dir.x, 0, dir.z);
         });
-        
+
+        IsAttacking = false;
     }
 }

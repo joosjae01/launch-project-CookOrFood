@@ -66,6 +66,7 @@ public class MonsterController : MonoBehaviour,IPoolable,IDamageable, IMonster
         Debug.Log("몬스터 사망");
         Data.OnKilled?.Invoke(this);
         Data.SetIsDeadData(true);
+        _behaviorAgent.enabled = false;
         
         _animator.SetTrigger("Dead");
 
@@ -82,6 +83,7 @@ public class MonsterController : MonoBehaviour,IPoolable,IDamageable, IMonster
     {
         Data.CurrentHealth.Value = Data.MaxHealth.Value;
         Data.SetIsDeadData(false);
+        _behaviorAgent.enabled = true;
     }
     
     public void ReturnToPool()
