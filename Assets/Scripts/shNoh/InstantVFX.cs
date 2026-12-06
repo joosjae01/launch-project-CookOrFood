@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class TemporaryVFX : MonoBehaviour, IPoolable
+public class InstantVFX : MonoBehaviour, IPoolable
 {
     private ParticleSystem _particleSystem;
 
