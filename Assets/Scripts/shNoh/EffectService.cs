@@ -35,9 +35,6 @@ public class EffectService : MonoBehaviour, IEffectService
         IPoolable tempObject = _poolService.Take(prefab);
         tempObject.GameObject.GetComponent<ContinuousVFX>().Target = target;
         _takedPrefabs.Add(tempData, tempObject);
-        Debug.Log($"요청한 프리팹 : {prefab.name}");
-        Debug.Log($"생성한 프리팹 복사본 : {tempObject.GameObject.name}");
-        Debug.Log($"사전에 저장한 값은 : {_takedPrefabs[tempData].GameObject.name}");
     }
 
     public void StopAura(GameObject prefab, Transform target)

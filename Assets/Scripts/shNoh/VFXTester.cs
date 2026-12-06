@@ -63,21 +63,25 @@ public class VFXTester : MonoBehaviour
 
     private void OnRequestWind(InputAction.CallbackContext ctx)
     {
+        Debug.Log("테스터 : 타격 효과 요청");
         _effectService.PlayInstantVFX(_windVFXPrefab, transform.position);
     }
 
     private void OnRequestLevelUp(InputAction.CallbackContext ctx)
     {
+        Debug.Log("테스터 : 레벨업 효과 요청");
         _effectService.PlayAura(_levelUpVFXPrefab, transform);
     }
 
     private void OnRequestBurning(InputAction.CallbackContext ctx)
     {
+        Debug.Log($"테스터 : 화상 효과 요청");
         _effectService.PlayAura(_burningVFXPrefab, transform);
     }
 
     private void OnStopBurning(InputAction.CallbackContext ctx)
     {
+        Debug.Log("테스터 : 화상 효과 종료 요청");
         _effectService.StopAura(_burningVFXPrefab, transform);
     }
 }
