@@ -11,7 +11,7 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     private void Awake()
     {
-        GameManager.Instance.CurrentPlayer = this;
+        //GameManager.Instance.CurrentPlayer = this;
         ServiceLocator.Register<PlayerController>(this);
         ServiceLocator.Register<PlayerData>(_playerData);
     }

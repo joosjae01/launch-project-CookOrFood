@@ -13,14 +13,14 @@ public class StageManager : SingletonBehaviour<StageManager>
     private Dictionary<int, SO_ChapterMonster> _chapterMonsterDic = new();
     private StageBase _tutorialStage;
     private StageBase _bossStage;
+    private StageBase _currentStage;
     private List<StageBase> _combatStageList = new();
     private List<StageBase> _eventStageList = new();
+    private GameObject _stagePrefab;
+    private Vector3 _mapPosition;
     private int _stageIndex;
     private int _shuffleIndex;
     private int _currentChapterIndex;
-    private StageBase _currentStage;
-    private GameObject _stagePrefab;
-    private Vector3 _mapPosition;
 
     public StageBase CurrentStage { get => _currentStage; }
     public event Action OnEntered;
@@ -42,7 +42,7 @@ public class StageManager : SingletonBehaviour<StageManager>
         SetMonsterList();
     }
     
-    // ----------------------------------
+    // ---------- Private Method ----------
 
     private void InitStages()
     { 
@@ -130,19 +130,15 @@ public class StageManager : SingletonBehaviour<StageManager>
                 (_combatStageList[index], _combatStageList[i - 1]);
         }
     }
-    
-    // 몬스터 킬 테스트용 InputSystem 
-    private void ActionExit(InputAction.CallbackContext context)
+    private void SetMonsterList()
     {
-        if (_currentStage is TutorialStage || _currentStage is CombatStage)
+        for (int i = 0; i < _chapterMonsters.Count; i++)
         {
-            if (_currentStage.RemainMonsterList.Count == 0) return;
-            _currentStage.RemainMonsterList[0].Dead();
-            return;
+            _chapterMonsterDic[i] = _chapterMonsters[i];
         }
-
-        _currentStage.ClearStage();
     }
+    
+    // ---------- Public Method ----------
 
     public void ExitStage()
     {
@@ -157,15 +153,7 @@ public class StageManager : SingletonBehaviour<StageManager>
         
         StartStage();
     }
-
-    private void SetMonsterList()
-    {
-        for (int i = 0; i < _chapterMonsters.Count; i++)
-        {
-            _chapterMonsterDic[i] = _chapterMonsters[i];
-        }
-    }
-
+    
     // 챕터별 MonsterList 반환해주는 함수
     public SO_ChapterMonster GetMonsterList()
     {

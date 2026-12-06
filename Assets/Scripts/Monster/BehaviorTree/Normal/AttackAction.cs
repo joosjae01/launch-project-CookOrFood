@@ -14,7 +14,12 @@ public partial class AttackAction : Action
     {
         AttackBase.Value.StartAttack();
         
-        return Status.Success;
+        return Status.Running;
+    }
+
+    protected override Status OnUpdate()
+    {
+        return AttackBase.Value.IsAttacking ? Status.Running : Status.Success;
     }
 }
 

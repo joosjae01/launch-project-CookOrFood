@@ -4,9 +4,6 @@ using UnityEngine;
 
 public class MonsterProjectile : MonoBehaviour, IPoolable
 {
-    [Header("Pool Type")]
-    [field: SerializeField] public PoolableType PoolableType { get; set; }
-    
     [Header("Player Layer")]
     [SerializeField] private LayerMask _playerLayerMask;
     

@@ -1,7 +1,4 @@
-using UnityEngine;
 using System;
-using Unity.Behavior;
-using Action = System.Action;
 
 public class MonsterData
 {
