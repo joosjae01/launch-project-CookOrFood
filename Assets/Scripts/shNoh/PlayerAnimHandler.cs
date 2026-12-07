@@ -11,7 +11,7 @@ public class PlayerAnimHandler : MonoBehaviour
 
     private void Awake()
     {
-        _animator = GetComponent<Animator>();
+        _animator = GetComponentInChildren<Animator>();
         foreach (PlayerAnimData data in _animDatas)
         {
             _animDict.Add(data.Type, data.Clip.name);
