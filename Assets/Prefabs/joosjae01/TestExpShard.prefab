@@ -128,7 +128,7 @@ MonoBehaviour:
   _playerLayer:
     serializedVersion: 2
     m_Bits: 512
-  _expAmount: 5
+  _expAmount: 100
   _moveSpeed: 1
   <Name>k__BackingField: ExpShard
   <CanCollect>k__BackingField: 0
