@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -52,8 +53,8 @@ public class WeaponController : MonoBehaviour
             _weaponData.CurrentTarget = _scanner.GetTarget();
             if (_weaponData.CurrentTarget != null)
             {
-                _targetPos = _weaponData.CurrentTarget.transform.position;
-                _targetPos.y = _muzzlePoint.position.y;
+                PlayerController player = ServiceLocator.Get<PlayerController>();
+                _targetPos = new Vector3(_weaponData.CurrentTarget.transform.position.x, player.transform.position.y, _weaponData.CurrentTarget.transform.position.z);
                 ServiceLocator.Get<PlayerController>().transform.LookAt(_targetPos);
                 _weaponData.OnFired?.Invoke(_muzzlePoint, false, _weaponData.Prefab);
                 _weaponData.OnLateFire?.Invoke(_muzzlePoint, _weaponData);
