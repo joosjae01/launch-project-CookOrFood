@@ -9,7 +9,10 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 _moveDirection;
     private Rigidbody _rigidbody;
 
-    private void Awake() => CacheComponents();
+    private void Awake()
+    {
+        CacheComponents();
+    }
     
     private void OnEnable()
     {
@@ -19,6 +22,7 @@ public class PlayerMovement : MonoBehaviour
     private void Start()
     {
         BindInputActions();
+        _playerData = ServiceLocator.Get<PlayerData>();
     }
 
     private void FixedUpdate()
@@ -61,7 +65,6 @@ public class PlayerMovement : MonoBehaviour
     
     private void CacheComponents()
     {
-        _playerData = GetComponent<PlayerData>();
         _rigidbody = GetComponent<Rigidbody>();
     }
 }
