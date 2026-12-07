@@ -36,6 +36,19 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
         if (Data == null) Data = new MonsterData(_monsterSO);
         if (_behaviorAgent == null) _behaviorAgent = GetComponent<BehaviorGraphAgent>();
     }
+
+    private void DataOff()
+    {
+        Data.SetIsDeadData(true);
+        _behaviorAgent.enabled = false;
+    }
+    
+    private void DataReset()
+    {
+        Data.CurrentHealth.Value = Data.MaxHealth.Value;
+        Data.SetIsDeadData(false);
+        _behaviorAgent.enabled = true;
+    }
     
     // ---------- Public Method ----------
     
@@ -45,6 +58,8 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
 
         if (Data.CurrentHealth.Value <= 0)
         {
+            if (Data.IsDead) return;
+            
             Dead();
         }
     }
@@ -53,8 +68,8 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     {
         Debug.Log("몬스터 사망");
         Data.OnKilled?.Invoke(this);
-        Data.SetIsDeadData(true);
-        _behaviorAgent.enabled = false;
+
+        DataOff();
         
         _animator.SetTrigger("Dead");
 
@@ -67,12 +82,7 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
         });
     }
     
-    public void DataReset()
-    {
-        Data.CurrentHealth.Value = Data.MaxHealth.Value;
-        Data.SetIsDeadData(false);
-        _behaviorAgent.enabled = true;
-    }
+    
     
     public void ReturnToPool()
     {
