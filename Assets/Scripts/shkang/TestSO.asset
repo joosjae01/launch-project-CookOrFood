@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cd50355a0d0911e4aadaad614b284ec2, type: 3}
-  m_Name: Test
+  m_Name: TestSO
   m_EditorClassIdentifier: Assembly-CSharp::PoolableDataSO
   _poolContexts:
   - Prefab: {fileID: 5638532714569290031, guid: 08c5ff0dda9da2d41a571c822a92d016, type: 3}
@@ -21,3 +21,9 @@ MonoBehaviour:
     Count: 30
   - Prefab: {fileID: 6987462061104047226, guid: fc4689864d9d7624380ef72139fe8413, type: 3}
     Count: 5
+  - Prefab: {fileID: 8163741608181358528, guid: 6727e92d53256a84cb3fb24b7ce7bb3e, type: 3}
+    Count: 39
+  - Prefab: {fileID: 4121966574608110467, guid: 799abb29cf59ce44a93c19aab86700bd, type: 3}
+    Count: 17
+  - Prefab: {fileID: 6332222039848104685, guid: 858b5a29bcc821e4792058604382db6d, type: 3}
+    Count: 14

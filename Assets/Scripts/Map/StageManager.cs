@@ -6,7 +6,7 @@ using Random = UnityEngine.Random;
 
 public class StageManager : SingletonBehaviour<StageManager>
 {
-    [SerializeField] private GameObject _player;
+    [SerializeField] private PlayerController _player;
     [SerializeField] private List<StageBase> _stages;
     [SerializeField] private List<SO_ChapterMonster> _chapterMonsters;
     
@@ -38,6 +38,7 @@ public class StageManager : SingletonBehaviour<StageManager>
 
     private void Start()
     {
+        _player = ServiceLocator.Get<PlayerController>();
         StartStage();
         SetMonsterList();
     }

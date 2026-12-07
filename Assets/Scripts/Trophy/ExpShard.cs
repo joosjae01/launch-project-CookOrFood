@@ -17,13 +17,9 @@ public class ExpShard : MonoBehaviour, ICollectable, IPoolable
     [SerializeField] private PlayerData _targetData;
     private Vector3 _moveTo;
 
-    private void Awake()
-    {
-        _targetData = GameManager.Instance.CurrentPlayerData;
-    }
-
     private void OnEnable()
     {
+        if(_targetData == null) _targetData = ServiceLocator.Get<PlayerData>();
         CanCollect = false;
     }
 
