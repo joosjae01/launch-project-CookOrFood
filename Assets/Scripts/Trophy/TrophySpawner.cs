@@ -19,6 +19,7 @@ public class TrophySpawner : MonoBehaviour
     private void OnEntered()
     {
         monsters.Clear();
+        CleanTrophies();
         monsters = StageManager.Instance.CurrentStage.RemainMonsterList;
 
         foreach(MonsterController monster in monsters) monster.Data.OnKilled += SpawnTrophies;
@@ -34,6 +35,15 @@ public class TrophySpawner : MonoBehaviour
                 if(trophy is ExpShard) trophy.CanCollect = true;
             }
         }
+    }
+
+    private void CleanTrophies()
+    {
+        foreach(ICollectable trophy in _currentTrophies)
+        {
+            (trophy as IPoolable).ReturnToPool();
+        }
+        _currentTrophies.Clear();
     }
 
     private void SpawnTrophies(MonsterController monster)
