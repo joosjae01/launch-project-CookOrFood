@@ -1,0 +1,347 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5056090773406275261
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4633838666782849940}
+  - component: {fileID: 8109818199313177405}
+  - component: {fileID: 8532504767172664738}
+  - component: {fileID: 5037147394258040815}
+  - component: {fileID: 5081279762079373882}
+  - component: {fileID: 7950994533114425036}
+  - component: {fileID: 3536422057425287053}
+  m_Layer: 8
+  m_Name: OnionMonster
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4633838666782849940
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5056090773406275261}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.19, y: -0, z: -0.16847}
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 1905765615274892519}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &8109818199313177405
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5056090773406275261}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!135 &8532504767172664738
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5056090773406275261}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.31
+  m_Center: {x: 0, y: 0.31, z: 0}
+--- !u!195 &5037147394258040815
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5056090773406275261}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!114 &5081279762079373882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5056090773406275261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
+  m_Graph: {fileID: 2370977652404837272, guid: ee0752e19ec404449865cd0d44820438, type: 2}
+  m_BlackboardVariableOverridesList:
+  - rid: 5291488935379468358
+  - rid: 5291488935379468359
+  - rid: 5291488935379468360
+  - rid: 5291488935379468361
+  m_OriginalGraph: {fileID: 0}
+  m_IsInitialised: 0
+  m_IsStarted: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 5291488935379468358
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 5056090773406275261}
+    - rid: 5291488935379468359
+      type: {class: 'BlackboardVariable`1[[UnityEngine.AI.NavMeshAgent, UnityEngine.AIModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 422985167079645275
+          m_Value1: 16097819438229736777
+        Name: navMeshAgent
+        m_Value: {fileID: 5037147394258040815}
+    - rid: 5291488935379468360
+      type: {class: 'BlackboardVariable`1[[AttackBase, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 11679799789133679240
+          m_Value1: 17133944997896732686
+        Name: attackType
+        m_Value: {fileID: 3536422057425287053}
+    - rid: 5291488935379468361
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Animator, UnityEngine.AnimationModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 464331698873282680
+          m_Value1: 1055231988973756411
+        Name: animator
+        m_Value: {fileID: 810960500624965383}
+--- !u!114 &7950994533114425036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5056090773406275261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5e700372789714ca4abce4c6f84fed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NormalMonsterController
+  <Type>k__BackingField: 1
+  _attackType: {fileID: 3536422057425287053}
+  _monsterSO: {fileID: 11400000, guid: 0f949c67340061546b3e0ac997bcef57, type: 2}
+  _animator: {fileID: 810960500624965383}
+--- !u!114 &3536422057425287053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5056090773406275261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fb06177c5dd412469417dd9a753d6f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OnionRushAttack
+  _targetPlayer: {fileID: 0}
+  _playerLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  _wallLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  _lookPlayerTime: 1
+  _rushAttackTime: 0.7
+  _rushSpeed: 7
+--- !u!1001 &2159505466095336204
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4633838666782849940}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.48
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -89.98021
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1894397464635789622, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -2.8066837e-14
+      objectReference: {fileID: 0}
+    - target: {fileID: -1894397464635789622, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1894397464635789622, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_Name
+      value: Onion_Idle
+      objectReference: {fileID: 0}
+    - target: {fileID: 3686811103812994891, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_DirtyAABB
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3686811103812994891, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: -0.0029294938
+      objectReference: {fileID: 0}
+    - target: {fileID: 3686811103812994891, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: 0.00048850477
+      objectReference: {fileID: 0}
+    - target: {fileID: 3686811103812994891, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.315674
+      objectReference: {fileID: 0}
+    - target: {fileID: 3686811103812994891, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.29614252
+      objectReference: {fileID: 0}
+    - target: {fileID: 3686811103812994891, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.47631848
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 810960500624965383}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 929371934189149599}
+  m_SourcePrefab: {fileID: 100100000, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+--- !u!1 &1241149711737243229 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+  m_PrefabInstance: {fileID: 2159505466095336204}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &810960500624965383
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241149711737243229}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1200e67f5b0e91b4a9d9bc07c56ba6c0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &929371934189149599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241149711737243229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b3803823a459bf4fabd1c61a322fd0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OnionEventSender
+--- !u!4 &1905765615274892519 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: de60c8a3a0430c74286fec52c2f28f0f, type: 3}
+  m_PrefabInstance: {fileID: 2159505466095336204}
+  m_PrefabAsset: {fileID: 0}

@@ -45,6 +45,7 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     {
         Data.SetIsDeadData(true);
         _behaviorAgent.enabled = false;
+        _navMeshAgent.enabled = false;
     }
     
     private void DataReset()
@@ -52,6 +53,7 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
         Data.CurrentHealth.Value = Data.MaxHealth.Value;
         Data.SetIsDeadData(false);
         _behaviorAgent.enabled = true;
+        _navMeshAgent.enabled = true;
     }
     
     // ---------- Public Method ----------
