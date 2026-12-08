@@ -8,14 +8,7 @@ public class SlotMachine : MonoBehaviour
     public Slot AngelSlotMachine = new();
     public Slot DevilSlotMachine = new();
 
-    private EnhanceGrade _slotGrade;
-
     private void Awake() => Init();
-
-    private void ChangeGrade()
-    {
-
-    }
 
     public bool TryGeneralSlot()
     {

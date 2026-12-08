@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b36e5f1d45df9c34fa39486ae9e92d4f, type: 3}
   m_Name: Health_B
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatEnhance
-  Name: 
-  Desc: 
-  EnhanceImage: {fileID: 0}
+  Name: "\uCCB4\uB825 (\uB300)"
+  Desc: "\uCCB4\uB825 \uC99D\uAC00"
+  EnhanceImage: {fileID: 72014901, guid: e4489699299f7f24da8a9c3fc152342c, type: 3}
   Grade: 2
   CanOverlap: 1
+  CanCoExist: 0
   HealthAmount: 200
   SpeedAmount: 0
+  ReviveCount: 0
