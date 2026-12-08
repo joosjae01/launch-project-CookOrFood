@@ -11,6 +11,8 @@ public class BootServiceContainer : MonoBehaviour
         Register();
     }
 
+    private void OnDestroy() => Unregister();
+
     private void CacheDependencies()
     {
         _gameService = new GameService();
@@ -21,5 +23,11 @@ public class BootServiceContainer : MonoBehaviour
     {
         ServiceLocator.Register<IGameService>(_gameService);
         ServiceLocator.Register<IEffectService>(_effectService);
+    }
+
+    private void Unregister()
+    {
+        ServiceLocator.Unregister<IGameService>();
+        ServiceLocator.Unregister<IEffectService>();
     }
 }
