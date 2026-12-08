@@ -1,5 +1,6 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerAnimHandler : MonoBehaviour
 {
@@ -22,21 +23,26 @@ public class PlayerAnimHandler : MonoBehaviour
     private void Start()
     {
         _playerData = ServiceLocator.Get<PlayerData>();
+        BindEvents();
     }
 
-    private void LateUpdate()
+    private void OnDestroy() => UnbindEvents();
+
+    private void BindEvents()
     {
-        ChangeClip(_playerData.CurrentState);
+        _playerData.CurrentState.AddListener(ChangeClip);
+    }
+
+    private void UnbindEvents()
+    {
+        _playerData.CurrentState.RemoveListener(ChangeClip);
     }
 
     private void ChangeClip(PlayerState state)
     {
-        if (_playerData.CurrentState == _animState)
-        {
-            return;
-        }
+        if (_playerData.CurrentState.Value == _animState && _playerData.CurrentState.Value != PlayerState.Attack) return;
 
         _animState = state;
-        _animator.Play(_animDict[state]);
+        _animator.Play(_animDict[state], -1, 0f);
     }
 }
