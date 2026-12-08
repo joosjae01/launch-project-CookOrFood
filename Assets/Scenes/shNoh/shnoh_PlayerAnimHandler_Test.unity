@@ -201,6 +201,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -45.000004
       objectReference: {fileID: 0}
+    - target: {fileID: 1803852047376270707, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
+      propertyPath: _animDatas.Array.data[0].Clip
+      value: 
+      objectReference: {fileID: -2493277499941417448, guid: 0310c84588299df46ad221fc4f8962d3, type: 3}
     - target: {fileID: 2107472511923916714, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
       propertyPath: m_Name
       value: Player
@@ -272,13 +276,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8412514085942985385, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 658904210}
-    - targetCorrespondingSourceObject: {fileID: 8412514085942985385, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 658904212}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
 --- !u!1001 &626596630
 PrefabInstance:
@@ -337,54 +335,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 48c84dc40779a6449a8c39758409c843, type: 3}
---- !u!1 &658904208 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8412514085942985385, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
-  m_PrefabInstance: {fileID: 509639040}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &658904210
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 658904208}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: b815459eafb1b6a44b4569a3ada71a96, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &658904212
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 658904208}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab9f8958c2d615843ab71ec980b53771, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimHandler
-  _animDatas:
-  - Type: 0
-    Clip: {fileID: 7400000, guid: 1dfff58ff31b9364a88d3f0560a8b022, type: 2}
-  - Type: 1
-    Clip: {fileID: 7400000, guid: bd702e3b8d3cb2744b55bd5321b00991, type: 2}
-  - Type: 2
-    Clip: {fileID: 7400000, guid: d2a330660a9a7054ba5ad69b4c41ed66, type: 2}
-  - Type: 3
-    Clip: {fileID: 7400000, guid: bd20ba14fe42b0b409e801f353ad7739, type: 2}
 --- !u!1 &818494297
 GameObject:
   m_ObjectHideFlags: 0
@@ -703,6 +653,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimTester
   _attackInput: {fileID: -8438575130223789369, guid: 61f662dfc3e45bc4c9bb86360d4f78e3, type: 3}
   _idleInput: {fileID: -26554487604552272, guid: 61f662dfc3e45bc4c9bb86360d4f78e3, type: 3}
+  _playerData: {fileID: 0}
 --- !u!1 &1511716237
 GameObject:
   m_ObjectHideFlags: 0
