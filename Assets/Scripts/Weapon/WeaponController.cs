@@ -1,5 +1,4 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -21,12 +20,10 @@ public class WeaponController : MonoBehaviour
         CacheComponenets();
         Register();
     }
-    private void Start()
-    {
-        StartFire();
-    }
+    private void Start() => StartFire();
     private void OnEnable() => BindInput();
     private void OnDisable() => UnBindInput();
+    private void OnDestroy() => Unregister();
 
     private void OnMove(InputAction.CallbackContext ctx) => StopFire();
     private void OnStopMove(InputAction.CallbackContext ctx) => StartFire();
@@ -65,7 +62,7 @@ public class WeaponController : MonoBehaviour
     private void CacheComponenets()
     {
         _scanner = GetComponent<MonsterScanner>();
-        _coolDown = new WaitForSeconds(1 / _weaponData.AttackSpeed);
+        _coolDown = WaitCache.GetWait(1 / _weaponData.AttackSpeed);
     }
 
     private void Register()
@@ -73,6 +70,13 @@ public class WeaponController : MonoBehaviour
         ServiceLocator.Register<WeaponController>(this);
         ServiceLocator.Register<WeaponData>(_weaponData);
         ServiceLocator.Register<ProjectileData>(_weaponData.ProjectileData);
+    }
+
+    private void Unregister()
+    {
+        ServiceLocator.Unregister<WeaponController>();
+        ServiceLocator.Unregister<WeaponData>();
+        ServiceLocator.Unregister<ProjectileData>();
     }
 
     private void BindInput()

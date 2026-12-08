@@ -11,7 +11,6 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     private void Awake()
     {
-        //GameManager.Instance.CurrentPlayer = this;
         ServiceLocator.Register<PlayerController>(this);
         ServiceLocator.Register<PlayerData>(_playerData);
     }
@@ -21,6 +20,12 @@ public class PlayerController : MonoBehaviour, IDamageable
         _playerData.CurrentExp.AddListener(LevelUp);
         _playerData.CurrentLevel.AddListener(ClampLevel);
         _playerData.CurrentHealth.AddListener(ClampHealth);
+    }
+
+    private void OnDestroy()
+    {
+        ServiceLocator.Unregister<PlayerController>();
+        ServiceLocator.Unregister<PlayerData>();
     }
 
     private void Update()

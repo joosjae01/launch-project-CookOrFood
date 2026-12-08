@@ -3,19 +3,12 @@ using System.Collections.Generic;
 
 public class EffectService : MonoBehaviour, IEffectService
 {
-    private Dictionary<AuraVFXData, IPoolable> _takedPrefabs;
+    private Dictionary<AuraVFXData, IPoolable> _takedPrefabs = new();
     private IPoolService _poolService;
 
-    private void Awake()
-    {
-        _takedPrefabs = new();
-        ServiceLocator.Register<IEffectService>(this);
-    }
-
-    private void Start()
-    {
-        _poolService = ServiceLocator.Get<IPoolService>();
-    }
+    private void Awake() => RegisterService();
+    private void Start() => GetServices();
+    private void OnDestroy() => UnregisterService();
 
 
     public void PlayInstantVFX(GameObject prefab, Vector3 position)
@@ -44,5 +37,20 @@ public class EffectService : MonoBehaviour, IEffectService
         }
         _takedPrefabs[tempData].ReturnToPool();
         _takedPrefabs.Remove(tempData);
+    }
+
+    private void GetServices()
+    {
+        _poolService = ServiceLocator.Get<IPoolService>();
+    }
+
+    private void RegisterService()
+    {
+        ServiceLocator.Register<IEffectService>(this);
+    }
+
+    private void UnregisterService()
+    {
+        ServiceLocator.Unregister<IEffectService>();
     }
 }
