@@ -1,5 +1,6 @@
 using Unity.Behavior;
 using UnityEngine;
+using UnityEngine.AI;
 
 public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
 {
@@ -17,12 +18,14 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     
     protected PlayerController _player; 
     protected BehaviorGraphAgent _behaviorAgent;
+    protected NavMeshAgent _navMeshAgent;
     
     public MonsterData Data { get; private set; }
     public GameObject GameObject { get => gameObject; }
     public Transform Transform { get => transform; }
     public ObjectPool Source { get; set; }
     public Animator Animator => _animator;
+    public NavMeshAgent NavMeshAgent => _navMeshAgent;
     
     // ---------- Event Method ----------
     
@@ -35,6 +38,20 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
         if (_attackType == null) _attackType = GetComponent<AttackBase>();
         if (Data == null) Data = new MonsterData(_monsterSO);
         if (_behaviorAgent == null) _behaviorAgent = GetComponent<BehaviorGraphAgent>();
+        if (_navMeshAgent == null) _navMeshAgent = GetComponent<NavMeshAgent>();
+    }
+
+    private void DataOff()
+    {
+        Data.SetIsDeadData(true);
+        _behaviorAgent.enabled = false;
+    }
+    
+    private void DataReset()
+    {
+        Data.CurrentHealth.Value = Data.MaxHealth.Value;
+        Data.SetIsDeadData(false);
+        _behaviorAgent.enabled = true;
     }
     
     // ---------- Public Method ----------
@@ -45,6 +62,8 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
 
         if (Data.CurrentHealth.Value <= 0)
         {
+            if (Data.IsDead) return;
+            
             Dead();
         }
     }
@@ -53,8 +72,8 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     {
         Debug.Log("몬스터 사망");
         Data.OnKilled?.Invoke(this);
-        Data.SetIsDeadData(true);
-        _behaviorAgent.enabled = false;
+
+        DataOff();
         
         _animator.SetTrigger("Dead");
 
@@ -67,12 +86,7 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
         });
     }
     
-    public void DataReset()
-    {
-        Data.CurrentHealth.Value = Data.MaxHealth.Value;
-        Data.SetIsDeadData(false);
-        _behaviorAgent.enabled = true;
-    }
+    
     
     public void ReturnToPool()
     {

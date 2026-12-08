@@ -16,7 +16,7 @@ public class HealthShard : MonoBehaviour, ICollectable, IPoolable
 
     private void Awake()
     {
-        _playerData = GameManager.Instance.CurrentPlayerData;
+        _playerData = ServiceLocator.Get<PlayerData>();
     }
 
     private void OnEnable()
