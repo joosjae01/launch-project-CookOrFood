@@ -1276,6 +1276,7 @@ GameObject:
   - component: {fileID: 680202175}
   - component: {fileID: 680202177}
   - component: {fileID: 680202176}
+  - component: {fileID: 680202178}
   m_Layer: 5
   m_Name: '[I]Chapter'
   m_TagString: Untagged
@@ -1341,6 +1342,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 680202174}
   m_CullTransparentMesh: 1
+--- !u!114 &680202178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 680202174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40c4c030620b30d4e9282b7ab6e3988c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChapterUIController
+  _chapterStartButton: {fileID: 283838799}
+  _chapterImage: {fileID: 283838800}
+  _sceneTypeSO: {fileID: 11400000, guid: 21ca2dd03b94ccf4eb67b40db7fc097a, type: 2}
 --- !u!1 &774383276
 GameObject:
   m_ObjectHideFlags: 0

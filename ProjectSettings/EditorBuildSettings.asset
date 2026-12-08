@@ -8,9 +8,18 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Main/Title.unity
     guid: 969c54ae6ce221944b274e0d8514d028
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: e29f3c21653bf614e96cf952f7409982
+  - enabled: 1
+    path: Assets/Scenes/0. GameScenes/SCN_00_Title.unity
+    guid: 4487855ce1ead004ba07ba4441200333
+  - enabled: 1
+    path: Assets/Scenes/0. GameScenes/SCN_01_Lobby.unity
+    guid: 87cd15ca65d96104ea00047305209e2a
+  - enabled: 1
+    path: Assets/Scenes/0. GameScenes/SCN_02_Game.unity
+    guid: e82a344c470ae5142a1ef46a67e7c752
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 99f9c9493070a9d4c979a8fec7c5a8d3, type: 2}
     com.unity.input.settings: {fileID: 11400000, guid: f19df9581ad4cd34a90460e95f91a804, type: 2}
