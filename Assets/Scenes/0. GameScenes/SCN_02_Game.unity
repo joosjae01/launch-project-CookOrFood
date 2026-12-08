@@ -621,7 +621,7 @@ MonoBehaviour:
       m_Calls: []
   CurrentTarget: {fileID: 0}
   <Prefab>k__BackingField: {fileID: 8163741608181358528, guid: 6727e92d53256a84cb3fb24b7ce7bb3e, type: 3}
-  ProjectileData: {fileID: 0}
+  ProjectileData: {fileID: 11400000, guid: 4d2baf9761697ff4698d039560bede31, type: 2}
 --- !u!114 &754525444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1057,6 +1057,53 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2a392aba9ff5434ba6b45d765db6677, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EffectService
+--- !u!1 &1529293751
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1529293753}
+  - component: {fileID: 1529293752}
+  m_Layer: 0
+  m_Name: TrophySpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1529293752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529293751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0577ab8b58063dd408d2313e429f1042, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrophySpawner
+  _trophies:
+  - {fileID: 6332222039848104685, guid: 858b5a29bcc821e4792058604382db6d, type: 3}
+  - {fileID: 4121966574608110467, guid: 799abb29cf59ce44a93c19aab86700bd, type: 3}
+--- !u!4 &1529293753
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529293751}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -209.73944, y: 954.54297, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1692885407
 GameObject:
   m_ObjectHideFlags: 0
@@ -1538,4 +1585,5 @@ SceneRoots:
   - {fileID: 1692885408}
   - {fileID: 1159035407}
   - {fileID: 379589733}
+  - {fileID: 1529293753}
   - {fileID: 131812076}
