@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b36e5f1d45df9c34fa39486ae9e92d4f, type: 3}
   m_Name: ReviveCount_S
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatEnhance
-  Name: "\uBD80\uD65C \uD69F\uC218 \uCD94\uAC00"
-  Desc: 
-  EnhanceImage: {fileID: 0}
-  Grade: 0
+  Name: "\uBD80\uD65C"
+  Desc: "\uBD80\uD65C + 1"
+  EnhanceImage: {fileID: 1561177855, guid: e4489699299f7f24da8a9c3fc152342c, type: 3}
+  Grade: 3
   CanOverlap: 1
   CanCoExist: 0
   HealthAmount: 0

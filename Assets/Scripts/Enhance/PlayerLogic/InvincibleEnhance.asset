@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: InvincibleEnhance
   m_EditorClassIdentifier: Assembly-CSharp::InvincibleLogic
   Name: "\uBB34\uC801"
-  Desc: "\uC8FC\uAE30\uB9C8\uB2E4 \uBB34\uC801\uC774 \uB41C\uB2E4"
-  EnhanceImage: {fileID: 0}
-  Grade: 0
+  Desc: "10\uCD08\uB9C8\uB2E4 \uBB34\uC801"
+  EnhanceImage: {fileID: -1366989633, guid: e4489699299f7f24da8a9c3fc152342c, type: 3}
+  Grade: 3
   CanOverlap: 0
   CanCoExist: 1
   <Interval>k__BackingField: 10

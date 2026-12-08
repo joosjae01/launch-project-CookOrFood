@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc0d54d349d5380439728df12b8326ce, type: 3}
+  m_Name: SO_GradeTable
+  m_EditorClassIdentifier: Assembly-CSharp::GradeTableSO
+  _gradeWeights:
+  - Grade: 0
+    Weight: 60
+  - Grade: 1
+    Weight: 25
+  - Grade: 2
+    Weight: 12
+  - Grade: 3
+    Weight: 3
+  _luckBonus: 0.2

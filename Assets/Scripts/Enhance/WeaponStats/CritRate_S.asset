@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92eacc358ea4de74699bac98417bce24, type: 3}
   m_Name: CritRate_S
   m_EditorClassIdentifier: Assembly-CSharp::WeaponStatEnhance
-  Name: "\uCE58\uBA85\uD0C0 \uD655\uB960 (S)"
+  Name: "\uCE58\uBA85\uD0C0 \uD655\uB960 (\uC18C)"
   Desc: 
-  EnhanceImage: {fileID: 0}
+  EnhanceImage: {fileID: -201669077, guid: e4489699299f7f24da8a9c3fc152342c, type: 3}
   Grade: 0
   CanOverlap: 1
+  CanCoExist: 0
   AttackValueAmount: 0
   AttackSpeedAmount: 0
   CritRateAmount: 0.05

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 558c9504fad5d2a41bf7323879502502, type: 3}
   m_Name: BasicAttack
   m_EditorClassIdentifier: Assembly-CSharp::BasicAttackLogic
-  Name: 
+  Name: "\uAE30\uBCF8 \uACF5\uACA9"
   Desc: 
   EnhanceImage: {fileID: 0}
   Grade: 0

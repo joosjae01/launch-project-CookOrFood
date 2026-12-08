@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d991a785c02cc94f911bf9331f17bf5, type: 3}
   m_Name: SplitLogicEnhance
   m_EditorClassIdentifier: Assembly-CSharp::SplitLogic
-  Name: 
-  Desc: 
-  EnhanceImage: {fileID: 0}
-  Grade: 0
+  Name: "\uBD84\uC5F4"
+  Desc: "\uD22C\uC0AC\uCCB4\uAC00 \uBCBD\uC5D0\uC11C \uBD84\uC5F4"
+  EnhanceImage: {fileID: -1578901208, guid: e4489699299f7f24da8a9c3fc152342c, type: 3}
+  Grade: 2
   CanOverlap: 0
   CanCoExist: 1
   _basicFire: {fileID: 11400000, guid: 8997681581a240a40a930b854ef1184b, type: 2}

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74d3931a31af2c24488e74293c6b902f, type: 3}
   m_Name: BasicMove
   m_EditorClassIdentifier: Assembly-CSharp::BasicMoveLogic
-  Name: 
+  Name: "\uAE30\uBCF8 \uC774\uB3D9"
   Desc: 
   EnhanceImage: {fileID: 0}
   Grade: 0
