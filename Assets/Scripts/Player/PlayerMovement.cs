@@ -38,27 +38,29 @@ public class PlayerMovement : MonoBehaviour
     private void BindInputActions()
     {
         _moveAction.action.performed += OnMove;
-        _moveAction.action.canceled += OnMove;
-        _moveAction.action.canceled += OnMoveState;
+        // _moveAction.action.canceled += OnMove;
+        _moveAction.action.canceled += OnStopMove;
     }
 
     private void UnbindInputActions()
     {
         _moveAction.action.performed -= OnMove;
-        _moveAction.action.canceled -= OnMove;
-        _moveAction.action.canceled -= OnMoveState;
+        // _moveAction.action.canceled -= OnMove;
+        _moveAction.action.canceled -= OnStopMove;
     }
 
     private void OnMove(InputAction.CallbackContext ctx)
     {
         PlayerRotate(); // 이 식을 아래로 내리면 버튼을 땠을 때 플레이어가 위를 강제로 처다보게 됩니다.
         _moveDirection = new Vector3(ctx.ReadValue<Vector2>().x, 0, ctx.ReadValue<Vector2>().y).normalized;
-        _playerData.IsMoving.Value = true;
+        _playerData.CurrentState = PlayerState.Move;
     }
 
-    private void OnMoveState(InputAction.CallbackContext ctx)
+    private void OnStopMove(InputAction.CallbackContext ctx)
     {
-        _playerData.IsMoving.Value = false;
+        PlayerRotate();
+        _moveDirection = Vector3.zero;
+        _playerData.CurrentState = PlayerState.Idle;
     }
 
     private void PlayerMove()
