@@ -36,14 +36,6 @@ public class OnionRushAttack : AttackBase
         }
     }
 
-    private void OnDrawGizmos()
-    {
-        if (_maxRushRange == Vector3.zero) return;
-        
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(_maxRushRange, 1f);
-    }
-
     // ---------- Private Method ---------- 
     
     private IEnumerator RushRoutine()
