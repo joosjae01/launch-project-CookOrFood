@@ -1,16 +1,33 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class AnimTester : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private InputActionReference _attackInput;
+    [SerializeField] private InputActionReference _idleInput;
+
+    private PlayerData _playerData;
+
+    private void OnEnable()
     {
-        
+        _attackInput.action.Enable();
+        _idleInput.action.Enable();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-        
+        _playerData = ServiceLocator.Get<PlayerData>();
+        _attackInput.action.performed += OnAttack;
+        _idleInput.action.performed += OnDie;
+    }
+
+    private void OnAttack(InputAction.CallbackContext ctx)
+    {
+        _playerData.CurrentState = PlayerState.Attack;
+    }
+
+    private void OnDie(InputAction.CallbackContext ctx)
+    {
+        _playerData.CurrentState = PlayerState.Die;
     }
 }
