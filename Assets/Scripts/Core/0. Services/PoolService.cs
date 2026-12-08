@@ -9,8 +9,10 @@ public class PoolService : MonoBehaviour, IPoolService
     private void Awake()
     {
         Init();
-        ServiceLocator.Register<IPoolService>(this);
+        RegisterService();
     }
+
+    private void OnDestroy() => UnregisterService();
 
     public void Init()
     {
@@ -46,5 +48,15 @@ public class PoolService : MonoBehaviour, IPoolService
     {
         if (!_pool.ContainsKey(prefab)) return null;
         return _pool[prefab].Take();
+    }
+
+    private void RegisterService()
+    {
+        ServiceLocator.Register<IPoolService>(this);
+    }
+
+    private void UnregisterService()
+    {
+        ServiceLocator.Unregister<IPoolService>();
     }
 }
