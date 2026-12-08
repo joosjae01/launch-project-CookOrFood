@@ -53,14 +53,14 @@ public class PlayerMovement : MonoBehaviour
     {
         PlayerRotate(); // 이 식을 아래로 내리면 버튼을 땠을 때 플레이어가 위를 강제로 처다보게 됩니다.
         _moveDirection = new Vector3(ctx.ReadValue<Vector2>().x, 0, ctx.ReadValue<Vector2>().y).normalized;
-        _playerData.CurrentState = PlayerState.Move;
+        _playerData.CurrentState.Value = PlayerState.Move;
     }
 
     private void OnStopMove(InputAction.CallbackContext ctx)
     {
         PlayerRotate();
         _moveDirection = Vector3.zero;
-        _playerData.CurrentState = PlayerState.Idle;
+        _playerData.CurrentState.Value = PlayerState.Idle;
     }
 
     private void PlayerMove()

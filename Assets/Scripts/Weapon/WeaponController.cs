@@ -38,7 +38,6 @@ public class WeaponController : MonoBehaviour
     {
         if (_fireRoutine != null) return;
         _fireRoutine = StartCoroutine(FireRoutine());
-        _playerData.CurrentState = PlayerState.Attack;
     }
 
     private void StopFire()
@@ -46,7 +45,7 @@ public class WeaponController : MonoBehaviour
         if (_fireRoutine == null) return;
         StopCoroutine(_fireRoutine);
         _fireRoutine = null;
-        _playerData.CurrentState = PlayerState.Idle;
+        _playerData.CurrentState.Value = PlayerState.Idle;
     }
 
     private IEnumerator FireRoutine()
@@ -54,9 +53,11 @@ public class WeaponController : MonoBehaviour
         while (true)
         {
             yield return _coolDown;
+            _playerData.CurrentState.Value = PlayerState.Idle;
             _weaponData.CurrentTarget = _scanner.GetTarget();
             if (_weaponData.CurrentTarget != null)
             {
+                _playerData.CurrentState.Value = PlayerState.Attack;
                 PlayerController player = ServiceLocator.Get<PlayerController>();
                 _targetPos = new Vector3(_weaponData.CurrentTarget.transform.position.x, player.transform.position.y, _weaponData.CurrentTarget.transform.position.z);
                 ServiceLocator.Get<PlayerController>().transform.LookAt(_targetPos);

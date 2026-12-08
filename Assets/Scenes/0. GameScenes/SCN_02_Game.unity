@@ -1376,11 +1376,22 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 9153765659262836727, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 754525441}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8412514085942985385, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1868216114}
+    - targetCorrespondingSourceObject: {fileID: 8412514085942985385, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1868216115}
   m_SourcePrefab: {fileID: 100100000, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
 --- !u!1 &1868216109 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2107472511923916714, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
+  m_PrefabInstance: {fileID: 1868216108}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1868216110 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8412514085942985385, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
   m_PrefabInstance: {fileID: 1868216108}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1868216111 stripped
@@ -1399,6 +1410,49 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9153765659262836727, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
   m_PrefabInstance: {fileID: 1868216108}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1868216114
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1868216110}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b815459eafb1b6a44b4569a3ada71a96, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1868216115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1868216110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab9f8958c2d615843ab71ec980b53771, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimHandler
+  _animDatas:
+  - Type: 0
+    Clip: {fileID: 7400000, guid: 1dfff58ff31b9364a88d3f0560a8b022, type: 2}
+  - Type: 1
+    Clip: {fileID: 7400000, guid: bd702e3b8d3cb2744b55bd5321b00991, type: 2}
+  - Type: 2
+    Clip: {fileID: 7400000, guid: d2a330660a9a7054ba5ad69b4c41ed66, type: 2}
+  - Type: 3
+    Clip: {fileID: 7400000, guid: bd20ba14fe42b0b409e801f353ad7739, type: 2}
 --- !u!1001 &1901737958
 PrefabInstance:
   m_ObjectHideFlags: 0

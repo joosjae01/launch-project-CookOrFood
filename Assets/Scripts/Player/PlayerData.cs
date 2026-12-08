@@ -17,7 +17,7 @@ public class PlayerData : MonoBehaviour
     public ObservableProperty<bool> IsDead = new(false); // 사망 여부
     public ObservableProperty<int> ReviveCount = new(0); // 부활 가능 횟수
     public ObservableProperty<bool> IsInvincible = new(false); // 무적 여부
-    public PlayerState CurrentState; // 플레이어 현재 상태
+    public ObservableProperty<PlayerState> CurrentState = new(PlayerState.Idle);
 
     private void Awake() => InitData();
     

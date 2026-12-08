@@ -23,11 +23,11 @@ public class AnimTester : MonoBehaviour
 
     private void OnAttack(InputAction.CallbackContext ctx)
     {
-        _playerData.CurrentState = PlayerState.Attack;
+        _playerData.CurrentState.Value = PlayerState.Attack;
     }
 
     private void OnDie(InputAction.CallbackContext ctx)
     {
-        _playerData.CurrentState = PlayerState.Die;
+        _playerData.CurrentState.Value = PlayerState.Die;
     }
 }
