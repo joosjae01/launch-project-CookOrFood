@@ -9,6 +9,7 @@ public class WeaponController : MonoBehaviour
     [SerializeField] private Transform _muzzlePoint;
 
     private MonsterScanner _scanner;
+    private PlayerData _playerData;
     private Vector3 _targetPos;
 
     private Coroutine _fireRoutine;
@@ -20,7 +21,11 @@ public class WeaponController : MonoBehaviour
         CacheComponenets();
         Register();
     }
-    private void Start() => StartFire();
+    private void Start()
+    {
+        _playerData = ServiceLocator.Get<PlayerData>();
+        StartFire();
+    }
     private void OnEnable() => BindInput();
     private void OnDisable() => UnBindInput();
     private void OnDestroy() => Unregister();
@@ -33,6 +38,7 @@ public class WeaponController : MonoBehaviour
     {
         if (_fireRoutine != null) return;
         _fireRoutine = StartCoroutine(FireRoutine());
+        _playerData.CurrentState = PlayerState.Attack;
     }
 
     private void StopFire()
@@ -40,6 +46,7 @@ public class WeaponController : MonoBehaviour
         if (_fireRoutine == null) return;
         StopCoroutine(_fireRoutine);
         _fireRoutine = null;
+        _playerData.CurrentState = PlayerState.Idle;
     }
 
     private IEnumerator FireRoutine()

@@ -9,7 +9,10 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 _moveDirection;
     private Rigidbody _rigidbody;
 
-    private void Awake() => CacheComponents();
+    private void Awake()
+    {
+        CacheComponents();
+    }
     
     private void OnEnable()
     {
@@ -19,6 +22,7 @@ public class PlayerMovement : MonoBehaviour
     private void Start()
     {
         BindInputActions();
+        _playerData = ServiceLocator.Get<PlayerData>();
     }
 
     private void FixedUpdate()
@@ -34,19 +38,29 @@ public class PlayerMovement : MonoBehaviour
     private void BindInputActions()
     {
         _moveAction.action.performed += OnMove;
-        _moveAction.action.canceled += OnMove;
+        // _moveAction.action.canceled += OnMove;
+        _moveAction.action.canceled += OnStopMove;
     }
 
     private void UnbindInputActions()
     {
         _moveAction.action.performed -= OnMove;
-        _moveAction.action.canceled -= OnMove;
+        // _moveAction.action.canceled -= OnMove;
+        _moveAction.action.canceled -= OnStopMove;
     }
 
     private void OnMove(InputAction.CallbackContext ctx)
     {
         PlayerRotate(); // 이 식을 아래로 내리면 버튼을 땠을 때 플레이어가 위를 강제로 처다보게 됩니다.
         _moveDirection = new Vector3(ctx.ReadValue<Vector2>().x, 0, ctx.ReadValue<Vector2>().y).normalized;
+        _playerData.CurrentState = PlayerState.Move;
+    }
+
+    private void OnStopMove(InputAction.CallbackContext ctx)
+    {
+        PlayerRotate();
+        _moveDirection = Vector3.zero;
+        _playerData.CurrentState = PlayerState.Idle;
     }
 
     private void PlayerMove()
@@ -61,7 +75,6 @@ public class PlayerMovement : MonoBehaviour
     
     private void CacheComponents()
     {
-        _playerData = GetComponent<PlayerData>();
         _rigidbody = GetComponent<Rigidbody>();
     }
 }
