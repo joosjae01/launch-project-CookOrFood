@@ -357,6 +357,7 @@ GameObject:
   - component: {fileID: 426278419}
   - component: {fileID: 426278418}
   - component: {fileID: 426278420}
+  - component: {fileID: 426278421}
   m_Layer: 0
   m_Name: EnhanceManager
   m_TagString: Untagged
@@ -409,6 +410,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlotMachine
   _size: 3
+--- !u!114 &426278421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 426278417}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cbdb34671c9ac54f973ad1ee1aa9ca5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnhanceProvider
+  _roulettePrefab: {fileID: 1175349864}
 --- !u!1 &540748897
 GameObject:
   m_ObjectHideFlags: 0
@@ -597,7 +611,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   <Name>k__BackingField: "\uAE30\uBCF8 \uBB34\uAE30"
-  <AttackValue>k__BackingField: 1
+  <AttackValue>k__BackingField: 20
   <AttackSpeed>k__BackingField: 2
   <CritRate>k__BackingField: 0
   <CritDamage>k__BackingField: 0
@@ -880,6 +894,11 @@ Transform:
   - {fileID: 1318123365}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1175349864 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5372955083103618622, guid: f65a92647c1456644acc5c919faefed8, type: 3}
+  m_PrefabInstance: {fileID: 1302680697}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1302680697
 PrefabInstance:
   m_ObjectHideFlags: 0

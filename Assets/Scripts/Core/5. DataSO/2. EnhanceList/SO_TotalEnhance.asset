@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d8229914e495684699525a8a336179b, type: 3}
+  m_Name: SO_TotalEnhance
+  m_EditorClassIdentifier: Assembly-CSharp::EnhanceListSO
+  _playerStatusEnhance:
+  - {fileID: 11400000, guid: fc030dd7a70f1de45890da1bf1514df7, type: 2}
+  - {fileID: 11400000, guid: c04568d68169ef44e9c92949ea3d65d6, type: 2}
+  - {fileID: 11400000, guid: 1c820e707a5495c459e7a2c6d4bac93d, type: 2}
+  - {fileID: 11400000, guid: afe593f0ab1ada94aa18492f779db610, type: 2}
+  - {fileID: 11400000, guid: 1b1305301b3884b4ba1e5d5efe58558f, type: 2}
+  - {fileID: 11400000, guid: d41f4a3ec6c1e4040b4b6b07bf457289, type: 2}
+  - {fileID: 11400000, guid: 20d446dbb1748304b9e45b7b773ea307, type: 2}
+  _weaponStatusEnhance:
+  - {fileID: 11400000, guid: 570a07934d220de49969b5e835bcddeb, type: 2}
+  - {fileID: 11400000, guid: f258d0632d1f9a24c88816ef90f98404, type: 2}
+  - {fileID: 11400000, guid: 371aef005c57e5c4393604cc0bc602a0, type: 2}
+  - {fileID: 11400000, guid: f258d0632d1f9a24c88816ef90f98404, type: 2}
+  _playerUpdateEnhances:
+  - {fileID: 11400000, guid: 5dc957d37b3339042888d756c7c5a046, type: 2}
+  _fireLogicEnhance:
+  - {fileID: 11400000, guid: 26c39cd06e24b5e4f95c31a3ee79061d, type: 2}
+  _latefireLogicEnhance:
+  - {fileID: 11400000, guid: 7ce6561d8d38acc42a034cbbe55eebe3, type: 2}
+  - {fileID: 11400000, guid: 6dfd5258d4417e3498d143185a630779, type: 2}
+  - {fileID: 11400000, guid: 2f83dbf6fdde4f24d99cf05c4c2cf4f8, type: 2}
+  _moveLogicEnhance:
+  - {fileID: 11400000, guid: 9bf1dbd8d52f05942a6a1eacbe1822fb, type: 2}
+  _attackLogicEnhance:
+  - {fileID: 11400000, guid: e969409032dd80647930849f1e7e05c8, type: 2}
+  - {fileID: 11400000, guid: 6abda4e8d2c733c4ebe2046a437700a4, type: 2}
+  - {fileID: 11400000, guid: 1de1f4050c748a64c919cbef33e172c8, type: 2}
+  - {fileID: 11400000, guid: fbd522b0a9e55af499f1ea9a9664c609, type: 2}
+  - {fileID: 11400000, guid: f7f759686d25d554481762b1e384ec69, type: 2}
+  _blockLogicEnhance:
+  - {fileID: 11400000, guid: 695beb05632fc7549afeb670634247af, type: 2}

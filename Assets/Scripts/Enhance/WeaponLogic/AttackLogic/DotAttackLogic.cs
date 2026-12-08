@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -18,6 +19,9 @@ public sealed class DotAttackLogic : AttackLogicEnhance
     [Header("대미지 종류")]
     [SerializeField] private DamageTypeSO _damageType;
 
+    [Header("이펙트 프리팹")]
+    [SerializeField] private GameObject _effectPrefab;
+
     public override void Attack(IDamageable damageable, WeaponData weaponData)
     {
         CheckHashSet(weaponData);
@@ -27,9 +31,12 @@ public sealed class DotAttackLogic : AttackLogicEnhance
 
     private IEnumerator DotRoutine(IDamageable target, WeaponData weaponData)
     {
+        IEffectService effectService = ServiceLocator.Get<IEffectService>();
         weaponData.CurrentTargets[_damageType].Add(target);
 
         float elapsed = 0;
+
+        effectService.PlayAura(_effectPrefab, target.GameObject.transform);
 
         while (elapsed < _duration)
         {
@@ -38,6 +45,7 @@ public sealed class DotAttackLogic : AttackLogicEnhance
             elapsed += _interval;
         }
 
+        effectService.StopAura(_effectPrefab, target.GameObject.transform);
         weaponData.CurrentTargets[_damageType].Remove(target);
     }
 
