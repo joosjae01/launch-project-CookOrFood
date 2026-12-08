@@ -38,6 +38,5 @@ public class PlayerAnimHandler : MonoBehaviour
 
         _animState = state;
         _animator.Play(_animDict[state]);
-        Debug.Log($"애니 핸들러 : {state} 애니메이션 시작");
     }
 }
