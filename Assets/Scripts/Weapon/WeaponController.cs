@@ -28,6 +28,7 @@ public class WeaponController : MonoBehaviour
     }
     private void OnEnable() => BindInput();
     private void OnDisable() => UnBindInput();
+    private void OnDestroy() => Unregister();
 
     private void OnMove(InputAction.CallbackContext ctx) => StopFire();
     private void OnStopMove(InputAction.CallbackContext ctx) => StartFire();
@@ -56,8 +57,8 @@ public class WeaponController : MonoBehaviour
             _weaponData.CurrentTarget = _scanner.GetTarget();
             if (_weaponData.CurrentTarget != null)
             {
-                _targetPos = _weaponData.CurrentTarget.transform.position;
-                _targetPos.y = _muzzlePoint.position.y;
+                PlayerController player = ServiceLocator.Get<PlayerController>();
+                _targetPos = new Vector3(_weaponData.CurrentTarget.transform.position.x, player.transform.position.y, _weaponData.CurrentTarget.transform.position.z);
                 ServiceLocator.Get<PlayerController>().transform.LookAt(_targetPos);
                 _weaponData.OnFired?.Invoke(_muzzlePoint, false, _weaponData.Prefab);
                 _weaponData.OnLateFire?.Invoke(_muzzlePoint, _weaponData);
@@ -68,7 +69,7 @@ public class WeaponController : MonoBehaviour
     private void CacheComponenets()
     {
         _scanner = GetComponent<MonsterScanner>();
-        _coolDown = new WaitForSeconds(1 / _weaponData.AttackSpeed);
+        _coolDown = WaitCache.GetWait(1 / _weaponData.AttackSpeed);
     }
 
     private void Register()
@@ -76,6 +77,13 @@ public class WeaponController : MonoBehaviour
         ServiceLocator.Register<WeaponController>(this);
         ServiceLocator.Register<WeaponData>(_weaponData);
         ServiceLocator.Register<ProjectileData>(_weaponData.ProjectileData);
+    }
+
+    private void Unregister()
+    {
+        ServiceLocator.Unregister<WeaponController>();
+        ServiceLocator.Unregister<WeaponData>();
+        ServiceLocator.Unregister<ProjectileData>();
     }
 
     private void BindInput()

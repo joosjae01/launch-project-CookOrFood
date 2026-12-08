@@ -102,6 +102,6 @@ public class ProjectileController : MonoBehaviour, IPoolable
 
     private void Init()
     {
-        WeaponData = GameManager.Instance.CurrentWeaponData;
+        WeaponData = ServiceLocator.Get<WeaponData>();
     }
 }

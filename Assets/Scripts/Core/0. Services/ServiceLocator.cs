@@ -18,4 +18,12 @@ public static class ServiceLocator
     {
         return (T)_services[typeof(T)];
     }
+
+    public static bool Unregister<T>()
+    {
+        if (!_services.ContainsKey(typeof(T))) return false;
+
+        _services.Remove(typeof(T));
+        return true;
+    }
 }
