@@ -8,10 +8,11 @@ public class PlayerAnimHandler : MonoBehaviour
     private Dictionary<PlayerState, string> _animDict = new();
     private Animator _animator;
     private PlayerData _playerData;
+    private PlayerState _animState = PlayerState.Idle;
 
     private void Awake()
     {
-        _animator = GetComponentInChildren<Animator>();
+        _animator = GetComponent<Animator>();
         foreach (PlayerAnimData data in _animDatas)
         {
             _animDict.Add(data.Type, data.Clip.name);
@@ -25,26 +26,18 @@ public class PlayerAnimHandler : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (_playerData.IsDead.Value)
-        {
-            ChangeClip(PlayerState.Die);
-        }
-        else if (_playerData.IsAttacking.Value)
-        {
-            ChangeClip(PlayerState.Attack);
-        }
-        else if (_playerData.IsMoving.Value)
-        {
-            ChangeClip(PlayerState.Move);
-        }
-        else
-        {
-            ChangeClip(PlayerState.Idle);
-        }
+        ChangeClip(_playerData.CurrentState);
     }
 
     private void ChangeClip(PlayerState state)
     {
+        if (_playerData.CurrentState == _animState)
+        {
+            return;
+        }
+
+        _animState = state;
         _animator.Play(_animDict[state]);
+        Debug.Log($"애니 핸들러 : {state} 애니메이션 시작");
     }
 }
