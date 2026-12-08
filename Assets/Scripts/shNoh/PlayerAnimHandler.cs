@@ -25,7 +25,11 @@ public class PlayerAnimHandler : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (_playerData.IsAttacking.Value)
+        if (_playerData.IsDead.Value)
+        {
+            ChangeClip(PlayerState.Die);
+        }
+        else if (_playerData.IsAttacking.Value)
         {
             ChangeClip(PlayerState.Attack);
         }
