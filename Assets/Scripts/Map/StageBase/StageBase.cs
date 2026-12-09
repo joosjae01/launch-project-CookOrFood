@@ -7,7 +7,6 @@ public abstract class StageBase : MonoBehaviour
     public Transform PlayerSpawnPoint;
     public ExitPortal ExitPortal;
     
-    // TODO 몬스터 킬 테스트를 위해 현재 StageBase에 선언, 추후 몬스터 킬 가능시 변수 삭제
     public List<MonsterController> RemainMonsterList = new();
     
     public void ResetStage()

@@ -1,3 +1,4 @@
+using System;
 using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.AI;
@@ -15,6 +16,8 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     
     [Header("애니메이터")]
     [SerializeField] private Animator _animator;
+
+    [SerializeField] private bool isDead;
     
     protected PlayerController _player; 
     protected BehaviorGraphAgent _behaviorAgent;
@@ -27,11 +30,17 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     public ObjectPool Source { get; set; }
     public Animator Animator => _animator;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
+    public BehaviorGraphAgent BehaviorAgent => _behaviorAgent;
     
     // ---------- Event Method ----------
     
     private void Awake() => CacheComponents();
-    
+
+    private void Update()
+    {
+        isDead = Data.IsDead;
+    }
+
     // ---------- Private Method ----------
     
     private void CacheComponents()
@@ -41,6 +50,7 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
         if (_behaviorAgent == null) _behaviorAgent = GetComponent<BehaviorGraphAgent>();
         if (_navMeshAgent == null) _navMeshAgent = GetComponent<NavMeshAgent>();
         if (_collider == null) _collider = GetComponent<Collider>();
+        isDead = Data.IsDead;
     }
 
     private void DataOff()
@@ -53,8 +63,7 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     
     private void DataReset()
     {
-        Data.CurrentHealth.Value = Data.MaxHealth.Value;
-        Data.SetIsDeadData(false);
+        Data.SetData(_monsterSO);
         _collider.enabled = true;
         _behaviorAgent.enabled = true;
         _navMeshAgent.enabled = true;
@@ -76,7 +85,6 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     
     public void Dead()
     {
-        Debug.Log("몬스터 사망");
         Data.OnKilled?.Invoke(this);
 
         DataOff();
@@ -91,8 +99,6 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
             ReturnToPool();
         });
     }
-    
-    
     
     public void ReturnToPool()
     {
