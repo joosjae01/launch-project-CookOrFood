@@ -16,8 +16,6 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     
     [Header("애니메이터")]
     [SerializeField] private Animator _animator;
-
-    [SerializeField] private bool isDead;
     
     protected PlayerController _player; 
     protected BehaviorGraphAgent _behaviorAgent;
@@ -36,11 +34,6 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     
     private void Awake() => CacheComponents();
 
-    private void Update()
-    {
-        isDead = Data.IsDead;
-    }
-
     // ---------- Private Method ----------
     
     private void CacheComponents()
@@ -50,7 +43,6 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
         if (_behaviorAgent == null) _behaviorAgent = GetComponent<BehaviorGraphAgent>();
         if (_navMeshAgent == null) _navMeshAgent = GetComponent<NavMeshAgent>();
         if (_collider == null) _collider = GetComponent<Collider>();
-        isDead = Data.IsDead;
     }
 
     private void DataOff()
