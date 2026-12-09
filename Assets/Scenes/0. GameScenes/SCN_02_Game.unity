@@ -1955,7 +1955,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3990737802834812145, guid: e15324ebd6cace84789c934500c52e77, type: 3}
       propertyPath: _luckLevel
-      value: 5000
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4967316787531295168, guid: e15324ebd6cace84789c934500c52e77, type: 3}
       propertyPath: m_LocalPosition.x
