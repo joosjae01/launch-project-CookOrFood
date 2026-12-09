@@ -8,12 +8,12 @@ public class DevilEventStage : EventStageBase
     {
         ExitPortal.gameObject.SetActive(false);
         _devil.gameObject.SetActive(true);
-        _devil.OnClear += SpawnPortal;
+        StageManager.Instance.OnDevilExited += SpawnPortal;
     }
 
     protected override void EventStageExit()
     {
-        _devil.OnClear -= SpawnPortal;
+        StageManager.Instance.OnDevilExited -= SpawnPortal;
     }
 
     protected override void SpawnPortal()

@@ -25,6 +25,12 @@ public class StageManager : SingletonBehaviour<StageManager>
     public StageBase CurrentStage { get => _currentStage; }
     public event Action OnEntered;
     public event Action OnExited;
+    public Action OnAngelEntered;
+    public Action OnDevilEntered;
+    public Action OnRouletteEntered;
+    public Action OnAngelExited;
+    public Action OnDevilExited;
+    public Action OnRouletteExited;
 
     // ---------- Event Method ----------
     

@@ -8,12 +8,12 @@ public class RouletteEventStage : EventStageBase
     {
         ExitPortal.gameObject.SetActive(false); 
         _roulette.gameObject.SetActive(true);
-        _roulette.OnClear += SpawnPortal;
+        StageManager.Instance.OnRouletteExited += SpawnPortal;
     }
 
     protected override void EventStageExit()
     {
-        _roulette.OnClear -= SpawnPortal;
+        StageManager.Instance.OnRouletteExited -= SpawnPortal;
     }
 
     protected override void SpawnPortal()

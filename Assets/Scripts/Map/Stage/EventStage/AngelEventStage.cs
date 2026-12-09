@@ -8,12 +8,12 @@ public class AngelEventStage : EventStageBase
     {
         ExitPortal.gameObject.SetActive(false); 
         _angel.gameObject.SetActive(true);
-        _angel.OnClear += SpawnPortal;
+        StageManager.Instance.OnAngelExited += SpawnPortal;
     }
 
     protected override void EventStageExit()
     {
-        _angel.OnClear -= SpawnPortal;
+        StageManager.Instance.OnAngelExited -= SpawnPortal;
     }
 
     protected override void SpawnPortal()

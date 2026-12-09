@@ -48,7 +48,7 @@ public class OnionRushAttack : AttackBase
             {
                 IsAttacking = false;
                 yield break;
-            }
+            }   
             
             LookAtPlayer();
             

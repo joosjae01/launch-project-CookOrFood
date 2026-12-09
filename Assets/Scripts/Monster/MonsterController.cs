@@ -1,3 +1,4 @@
+using System;
 using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.AI;
@@ -27,11 +28,12 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     public ObjectPool Source { get; set; }
     public Animator Animator => _animator;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
+    public BehaviorGraphAgent BehaviorAgent => _behaviorAgent;
     
     // ---------- Event Method ----------
     
     private void Awake() => CacheComponents();
-    
+
     // ---------- Private Method ----------
     
     private void CacheComponents()
@@ -53,8 +55,7 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     
     private void DataReset()
     {
-        Data.CurrentHealth.Value = Data.MaxHealth.Value;
-        Data.SetIsDeadData(false);
+        Data.SetData(_monsterSO);
         _collider.enabled = true;
         _behaviorAgent.enabled = true;
         _navMeshAgent.enabled = true;
@@ -76,7 +77,6 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     
     public void Dead()
     {
-        Debug.Log("몬스터 사망");
         Data.OnKilled?.Invoke(this);
 
         DataOff();
@@ -91,8 +91,6 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
             ReturnToPool();
         });
     }
-    
-    
     
     public void ReturnToPool()
     {
