@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 [CreateAssetMenu(fileName = "GradeTableSO", menuName = "Scriptable Objects/Enhance/GradeTableSO")]
 public class GradeTableSO : ScriptableObject

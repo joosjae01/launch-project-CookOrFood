@@ -346,86 +346,22 @@ Transform:
   - {fileID: 426278419}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &426278417
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 426278419}
-  - component: {fileID: 426278418}
-  - component: {fileID: 426278420}
-  - component: {fileID: 426278421}
-  m_Layer: 0
-  m_Name: EnhanceManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &426278418
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 426278417}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7328ce4b20ea15242be8b9f4b61a8c75, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnhanceManager
-  _isDontDestroyOnLoad: 0
-  _currentEnhace: []
-  _basicLogic:
-  - {fileID: 11400000, guid: 3a84ee7e13ae7d7409443d8a2cef8a9d, type: 2}
-  - {fileID: 11400000, guid: 7a5657c61d98288459711f59425d3ed4, type: 2}
-  _enhanceListSO: {fileID: 11400000, guid: 52c83b0ebc48c8247865dc11f7de4c64, type: 2}
-  _gradeTable: {fileID: 11400000, guid: 5617b6dd4cca53647a612f8fa588a0d3, type: 2}
-  _luckLevel: 0
---- !u!4 &426278419
+--- !u!4 &426278419 stripped
 Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 4967316787531295168, guid: e15324ebd6cace84789c934500c52e77, type: 3}
+  m_PrefabInstance: {fileID: 7842258314808723971}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 426278417}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 379589733}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &426278420
+--- !u!114 &426278420 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 8521739166510782142, guid: e15324ebd6cace84789c934500c52e77, type: 3}
+  m_PrefabInstance: {fileID: 7842258314808723971}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 426278417}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d2635ff88bac01499098dfab953746d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlotMachine
-  _size: 3
---- !u!114 &426278421
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 426278417}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cbdb34671c9ac54f973ad1ee1aa9ca5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnhanceProvider
-  _roulettePrefab: {fileID: 1175349864}
 --- !u!1 &540748897
 GameObject:
   m_ObjectHideFlags: 0
@@ -1653,6 +1589,67 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e8e1b57fde12c60468a205d2952d2af1, type: 3}
+--- !u!1001 &7842258314808723971
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 379589733}
+    m_Modifications:
+    - target: {fileID: 587311533146595291, guid: e15324ebd6cace84789c934500c52e77, type: 3}
+      propertyPath: _roulettePrefab
+      value: 
+      objectReference: {fileID: 1175349864}
+    - target: {fileID: 1495057349614736936, guid: e15324ebd6cace84789c934500c52e77, type: 3}
+      propertyPath: m_Name
+      value: EnhanceManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 4967316787531295168, guid: e15324ebd6cace84789c934500c52e77, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4967316787531295168, guid: e15324ebd6cace84789c934500c52e77, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4967316787531295168, guid: e15324ebd6cace84789c934500c52e77, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4967316787531295168, guid: e15324ebd6cace84789c934500c52e77, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4967316787531295168, guid: e15324ebd6cace84789c934500c52e77, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4967316787531295168, guid: e15324ebd6cace84789c934500c52e77, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4967316787531295168, guid: e15324ebd6cace84789c934500c52e77, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4967316787531295168, guid: e15324ebd6cace84789c934500c52e77, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4967316787531295168, guid: e15324ebd6cace84789c934500c52e77, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4967316787531295168, guid: e15324ebd6cace84789c934500c52e77, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e15324ebd6cace84789c934500c52e77, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

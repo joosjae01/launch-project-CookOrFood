@@ -25,7 +25,11 @@ public class EnhanceManager : SingletonBehaviour<EnhanceManager>
     private List<EnhanceBase> _tempTable = new();
     private List<EnhanceBase> _candidates = new();
 
-    private void Awake() => SetSingleton();
+    private void Awake()
+    {
+        SetSingleton();
+        CacheComponents();
+    }
     private void Start() => Init();
     public void ApplyEnhance(EnhanceBase enhance)
     {
@@ -66,6 +70,36 @@ public class EnhanceManager : SingletonBehaviour<EnhanceManager>
         return result;
     }
 
+    public EnhanceBase GetRandom(HashSet<EnhanceGrade> gradeHash)
+    {
+        List<EnhanceBase> temp = new();
+        foreach (EnhanceBase enhance in _totalEnhance)
+        {
+            if (gradeHash.Contains(enhance.Grade)) temp.Add(enhance);
+        }
+
+        return Pick(temp);
+    }
+
+    public List<EnhanceBase> GetRandom(HashSet<EnhanceGrade> gradeHash, int count)
+    {
+        List<EnhanceBase> temp = new();
+        foreach (EnhanceBase enhance in _totalEnhance)
+        {
+            if (gradeHash.Contains(enhance.Grade)) temp.Add(enhance);
+        }
+
+        List<EnhanceBase> result = new();
+
+        for (int i = 0; i < count; i++){
+            EnhanceBase enhance = Pick(temp);
+            result.Add(enhance);
+            temp.Remove(enhance);
+        }
+
+        return result;
+    }
+
     private EnhanceBase Pick(List<EnhanceBase> table)
     {
         EnhanceGrade grade = _gradeTable.Roll(table, _luckLevel);
@@ -100,6 +134,11 @@ public class EnhanceManager : SingletonBehaviour<EnhanceManager>
 
     public void ResetEnhance() => _currentEnhace.Clear();
 
+    private void CacheComponents()
+    {
+        _totalEnhance = _enhanceListSO.GetTotalEnhance();
+    }
+
     private void Init()
     {
         PlayerController player = ServiceLocator.Get<PlayerController>();
@@ -110,8 +149,6 @@ public class EnhanceManager : SingletonBehaviour<EnhanceManager>
 
         EnhanceContext context = new(player, playerData, weapon, weaponData, projectileData);
         _enhanceController = new(context);
-
-        _totalEnhance = _enhanceListSO.GetTotalEnhance();
 
         foreach(EnhanceBase logic in _basicLogic)
         {

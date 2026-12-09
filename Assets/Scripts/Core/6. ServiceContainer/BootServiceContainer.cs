@@ -14,7 +14,7 @@ public class BootServiceContainer : MonoBehaviour
 
     private void CacheDependencies()
     {
-        _gameService = new GameService();
+        _gameService = new GameService(false);
     }
 
     private void Register()
