@@ -44,6 +44,12 @@ public class OnionRushAttack : AttackBase
 
         while (elapsedTime < _lookPlayerTime)
         {
+            if(_monster.Data.IsDead)
+            {
+                IsAttacking = false;
+                yield break;
+            }
+            
             LookAtPlayer();
             
             elapsedTime += Time.deltaTime;
@@ -63,6 +69,12 @@ public class OnionRushAttack : AttackBase
         
         while (elapsedTime < _rushAttackTime)
         {
+            if(_monster.Data.IsDead)
+            {
+                IsAttacking = false;
+                yield break;
+            }
+            
             elapsedTime += Time.deltaTime;
             
             yield return null;
@@ -74,6 +86,12 @@ public class OnionRushAttack : AttackBase
             
         while (!_isCollided && Vector3.Distance(_maxRushRange, transform.position) > 0.1f)
         {
+            if(_monster.Data.IsDead)
+            {
+                IsAttacking = false;
+                yield break;
+            }
+            
             transform.position = Vector3.MoveTowards(
                 transform.position,
                 _maxRushRange,
@@ -100,6 +118,7 @@ public class OnionRushAttack : AttackBase
     {
         IsAttacking = true;
         _isCollided = false;
+        _isRushing = false;
         
         StartCoroutine(RushRoutine());
     }
