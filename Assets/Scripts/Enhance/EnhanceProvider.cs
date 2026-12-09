@@ -5,6 +5,7 @@ public class EnhanceProvider : MonoBehaviour
     [Header("레벨업 UI")][SerializeField] GameObject _slot;
     [Header("천사 이벤트 UI")][SerializeField] GameObject _angelEvent;
     [Header("악마 이벤트 Ui")][SerializeField] GameObject _devilEvent;
+    
 
     private PlayerData _playerData;
 
@@ -18,11 +19,15 @@ public class EnhanceProvider : MonoBehaviour
     private void BindEvents()
     {
         _playerData.CurrentLevel.AddListener(ActiveRoulette);
+        StageManager.Instance.OnAngelEntered += ActiveAngelEvent;
+        StageManager.Instance.OnDevilEntered += ActiveDevilEvent;
     }
 
     private void UnbindEvents()
     {
         _playerData.CurrentLevel.RemoveListener(ActiveRoulette);
+        StageManager.Instance.OnAngelEntered -= ActiveAngelEvent;
+        StageManager.Instance.OnDevilEntered -= ActiveDevilEvent;
     }
 
     private void ActiveRoulette(int level)

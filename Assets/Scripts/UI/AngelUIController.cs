@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,7 +25,11 @@ public class AngelUIController : MonoBehaviour
         SetSlot();
         SetHealth(_healAmount);
     }
-    private void OnDisable() => UnbindEvents();
+    private void OnDisable()
+    {
+        UnbindEvents();
+        Notify();
+    }
 
     private void SetHealth(int amount)
     {
@@ -64,5 +69,10 @@ public class AngelUIController : MonoBehaviour
         {
             button.onClick.RemoveAllListeners();
         }
+    }
+
+    private void Notify()
+    {
+        StageManager.Instance.OnAngelExited?.Invoke();
     }
 }

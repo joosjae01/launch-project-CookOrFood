@@ -16,7 +16,11 @@ public class DevilUIController : MonoBehaviour
 
     private void Awake() => gameObject.SetActive(false);
     private void OnEnable() => SetSlot();
-    private void OnDisable() => UnbindEvents();
+    private void OnDisable()
+    {
+        UnbindEvents();
+        Notify();
+    }
 
     private void SetSlot()
     {
@@ -51,5 +55,10 @@ public class DevilUIController : MonoBehaviour
         {
             button.onClick.RemoveAllListeners();
         }
+    }
+
+    private void Notify()
+    {
+        StageManager.Instance.OnDevilExited?.Invoke();
     }
 }
