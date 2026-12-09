@@ -66,6 +66,34 @@ public class EnhanceManager : SingletonBehaviour<EnhanceManager>
         return result;
     }
 
+    public EnhanceBase GetRandom(HashSet<EnhanceGrade> gradeHash)
+    {
+        _candidates.Clear();
+        foreach (EnhanceBase enhance in _totalEnhance)
+        {
+            if (gradeHash.Contains(enhance.Grade)) _candidates.Add(enhance);
+        }
+
+        return Pick(_candidates);
+    }
+
+    public List<EnhanceBase> GetRandom(HashSet<EnhanceGrade> gradeHash, int count)
+    {
+        _candidates.Clear();
+        foreach (EnhanceBase enhance in _totalEnhance)
+        {
+            if (gradeHash.Contains(enhance.Grade)) _candidates.Add(enhance);
+        }
+
+        List<EnhanceBase> result = new();
+
+        for (int i = 0; i < count; i++){
+            result.Add(Pick(_candidates));
+        }
+
+        return result;
+    }
+
     private EnhanceBase Pick(List<EnhanceBase> table)
     {
         EnhanceGrade grade = _gradeTable.Roll(table, _luckLevel);

@@ -3,10 +3,20 @@ using UnityEngine;
 
 public class SlotMachine : MonoBehaviour
 {
+    [Header("레벨업 보상 갯수")]
     [SerializeField] private int _size;
+
+    [Header("천사방 등급")]
+    [SerializeField] private List<EnhanceGrade> _angelTable;
+
+    [Header("악마방 등급")]
+    [SerializeField] private List<EnhanceGrade> _devilTable;
     public List<Slot> GeneralSlotMachine = new();
     public Slot AngelSlotMachine = new();
     public Slot DevilSlotMachine = new();
+
+    private HashSet<EnhanceGrade> _angelHashSet = new();
+    private HashSet<EnhanceGrade> _devilHashSet = new();
 
     private void Awake() => Init();
 
@@ -28,7 +38,7 @@ public class SlotMachine : MonoBehaviour
     {
         EnhanceBase temp;
 
-        temp = EnhanceManager.Instance.GetRandom();
+        temp = EnhanceManager.Instance.GetRandom(_angelHashSet);
         
         if (temp == null) return false;
         
@@ -40,7 +50,7 @@ public class SlotMachine : MonoBehaviour
     {
         EnhanceBase temp;
 
-        temp = EnhanceManager.Instance.GetRandom();
+        temp = EnhanceManager.Instance.GetRandom(_devilHashSet);
 
         if (temp == null) return false;
 
@@ -55,5 +65,8 @@ public class SlotMachine : MonoBehaviour
             Slot slot = new();
             GeneralSlotMachine.Add(slot);
         }
+
+        foreach(EnhanceGrade angel in _angelTable) _angelHashSet.Add(angel);
+        foreach (EnhanceGrade devil in _devilTable) _devilHashSet.Add(devil);
     }
 }
