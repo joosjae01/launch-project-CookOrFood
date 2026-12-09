@@ -357,7 +357,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestExpController
   _expAddInput: {fileID: -4745928789216823813, guid: bcaf247386b98304ea4457575b61da95, type: 3}
-  _testExp: 90
+  _testExp: 13
 --- !u!1001 &1941237985
 PrefabInstance:
   m_ObjectHideFlags: 0

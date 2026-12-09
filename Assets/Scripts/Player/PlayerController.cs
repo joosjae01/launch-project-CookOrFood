@@ -14,7 +14,7 @@ public class PlayerController : MonoBehaviour, IDamageable
         ServiceLocator.Register<PlayerController>(this);
         ServiceLocator.Register<PlayerData>(_playerData);
     }
-    
+
     private void OnEnable()
     {
         _playerData.CurrentExp.AddListener(LevelUp);
@@ -30,17 +30,16 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     private void Update()
     {
-        
-        foreach(KeyValuePair<PlayerUpdateEnhance, float> pair in _coolDict)
+        foreach (KeyValuePair<PlayerUpdateEnhance, float> pair in _coolDict)
         {
-            if(Time.time >= pair.Value)
+            if (Time.time >= pair.Value)
             {
                 pair.Key.Perform(_playerData);
                 _coolCache.Add(pair.Key);
             }
         }
 
-        foreach(PlayerUpdateEnhance enhance in _coolCache)
+        foreach (PlayerUpdateEnhance enhance in _coolCache)
         {
             _coolDict[enhance] = Time.time + enhance.Interval;
         }
@@ -64,25 +63,22 @@ public class PlayerController : MonoBehaviour, IDamageable
         }
     }
 
-    private void ClampExp(float currentExp)
+    private void LevelUp(float currentExp)
     {
-        if (_playerData.CurrentLevel.Value == _playerData.MAX_LEVEL)
+        if (_playerData.CurrentLevel.Value != _playerData.MAX_LEVEL)
         {
-            _playerData.CurrentExp.Value = _playerData.MAX_EXP;
-            
+            if (currentExp > _playerData.MAX_EXP)
+            {
+                _playerData.CurrentExp.Value = (int)(currentExp % _playerData.MAX_EXP);
+                _playerData.CurrentLevel.Value++;
+                if (_playerData.CurrentLevel.Value == _playerData.MAX_LEVEL)
+                {
+                    _playerData.CurrentExp.Value = _playerData.MAX_EXP;
+                }
+            }
         }
     }
 
-    private void LevelUp(float currentExp)
-    {
-        if (currentExp > _playerData.MAX_EXP && _playerData.CurrentLevel.Value <  _playerData.MAX_LEVEL)
-        {
-            _playerData.CurrentLevel.Value++;
-            Debug.Log($"플레이어 레벨업해서 {_playerData.CurrentLevel.Value}");
-            _playerData.CurrentExp.Value = currentExp - _playerData.MAX_EXP;
-        }
-    }
-    
     private void ClampLevel(int level)
     {
         if (level > _playerData.MAX_LEVEL)
@@ -102,7 +98,7 @@ public class PlayerController : MonoBehaviour, IDamageable
             Debug.Log($"{name} : 플레이어 사망");
         }
 
-            _playerData.CurrentHealth.Value -= (int)damage;
+        _playerData.CurrentHealth.Value -= (int)damage;
 
         if (_playerData.CurrentHealth.Value <= 0)
         {
