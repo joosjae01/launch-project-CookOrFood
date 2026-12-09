@@ -12,16 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd50355a0d0911e4aadaad614b284ec2, type: 3}
   m_Name: TEST_SO_PoolData
   m_EditorClassIdentifier: Assembly-CSharp::PoolableDataSO
-  _poolContexts:
+  _projectileContexts:
+  - Prefab: {fileID: 3883636435917208342, guid: 0f17f865219112443a6d41b5417a2197, type: 3}
+    Count: 50
   - Prefab: {fileID: 2773278780739425490, guid: 6941f62d5a30ea04e819ee990159d2ef, type: 3}
-    Count: 30
+    Count: 50
   - Prefab: {fileID: 8163741608181358528, guid: 6727e92d53256a84cb3fb24b7ce7bb3e, type: 3}
     Count: 100
+  _monsterContexts:
   - Prefab: {fileID: 5638532714569290031, guid: 08c5ff0dda9da2d41a571c822a92d016, type: 3}
-    Count: 15
-  - Prefab: {fileID: 6332222039848104685, guid: 858b5a29bcc821e4792058604382db6d, type: 3}
-    Count: 15
-  - Prefab: {fileID: 4121966574608110467, guid: 799abb29cf59ce44a93c19aab86700bd, type: 3}
-    Count: 15
+    Count: 10
+  - Prefab: {fileID: 5056090773406275261, guid: c74c1340f977f5344a3d0590cd1841cc, type: 3}
+    Count: 10
   - Prefab: {fileID: 6987462061104047226, guid: fc4689864d9d7624380ef72139fe8413, type: 3}
-    Count: 15
+    Count: 0
+  _effectContexts:
+  - Prefab: {fileID: 5626137841048377461, guid: 412add56ce427394390e91d052385273, type: 3}
+    Count: 10
+  - Prefab: {fileID: 2732625175119794482, guid: 0a88f2e4bb66d4a448016f6c1e4eb427, type: 3}
+    Count: 10
+  - Prefab: {fileID: 6408864344428272157, guid: 4acce8dfe260fce4fa6e7c07801d0427, type: 3}
+    Count: 10
+  - Prefab: {fileID: 6004049191325566354, guid: 8dd073583760cfc4180c1924a3805932, type: 3}
+    Count: 10
+  - Prefab: {fileID: 1211211411975968249, guid: 678dcc2d0ba14a34c9a85bdd1ccd32f0, type: 3}
+    Count: 10
+  _trophyContexts:
+  - Prefab: {fileID: 6332222039848104685, guid: 858b5a29bcc821e4792058604382db6d, type: 3}
+    Count: 10
+  - Prefab: {fileID: 4121966574608110467, guid: 799abb29cf59ce44a93c19aab86700bd, type: 3}
+    Count: 10

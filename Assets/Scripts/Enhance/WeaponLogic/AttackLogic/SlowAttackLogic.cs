@@ -13,6 +13,8 @@ public sealed class SlowAttackLogic : AttackLogicEnhance
     [Header("둔화율")]
     [SerializeField] private float _slowRate;
 
+    [Header("VFX 프리팹")]
+    [SerializeField] private GameObject _vfx;
     
 
     public override void Attack(IDamageable damageable, WeaponData weaponData)
@@ -25,11 +27,12 @@ public sealed class SlowAttackLogic : AttackLogicEnhance
         MonsterData monsterData = damageable.GameObject.GetComponent<MonsterController>().Data;
         
         monsterData.SetSpeedData(monsterData.Speed * _slowRate);
-        
-        
+
+        ServiceLocator.Get<IEffectService>().PlayAura(_vfx, damageable.GameObject.transform);
         delayService.Run(_time, () =>
         {
             monsterData.SetSpeedData(monsterData.Speed / _slowRate);
+            ServiceLocator.Get<IEffectService>().StopAura(_vfx, damageable.GameObject.transform);
         });
     }
 

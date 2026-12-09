@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1fd251cc9c5a26489ec4e5901c49cb9, type: 3}
   m_Name: 45SplitShotEnhance
   m_EditorClassIdentifier: Assembly-CSharp::SplitShotLogic
-  Name: "45\uB3C4 \uBD84\uC5F4"
-  Desc: 
-  EnhanceImage: {fileID: 0}
-  Grade: 0
+  Name: "\uBD84\uC5F4(\uB300\uAC01)"
+  Desc: "\uD22C\uC0AC\uCCB4 \uBD84\uC5F4+"
+  EnhanceImage: {fileID: -751509450, guid: e4489699299f7f24da8a9c3fc152342c, type: 3}
+  Grade: 2
   CanOverlap: 0
   CanCoExist: 1
   _angle: 45

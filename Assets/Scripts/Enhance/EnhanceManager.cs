@@ -4,13 +4,32 @@ using UnityEngine;
 
 public class EnhanceManager : SingletonBehaviour<EnhanceManager>
 {
+    [Header("적용된 강화")]
     [SerializeField] private List<EnhanceBase> _currentEnhace;
-    [SerializeField] private List<EnhanceBase> _totalEnhance;
+
+    [Header("기본 로직")]
     [SerializeField] private List<EnhanceBase> _basicLogic;
+
+    [Header("강화 목록 SO")]
+    [SerializeField] private EnhanceListSO _enhanceListSO;
+
+    [Header("확률 SO")]
+    [SerializeField] private GradeTableSO _gradeTable;
+
+    [Header("행운 레벨")]
+    [SerializeField] private int _luckLevel;
 
     private EnhanceController _enhanceController;
 
-    private void Awake() => SetSingleton();
+    private List<EnhanceBase> _totalEnhance = new();
+    private List<EnhanceBase> _tempTable = new();
+    private List<EnhanceBase> _candidates = new();
+
+    private void Awake()
+    {
+        SetSingleton();
+        CacheComponents();
+    }
     private void Start() => Init();
     public void ApplyEnhance(EnhanceBase enhance)
     {
@@ -31,11 +50,67 @@ public class EnhanceManager : SingletonBehaviour<EnhanceManager>
         _currentEnhace.Add(enhance);
     }
 
-    public EnhanceBase GetRandom()
+    public EnhanceBase GetRandom() => Pick(_totalEnhance);
+    public List<EnhanceBase> GetRandom(int count)
     {
-        if (_totalEnhance.Count == 0) return null;
-        int select = Random.Range(0, _totalEnhance.Count);
-        return _totalEnhance[select];
+        List<EnhanceBase> result = new();
+
+        _tempTable.Clear();
+        _totalEnhance.AddRange(_totalEnhance);
+
+        for(int i = 0; i < count; i++)
+        {
+            if (_tempTable.Count == 0) break;
+
+            EnhanceBase item = Pick(_tempTable);
+            result.Add(item);
+            _tempTable.Remove(item);
+        }
+
+        return result;
+    }
+
+    public EnhanceBase GetRandom(HashSet<EnhanceGrade> gradeHash)
+    {
+        List<EnhanceBase> temp = new();
+        foreach (EnhanceBase enhance in _totalEnhance)
+        {
+            if (gradeHash.Contains(enhance.Grade)) temp.Add(enhance);
+        }
+
+        return Pick(temp);
+    }
+
+    public List<EnhanceBase> GetRandom(HashSet<EnhanceGrade> gradeHash, int count)
+    {
+        List<EnhanceBase> temp = new();
+        foreach (EnhanceBase enhance in _totalEnhance)
+        {
+            if (gradeHash.Contains(enhance.Grade)) temp.Add(enhance);
+        }
+
+        List<EnhanceBase> result = new();
+
+        for (int i = 0; i < count; i++){
+            EnhanceBase enhance = Pick(temp);
+            result.Add(enhance);
+            temp.Remove(enhance);
+        }
+
+        return result;
+    }
+
+    private EnhanceBase Pick(List<EnhanceBase> table)
+    {
+        EnhanceGrade grade = _gradeTable.Roll(table, _luckLevel);
+
+        _candidates.Clear();
+        foreach(EnhanceBase item in table)
+        {
+            if (item.Grade == grade) _candidates.Add(item);
+        }
+
+        return _candidates[Random.Range(0, _candidates.Count)];
     }
 
     private void RemoveCoExist<T>(EnhanceBase enhance) where T : EnhanceBase
@@ -58,6 +133,11 @@ public class EnhanceManager : SingletonBehaviour<EnhanceManager>
     }
 
     public void ResetEnhance() => _currentEnhace.Clear();
+
+    private void CacheComponents()
+    {
+        _totalEnhance = _enhanceListSO.GetTotalEnhance();
+    }
 
     private void Init()
     {

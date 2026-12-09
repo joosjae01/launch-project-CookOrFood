@@ -323,18 +323,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnhanceManager
   _isDontDestroyOnLoad: 0
   _currentEnhace: []
-  _totalEnhance:
-  - {fileID: 11400000, guid: 2f83dbf6fdde4f24d99cf05c4c2cf4f8, type: 2}
-  - {fileID: 11400000, guid: 26c39cd06e24b5e4f95c31a3ee79061d, type: 2}
-  - {fileID: 11400000, guid: fbd522b0a9e55af499f1ea9a9664c609, type: 2}
-  - {fileID: 11400000, guid: 20d446dbb1748304b9e45b7b773ea307, type: 2}
-  - {fileID: 11400000, guid: f7f759686d25d554481762b1e384ec69, type: 2}
-  - {fileID: 11400000, guid: 695beb05632fc7549afeb670634247af, type: 2}
-  - {fileID: 11400000, guid: d41f4a3ec6c1e4040b4b6b07bf457289, type: 2}
-  - {fileID: 11400000, guid: 5dc957d37b3339042888d756c7c5a046, type: 2}
-  - {fileID: 11400000, guid: c04568d68169ef44e9c92949ea3d65d6, type: 2}
-  - {fileID: 11400000, guid: 7ce6561d8d38acc42a034cbbe55eebe3, type: 2}
   _basicLogic: []
+  _enhanceListSO: {fileID: 11400000, guid: 52c83b0ebc48c8247865dc11f7de4c64, type: 2}
+  _gradeTable: {fileID: 11400000, guid: 5617b6dd4cca53647a612f8fa588a0d3, type: 2}
+  _luckLevel: 0
 --- !u!4 &523522797
 Transform:
   m_ObjectHideFlags: 0

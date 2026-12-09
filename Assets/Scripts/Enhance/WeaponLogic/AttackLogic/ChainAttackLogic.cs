@@ -16,6 +16,9 @@ public class ChainAttackLogic : AttackLogicEnhance
     [Header("대미지 종류")]
     [SerializeField] private DamageTypeSO _damageType;
 
+    [Header("VFX 프리팹")]
+    [SerializeField] private GameObject _vfx;
+
     public override void Apply(EnhanceContext context)
     {
         context.ProjectileData.OnAttacked.AddListener(Attack);
@@ -30,6 +33,7 @@ public class ChainAttackLogic : AttackLogicEnhance
     {
         CheckHashSet(weaponData);
         weaponData.CurrentTargets[_damageType].Add(damageable);
+        ServiceLocator.Get<IEffectService>().PlayInstantVFX(_vfx, damageable.GameObject.transform.position);
         ChainLightning(damageable, weaponData);
     }
 
@@ -58,7 +62,7 @@ public class ChainAttackLogic : AttackLogicEnhance
         
         if(nearest != null)
         {
-            //TODO : 이펙트 기능 추가
+            ServiceLocator.Get<IEffectService>().PlayInstantVFX(_vfx, nearest.GameObject.transform.position);
             weaponData.CurrentTargets[_damageType].Add(nearest);
             ChainLightning(nearest, weaponData);
         }

@@ -29,6 +29,7 @@ public class CombatStage : CombatStageBase
             monster.transform.position = MonsterSpawnPoints[i].position;
             monster.gameObject.SetActive(true);
             monster.Data.OnKilled += MonsterDead;
+            monster.BehaviorAgent.Restart();
             RemainMonsterList.Add(monster);
         }
     }

@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Drain
   m_EditorClassIdentifier: Assembly-CSharp::DrainAttackLogic
   Name: "\uD761\uD608"
-  Desc: "\uD53C\uD574\uB97C \uC8FC\uBA74 \uCCB4\uB825 \uD68C\uBCF5"
-  EnhanceImage: {fileID: 0}
-  Grade: 0
+  Desc: "\uCCB4\uB825 \uD761\uC218+"
+  EnhanceImage: {fileID: 80937888, guid: e4489699299f7f24da8a9c3fc152342c, type: 3}
+  Grade: 2
   CanOverlap: 0
   CanCoExist: 1
-  _drainRate: 0.05
+  _drainRate: 0.1

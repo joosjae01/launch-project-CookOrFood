@@ -13,14 +13,15 @@ MonoBehaviour:
   m_Name: ChainLightningEnhance
   m_EditorClassIdentifier: Assembly-CSharp::ChainAttackLogic
   Name: "\uC5F0\uC1C4 \uBC88\uAC1C"
-  Desc: "\uC801\uC5D0\uAC8C \uC5F0\uC1C4 \uD53C\uD574\uB97C \uC785\uD798"
-  EnhanceImage: {fileID: 0}
-  Grade: 0
+  Desc: "\uC5F0\uC1C4 \uD53C\uD574+"
+  EnhanceImage: {fileID: -1260607665, guid: e4489699299f7f24da8a9c3fc152342c, type: 3}
+  Grade: 2
   CanOverlap: 0
   CanCoExist: 1
-  _radius: 3
+  _radius: 4
   _damageRate: 0.5
   _enemyLayer:
     serializedVersion: 2
     m_Bits: 256
   _damageType: {fileID: 11400000, guid: bfa9940e1e5c25a42b4cea82c323fa51, type: 2}
+  _vfx: {fileID: 6004049191325566354, guid: 8dd073583760cfc4180c1924a3805932, type: 3}

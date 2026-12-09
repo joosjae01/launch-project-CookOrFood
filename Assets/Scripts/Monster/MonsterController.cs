@@ -1,3 +1,4 @@
+using System;
 using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.AI;
@@ -19,6 +20,7 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     protected PlayerController _player; 
     protected BehaviorGraphAgent _behaviorAgent;
     protected NavMeshAgent _navMeshAgent;
+    protected Collider _collider;
     
     public MonsterData Data { get; private set; }
     public GameObject GameObject { get => gameObject; }
@@ -26,11 +28,12 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     public ObjectPool Source { get; set; }
     public Animator Animator => _animator;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
+    public BehaviorGraphAgent BehaviorAgent => _behaviorAgent;
     
     // ---------- Event Method ----------
     
     private void Awake() => CacheComponents();
-    
+
     // ---------- Private Method ----------
     
     private void CacheComponents()
@@ -39,19 +42,23 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
         if (Data == null) Data = new MonsterData(_monsterSO);
         if (_behaviorAgent == null) _behaviorAgent = GetComponent<BehaviorGraphAgent>();
         if (_navMeshAgent == null) _navMeshAgent = GetComponent<NavMeshAgent>();
+        if (_collider == null) _collider = GetComponent<Collider>();
     }
 
     private void DataOff()
     {
         Data.SetIsDeadData(true);
+        _collider.enabled = false;
         _behaviorAgent.enabled = false;
+        _navMeshAgent.enabled = false;
     }
     
     private void DataReset()
     {
-        Data.CurrentHealth.Value = Data.MaxHealth.Value;
-        Data.SetIsDeadData(false);
+        Data.SetData(_monsterSO);
+        _collider.enabled = true;
         _behaviorAgent.enabled = true;
+        _navMeshAgent.enabled = true;
     }
     
     // ---------- Public Method ----------
@@ -70,7 +77,6 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     
     public void Dead()
     {
-        Debug.Log("몬스터 사망");
         Data.OnKilled?.Invoke(this);
 
         DataOff();
@@ -85,8 +91,6 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
             ReturnToPool();
         });
     }
-    
-    
     
     public void ReturnToPool()
     {

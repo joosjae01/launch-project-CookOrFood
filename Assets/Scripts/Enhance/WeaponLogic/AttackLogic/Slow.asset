@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: Slow
   m_EditorClassIdentifier: Assembly-CSharp::SlowAttackLogic
   Name: "\uBE59\uACB0"
-  Desc: "\uC801 \uC18D\uB3C4 \uAC10\uC18C"
-  EnhanceImage: {fileID: 0}
-  Grade: 0
+  Desc: "\uB9DE\uC740 \uC801 \uC18D\uB3C4-"
+  EnhanceImage: {fileID: 1386484198, guid: e4489699299f7f24da8a9c3fc152342c, type: 3}
+  Grade: 2
   CanOverlap: 0
   CanCoExist: 1
   _damageType: {fileID: 11400000, guid: 99b51b70cc25e81408180cce06234653, type: 2}
   _time: 3
   _slowRate: 0.3
+  _vfx: {fileID: 1211211411975968249, guid: 678dcc2d0ba14a34c9a85bdd1ccd32f0, type: 3}

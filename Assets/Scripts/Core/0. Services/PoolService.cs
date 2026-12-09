@@ -16,7 +16,7 @@ public class PoolService : MonoBehaviour, IPoolService
 
     public void Init()
     {
-        foreach (PoolContext context in _dataSO.PoolContexts) CreatePool(context);
+        foreach (PoolContext context in _dataSO.GetContexts()) CreatePool(context);
     }
 
     public void CreatePool(PoolContext context)

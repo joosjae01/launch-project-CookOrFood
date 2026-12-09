@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9e00aa8b38c82445bdac1dfd9c5676a, type: 3}
   m_Name: BagicFire
   m_EditorClassIdentifier: Assembly-CSharp::BasicFireLogic
-  Name: 
-  Desc: 
+  Name: "\uAE30\uBCF8 \uBC1C\uC0AC"
+  Desc: "\uAE30\uBCF8\uACF5\uACA9"
   EnhanceImage: {fileID: 0}
   Grade: 0
   CanOverlap: 0

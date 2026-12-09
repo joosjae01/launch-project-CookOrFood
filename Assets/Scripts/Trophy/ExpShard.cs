@@ -1,4 +1,3 @@
-using UnityEditor.Purchasing;
 using UnityEngine;
 
 public class ExpShard : MonoBehaviour, ICollectable, IPoolable
@@ -16,6 +15,11 @@ public class ExpShard : MonoBehaviour, ICollectable, IPoolable
 
     [SerializeField] private PlayerData _targetData;
     private Vector3 _moveTo;
+
+    private void Awake()
+    {
+        gameObject.SetActive(false);
+    }
 
     private void OnEnable()
     {

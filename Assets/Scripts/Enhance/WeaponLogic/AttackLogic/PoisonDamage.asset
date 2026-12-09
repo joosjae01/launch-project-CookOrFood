@@ -10,15 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ab5587907cafdf24b975a6dd6f1d151d, type: 3}
-  m_Name: PoisionDamage
+  m_Name: PoisonDamage
   m_EditorClassIdentifier: Assembly-CSharp::DotAttackLogic
   Name: "\uC911\uB3C5"
-  Desc: "\uC801\uC5D0\uAC8C \uB3C4\uD2B8 \uD53C\uD574\uB97C \uC785\uD798"
-  EnhanceImage: {fileID: 0}
-  Grade: 0
+  Desc: "\uC911\uB3C5 \uD53C\uD574+"
+  EnhanceImage: {fileID: 1832948525, guid: e4489699299f7f24da8a9c3fc152342c, type: 3}
+  Grade: 1
   CanOverlap: 0
   CanCoExist: 1
   _damageRate: 0.1
   _duration: 3
   _interval: 0.5
   _damageType: {fileID: 11400000, guid: f2e4f007a8b3e454cbedf5c2ce4e76d1, type: 2}
+  _effectPrefab: {fileID: 2732625175119794482, guid: 0a88f2e4bb66d4a448016f6c1e4eb427, type: 3}

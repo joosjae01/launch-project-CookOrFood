@@ -16,7 +16,7 @@ public class ServiceContainer : MonoBehaviour
     private void Init()
     {
         _delayService = new(this);
-        _gameService = new();
+        _gameService = new(false);
     }
     private void Register()
     {

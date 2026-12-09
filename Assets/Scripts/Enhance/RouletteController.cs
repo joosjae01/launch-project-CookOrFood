@@ -1,6 +1,7 @@
-using NUnit.Framework;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class RouletteController : MonoBehaviour
@@ -8,22 +9,35 @@ public class RouletteController : MonoBehaviour
     [SerializeField] private GameObject _cursor;
     [SerializeField] private List<RouletteNode> _items;
     [SerializeField] private Button _startButton;
+    [SerializeField] private TextMeshProUGUI _buttonText;
 
-    [SerializeField] private float _minTorque;
-    [SerializeField] private float _maxTorque;
+    [SerializeField] private float _spinSpeed;
+    private bool _onSpin;
 
-    [SerializeField] private Rigidbody2D _rigidBody;
+    [SerializeField] private Transform _transform;
+
+    private void Awake()
+    {
+        gameObject.SetActive(false);
+    }
 
     private void OnEnable()
     {
         Set();
         Bind();
+        _onSpin = false;
+    }
+
+    private void Update()
+    {
+        if(_onSpin) _transform.Rotate(Vector3.forward * _spinSpeed * Time.unscaledDeltaTime);
     }
 
     private void OnDisable() => UnBind();
 
     private void Set()
     {
+        ServiceLocator.Get<IGameService>().Pause();
         int count = Random.Range(3, 6);
 
         for (int i = _items.Count; i > 0; i--)
@@ -37,18 +51,20 @@ public class RouletteController : MonoBehaviour
         {
             _items[i].SetEnhance();
         }
+
+        _buttonText.text = "회전!";
     }
 
     private void Spin()
     {
-        float torque = Random.Range(_minTorque, _maxTorque);
-        _rigidBody.angularVelocity = torque;
-        Change();
+        _onSpin = true;
+        Change(Stop);
+        _buttonText.text = "정지!";
     }
 
     private void Stop()
     {
-        _rigidBody.angularVelocity = 0;
+        _onSpin = false;
         float dist = float.MaxValue;
         RouletteNode min = null;
 
@@ -60,8 +76,16 @@ public class RouletteController : MonoBehaviour
                 min = item;
             }
         }
-
         min.GetEffect();
+        Change(Quit);
+        _buttonText.text = "나가기";
+    }
+
+    private void Quit()
+    {
+        StageManager.Instance.OnRouletteExited?.Invoke();
+        ServiceLocator.Get<IGameService>().Resume();
+        gameObject.SetActive(false);
     }
 
     private void Bind()
@@ -69,10 +93,10 @@ public class RouletteController : MonoBehaviour
         _startButton.onClick.AddListener(Spin);
     }
 
-    private void Change()
+    private void Change(UnityAction action)
     {
         _startButton.onClick.RemoveAllListeners();
-        _startButton.onClick.AddListener(Stop);
+        _startButton.onClick.AddListener(action);
     }
 
     private void UnBind()

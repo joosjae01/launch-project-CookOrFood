@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: DoubleShotLogicEnhance
   m_EditorClassIdentifier: Assembly-CSharp::DoubleShotLogic
   Name: "\uC774\uC911 \uBC1C\uC0AC"
-  Desc: 
-  EnhanceImage: {fileID: 0}
-  Grade: 0
+  Desc: "\uD22C\uC0AC\uCCB4 +1"
+  EnhanceImage: {fileID: 1015741804, guid: e4489699299f7f24da8a9c3fc152342c, type: 3}
+  Grade: 3
   CanOverlap: 0
   CanCoExist: 0
   _delay: 0.1

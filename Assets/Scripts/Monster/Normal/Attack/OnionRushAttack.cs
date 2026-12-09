@@ -11,15 +11,18 @@ public class OnionRushAttack : AttackBase
     [SerializeField] private float _rushAttackTime;
     [SerializeField] private float _rushSpeed;
 
+    
+    private Vector3 _targetDir;
+    private Vector3 _maxRushRange;
     private Vector3 _targetPosition;
-    private float _prevSpeed;
     private bool _isCollided;
+    private bool _isRushing;
     
     // ---------- Event Method ----------
-
-    private void OnCollisionEnter(Collision collision)
+    
+    private void OnTriggerEnter(Collider collision)
     {
-        _isCollided = true;
+        if (!_isRushing) return;
         
         if (_playerLayer.Contains(collision.gameObject))
         {
@@ -27,7 +30,7 @@ public class OnionRushAttack : AttackBase
             collision.gameObject.GetComponent<IDamageable>().TakeDamage(_monster.Data.Damage);   
             Debug.Log($"데미지 : {_monster.Data.Damage}");
         }
-        else if (_wallLayer.Contains(collision.collider.gameObject))
+        else if (_wallLayer.Contains(collision.gameObject))
         {
             _isCollided = true;
         }
@@ -41,36 +44,72 @@ public class OnionRushAttack : AttackBase
 
         while (elapsedTime < _lookPlayerTime)
         {
-            transform.LookAt(_targetPlayer.transform);
+            if(_monster.Data.IsDead)
+            {
+                IsAttacking = false;
+                yield break;
+            }   
+            
+            LookAtPlayer();
+            
+            elapsedTime += Time.deltaTime;
+            
+            yield return null;
+        }
+
+        _targetDir = _targetPlayer.transform.position - transform.position;
+        _targetDir.y = 0;
+        _targetDir.Normalize();
+
+        _targetPosition = _targetPlayer.transform.position;
+        
+        elapsedTime = 0;
+        
+        _monster.Animator.SetTrigger("Attack");
+        
+        while (elapsedTime < _rushAttackTime)
+        {
+            if(_monster.Data.IsDead)
+            {
+                IsAttacking = false;
+                yield break;
+            }
             
             elapsedTime += Time.deltaTime;
             
             yield return null;
         }
         
-        IDelayService delayService = ServiceLocator.Get<IDelayService>();
+        _isRushing = true;
         
-        _targetPosition = _targetPlayer.transform.position;
-        
-        _monster.Animator.SetTrigger("Attack");
-        
-        delayService.Run(_rushAttackTime, () =>
-        {
+        _maxRushRange = _targetPosition + (_targetDir * _monster.Data.AttackRange);
             
-            //TODO 수정필요
-            //transform.Translate((_targetPosition - transform.position), Space.World);
-        });
+        while (!_isCollided && Vector3.Distance(_maxRushRange, transform.position) > 0.1f)
+        {
+            if(_monster.Data.IsDead)
+            {
+                IsAttacking = false;
+                yield break;
+            }
+            
+            transform.position = Vector3.MoveTowards(
+                transform.position,
+                _maxRushRange,
+                Time.deltaTime * _rushSpeed
+                );
 
-        float distance = Vector3.Distance(transform.position, _targetPosition);
-        
-        while (distance > 0.1f && !_isCollided)
-        {
-            distance = Vector3.Distance(transform.position, _targetPosition);
-            
             yield return null;
         }
         
-        IsAttacking = false;
+        _isRushing = false;
+        _maxRushRange = Vector3.zero;
+    }
+
+    private void LookAtPlayer()
+    {
+        Vector3 target = _targetPlayer.transform.position;
+        target.y = transform.position.y;
+        transform.LookAt(target);
     }
     
     // ---------- Public Method ----------
@@ -78,7 +117,14 @@ public class OnionRushAttack : AttackBase
     public override void StartAttack()
     {
         IsAttacking = true;
-
+        _isCollided = false;
+        _isRushing = false;
+        
         StartCoroutine(RushRoutine());
+    }
+
+    public void EndAttack()
+    {
+        IsAttacking = false;
     }
 }

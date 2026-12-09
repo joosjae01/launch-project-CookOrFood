@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: FireDamage
   m_EditorClassIdentifier: Assembly-CSharp::DotAttackLogic
   Name: "\uD654\uC0C1"
-  Desc: "\uC801\uC5D0\uAC8C \uB3C4\uD2B8 \uD53C\uD574\uB97C \uC785\uD798"
-  EnhanceImage: {fileID: 0}
-  Grade: 0
+  Desc: "\uD654\uC0C1 \uD53C\uD574+"
+  EnhanceImage: {fileID: -782014733, guid: e4489699299f7f24da8a9c3fc152342c, type: 3}
+  Grade: 1
   CanOverlap: 0
   CanCoExist: 1
   _damageRate: 0.1
   _duration: 3
   _interval: 0.5
   _damageType: {fileID: 11400000, guid: aa43d3c8ca2af7747ba96e90e3004e63, type: 2}
+  _effectPrefab: {fileID: 5626137841048377461, guid: 412add56ce427394390e91d052385273, type: 3}

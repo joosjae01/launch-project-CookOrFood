@@ -15,6 +15,6 @@ MonoBehaviour:
   name: Onion
   damage: 15
   speed: 3
-  attackRange: 10
+  attackRange: 5
   attackCoolTime: 1
   maxHealth: 60

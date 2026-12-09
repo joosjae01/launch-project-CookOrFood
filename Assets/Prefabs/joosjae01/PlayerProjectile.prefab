@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 9013631152497922016}
   - component: {fileID: -8529929471813069525}
   m_Layer: 0
-  m_Name: PoolTestArrow
+  m_Name: PlayerProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

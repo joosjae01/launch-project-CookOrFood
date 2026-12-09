@@ -9,7 +9,7 @@ public sealed class DrainAttackLogic : AttackLogicEnhance
 
     public override void Attack(IDamageable damageable, WeaponData weaponData)
     {
-        GameManager.Instance.CurrentPlayerData.CurrentHealth.Value += (int)(weaponData.AttackValue * _drainRate);
+        ServiceLocator.Get<PlayerData>().CurrentHealth.Value += (int)(weaponData.AttackValue * _drainRate);
     }
 
     public override void Apply(EnhanceContext context)
