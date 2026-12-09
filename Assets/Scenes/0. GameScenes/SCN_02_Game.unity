@@ -413,6 +413,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlotMachine
   _size: 3
+  _angelTable: 0000000001000000
+  _devilTable: 0200000003000000
 --- !u!114 &426278421
 MonoBehaviour:
   m_ObjectHideFlags: 0
