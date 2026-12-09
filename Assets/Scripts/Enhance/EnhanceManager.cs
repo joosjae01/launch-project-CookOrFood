@@ -92,7 +92,9 @@ public class EnhanceManager : SingletonBehaviour<EnhanceManager>
         List<EnhanceBase> result = new();
 
         for (int i = 0; i < count; i++){
-            result.Add(Pick(temp));
+            EnhanceBase enhance = Pick(temp);
+            result.Add(enhance);
+            temp.Remove(enhance);
         }
 
         return result;
