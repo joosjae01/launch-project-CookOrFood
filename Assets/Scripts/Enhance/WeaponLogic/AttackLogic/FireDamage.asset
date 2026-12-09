@@ -22,4 +22,4 @@ MonoBehaviour:
   _duration: 3
   _interval: 0.5
   _damageType: {fileID: 11400000, guid: aa43d3c8ca2af7747ba96e90e3004e63, type: 2}
-  _effectPrefab: {fileID: 0}
+  _effectPrefab: {fileID: 5626137841048377461, guid: 412add56ce427394390e91d052385273, type: 3}

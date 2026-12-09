@@ -21,3 +21,4 @@ MonoBehaviour:
   _damageType: {fileID: 11400000, guid: 99b51b70cc25e81408180cce06234653, type: 2}
   _time: 3
   _slowRate: 0.3
+  _vfx: {fileID: 1211211411975968249, guid: 678dcc2d0ba14a34c9a85bdd1ccd32f0, type: 3}

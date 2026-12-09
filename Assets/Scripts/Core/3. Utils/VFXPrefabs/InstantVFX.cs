@@ -3,12 +3,7 @@ using UnityEngine;
 
 public class InstantVFX : MonoBehaviour, IPoolable
 {
-    private ParticleSystem _particleSystem;
-
-    private void Awake()
-    {
-        _particleSystem = GetComponent<ParticleSystem>();
-    }
+    [SerializeField] private ParticleSystem _particleSystem;
 
     private void Update()
     {

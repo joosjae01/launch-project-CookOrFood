@@ -18,9 +18,10 @@ MonoBehaviour:
   Grade: 2
   CanOverlap: 0
   CanCoExist: 1
-  _radius: 3
+  _radius: 4
   _damageRate: 0.5
   _enemyLayer:
     serializedVersion: 2
     m_Bits: 256
   _damageType: {fileID: 11400000, guid: bfa9940e1e5c25a42b4cea82c323fa51, type: 2}
+  _vfx: {fileID: 6004049191325566354, guid: 8dd073583760cfc4180c1924a3805932, type: 3}

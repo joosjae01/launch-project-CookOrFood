@@ -20,4 +20,4 @@ MonoBehaviour:
   CanCoExist: 1
   <Interval>k__BackingField: 10
   _duration: 2
-  _vfx: {fileID: 9181640222369714934, guid: 1022f437632982d45b28c7d3c7c58ca4, type: 3}
+  _vfx: {fileID: 6408864344428272157, guid: 4acce8dfe260fce4fa6e7c07801d0427, type: 3}
