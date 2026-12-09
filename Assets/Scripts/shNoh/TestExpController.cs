@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class TestExpController : MonoBehaviour
 {
     [SerializeField] private InputActionReference _expAddInput;
+    [SerializeField] private float _testExp;
     
     private PlayerData _playerData;
 
@@ -26,6 +27,8 @@ public class TestExpController : MonoBehaviour
 
     private void OnAddExp(InputAction.CallbackContext ctx)
     {
-        _playerData.CurrentExp.Value += 20.0f;
+        Debug.Log($"플레이어 경험치 : {_playerData.CurrentExp.Value}");
+        _playerData.CurrentExp.Value += _testExp;
+        Debug.Log($"경험치 추가함 : {_playerData.CurrentExp.Value}");
     }
 }
