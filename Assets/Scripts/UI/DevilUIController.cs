@@ -35,7 +35,7 @@ public class DevilUIController : MonoBehaviour
             _slotButtons[i].onClick.AddListener(
                 () =>
                 {
-                    EnhanceManager.Instance.ApplyEnhance(_tempList[i]);
+                    EnhanceManager.Instance.ApplyEnhance(_tempList[temp]);
                     ServiceLocator.Get<IGameService>().Resume();
                     ServiceLocator.Get<PlayerData>().MaxHealth.Value -= _healthAmount;
                     gameObject.SetActive(false);
