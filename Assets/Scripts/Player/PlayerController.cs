@@ -64,11 +64,21 @@ public class PlayerController : MonoBehaviour, IDamageable
         }
     }
 
+    private void ClampExp(float currentExp)
+    {
+        if (_playerData.CurrentLevel.Value == _playerData.MAX_LEVEL)
+        {
+            _playerData.CurrentExp.Value = _playerData.MAX_EXP;
+            
+        }
+    }
+
     private void LevelUp(float currentExp)
     {
-        if (currentExp >= _playerData.MAX_EXP)
+        if (currentExp > _playerData.MAX_EXP && _playerData.CurrentLevel.Value <  _playerData.MAX_LEVEL)
         {
             _playerData.CurrentLevel.Value++;
+            Debug.Log($"플레이어 레벨업해서 {_playerData.CurrentLevel.Value}");
             _playerData.CurrentExp.Value = currentExp - _playerData.MAX_EXP;
         }
     }
