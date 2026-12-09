@@ -34,29 +34,8 @@ public class SlotMachine : MonoBehaviour
         return true;
     }
 
-    public bool TryAngelSlot()
-    {
-        EnhanceBase temp;
-
-        temp = EnhanceManager.Instance.GetRandom(_angelHashSet);
-        
-        if (temp == null) return false;
-        
-        AngelSlotMachine.SetSlot(temp);
-        return true;
-    }
-
-    public bool TryDevilSlot()
-    {
-        EnhanceBase temp;
-
-        temp = EnhanceManager.Instance.GetRandom(_devilHashSet);
-
-        if (temp == null) return false;
-
-        DevilSlotMachine.SetSlot(temp);
-        return true;
-    }
+    public List<EnhanceBase> RollAngel(int count) => EnhanceManager.Instance.GetRandom(_angelHashSet, count);
+    public List<EnhanceBase> RollDevil(int count) => EnhanceManager.Instance.GetRandom(_devilHashSet, count);
 
     private void Init()
     {
