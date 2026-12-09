@@ -14,16 +14,13 @@ public class DevilUIController : MonoBehaviour
     [SerializeField] private SlotMachine _slotMachine;
     private List<EnhanceBase> _tempList = new();
 
-    private void OnEnable()
-    {
-        ServiceLocator.Get<IGameService>().Pause();
-        SetSlot();
-    }
-
+    private void Awake() => gameObject.SetActive(false);
+    private void OnEnable() => SetSlot();
     private void OnDisable() => UnbindEvents();
 
     private void SetSlot()
     {
+        ServiceLocator.Get<IGameService>().Pause();
         _tempList.Clear();
         _tempList = _slotMachine.RollDevil(_slotButtons.Length);
         for(int i = 0; i < _slotButtons.Length; i++)

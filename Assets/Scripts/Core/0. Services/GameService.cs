@@ -4,6 +4,10 @@ public class GameService : IGameService
 {
     public bool IsPaused { get; set; }
 
+    public GameService(bool isPaused)
+    {
+        IsPaused = isPaused;
+    }
     public void ChangeScene(SceneTypeSO typeSO) => typeSO.ChangeScene();
     public void Resume()
     {
