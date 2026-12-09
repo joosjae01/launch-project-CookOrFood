@@ -1,0 +1,41 @@
+{
+    "version": 1,
+    "name": "ExpTester",
+    "maps": [
+        {
+            "name": "Player",
+            "id": "eb5c928b-2586-4f81-9112-dcd58c6de930",
+            "actions": [
+                {
+                    "name": "AddExp",
+                    "type": "Button",
+                    "id": "a2feae95-e198-455b-9abd-8d940a44b9c2",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "0261d846-3960-4ce1-8e4e-1528e0935997",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "AddExp",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": [
+        {
+            "name": "PC",
+            "bindingGroup": "PC",
+            "devices": []
+        }
+    ]
+}

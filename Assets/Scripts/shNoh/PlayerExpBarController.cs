@@ -10,5 +10,11 @@ public class PlayerExpBarController : MonoBehaviour
     private void Start()
     {
         _playerData = ServiceLocator.Get<PlayerData>();
+        _playerData.CurrentExp.AddListener(RefreshFillBar);
+    }
+
+    private void RefreshFillBar(float value)
+    {
+        _fillBar.fillAmount = value / 100.0f;
     }
 }

@@ -75,7 +75,7 @@ public class PlayerController : MonoBehaviour, IDamageable
     
     private void ClampLevel(int level)
     {
-        if (level >= _playerData.MAX_LEVEL)
+        if (level > _playerData.MAX_LEVEL)
         {
             _playerData.CurrentLevel.Value = _playerData.MAX_LEVEL;
         }
