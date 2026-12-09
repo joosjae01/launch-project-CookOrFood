@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class GameService : IGameService
@@ -13,10 +14,12 @@ public class GameService : IGameService
     {
         if (!IsPaused) return;
         Time.timeScale = 1.0f;
+        IsPaused = false;
     }
     public void Pause()
     {
         if(IsPaused) return;
         Time.timeScale = 0.0f;
+        IsPaused = true;
     }
 }

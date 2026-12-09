@@ -16,11 +16,16 @@ public class HealthShard : MonoBehaviour, ICollectable, IPoolable
 
     private void Awake()
     {
-        _playerData = ServiceLocator.Get<PlayerData>();
+        gameObject.SetActive(false);
     }
 
     private void OnEnable()
     {
+        if(_playerData == null)
+        {
+            _playerData = ServiceLocator.Get<PlayerData>();
+        }
+        
         CanCollect = false;
         _playerData.CurrentHealth.AddListener(CheckPlayerHealth);
         CheckPlayerHealth(_playerData.CurrentHealth.Value);
@@ -28,6 +33,7 @@ public class HealthShard : MonoBehaviour, ICollectable, IPoolable
 
     private void OnDisable()
     {
+        if (_playerData == null) return;
         _playerData.CurrentHealth.RemoveListener(CheckPlayerHealth);
     }
 

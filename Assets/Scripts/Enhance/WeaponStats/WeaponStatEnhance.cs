@@ -19,7 +19,7 @@ public class WeaponStatEnhance : EnhanceBase
     public override void Apply(EnhanceContext context)
     {
         context.WeaponData.AttackValue += AttackValueAmount;
-        context.WeaponData.AttackSpeed += AttackSpeedAmount;
+        context.WeaponData.AttackSpeed.Value += AttackSpeedAmount;
         context.WeaponData.CritRate += CritRateAmount;
         context.WeaponData.CritDamage += CritDamageAmount;
     }
@@ -27,7 +27,7 @@ public class WeaponStatEnhance : EnhanceBase
     public override void Remove(EnhanceContext context)
     {
         context.WeaponData.AttackValue -= AttackValueAmount;
-        context.WeaponData.AttackSpeed -= AttackSpeedAmount;
+        context.WeaponData.AttackSpeed.Value -= AttackSpeedAmount;
         context.WeaponData.CritRate -= CritRateAmount;
         context.WeaponData.CritDamage -= CritDamageAmount;
     }

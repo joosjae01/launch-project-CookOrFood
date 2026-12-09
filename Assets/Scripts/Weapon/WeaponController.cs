@@ -67,10 +67,15 @@ public class WeaponController : MonoBehaviour
         }
     }
 
+    private void RefreshCoolDown(float attackSpeed)
+    {
+        _coolDown = WaitCache.GetWait(1 / attackSpeed);
+    }
+
     private void CacheComponenets()
     {
         _scanner = GetComponent<MonsterScanner>();
-        _coolDown = WaitCache.GetWait(1 / _weaponData.AttackSpeed);
+        _coolDown = WaitCache.GetWait(1 / _weaponData.AttackSpeed.Value);
     }
 
     private void Register()
@@ -98,5 +103,15 @@ public class WeaponController : MonoBehaviour
     {
         _moveInput.action.performed -= OnMove;
         _moveInput.action.canceled -= OnStopMove;
+    }
+
+    private void BindEvents()
+    {
+        _weaponData.AttackSpeed.AddListener(RefreshCoolDown);
+    }
+
+    private void UnbindEvents()
+    {
+
     }
 }

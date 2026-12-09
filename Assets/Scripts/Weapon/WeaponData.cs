@@ -11,7 +11,7 @@ public class WeaponData : MonoBehaviour
     [field: SerializeField] public float AttackValue { get; set; }
 
     [Header("무기 공격 속도")]
-    [field: SerializeField] public float AttackSpeed { get; set; }
+    [SerializeField] public ObservableProperty<float> AttackSpeed = new(0.0f);
 
     [Header("치명 확률")]
     [field: SerializeField] public float CritRate { get; set; }
