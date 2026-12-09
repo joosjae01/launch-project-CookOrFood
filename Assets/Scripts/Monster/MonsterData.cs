@@ -3,6 +3,7 @@ using System;
 public class MonsterData
 {
     private string _name;
+    private float _maxHealth;
     private float _damage;
     private float _speed;
     private float _attackRange;
@@ -10,14 +11,15 @@ public class MonsterData
     private bool _isDead;
 
     public string Name => _name;
+    public float MaxHealth => _maxHealth;
     public float Damage => _damage;
     public float Speed => _speed;
     public float AttackRange => _attackRange;
     public float AttackCoolTime => _attackCoolTime;
     public bool IsDead => _isDead;
+        
 
     public ObservableProperty<float> CurrentHealth = new(0);
-    public ObservableProperty<float> MaxHealth= new(0);
     public Action<MonsterController> OnKilled;
 
     public MonsterData(MonsterSO so)
@@ -28,11 +30,11 @@ public class MonsterData
     public void SetData(MonsterSO so)
     {
         _name = so.name;
+        _maxHealth = so.maxHealth;
         _damage = so.damage;
         _speed = so.speed;
         _attackRange = so.attackRange;
         _attackCoolTime = so.attackCoolTime;
-        MaxHealth.Value = so.maxHealth;
         CurrentHealth.Value = so.maxHealth;
         _isDead = false;
     }

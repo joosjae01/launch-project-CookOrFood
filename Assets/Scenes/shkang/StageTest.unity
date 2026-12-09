@@ -271,7 +271,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   <Name>k__BackingField: "\uAE30\uBCF8 \uBB34\uAE30"
   <AttackValue>k__BackingField: 20
-  <AttackSpeed>k__BackingField: 2
+  AttackSpeed:
+    _value: 2
   <CritRate>k__BackingField: 0
   <CritDamage>k__BackingField: 0
   OnFired:
@@ -841,9 +842,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnhanceManager
   _isDontDestroyOnLoad: 0
   _currentEnhace: []
-  _totalEnhance:
-  - {fileID: 11400000, guid: 2f83dbf6fdde4f24d99cf05c4c2cf4f8, type: 2}
   _basicLogic: []
+  _enhanceListSO: {fileID: 11400000, guid: 52c83b0ebc48c8247865dc11f7de4c64, type: 2}
+  _gradeTable: {fileID: 11400000, guid: 5617b6dd4cca53647a612f8fa588a0d3, type: 2}
+  _luckLevel: 0
 --- !u!4 &1107813708
 Transform:
   m_ObjectHideFlags: 0
