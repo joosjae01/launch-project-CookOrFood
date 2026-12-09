@@ -12,6 +12,8 @@ public class PoolableDataSO : ScriptableObject
 
     public List<PoolContext> GetContexts()
     {
+        _poolContexts.Clear();
+
         _poolContexts.AddRange(_projectileContexts);
         _poolContexts.AddRange(_monsterContexts);
         _poolContexts.AddRange(_effectContexts);
