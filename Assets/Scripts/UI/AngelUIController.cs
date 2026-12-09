@@ -7,29 +7,54 @@ public class AngelUIController : MonoBehaviour
 {
     [SerializeField] private SlotMachine _slotMacihne;
     [SerializeField] private Button _healthButton;
+    [SerializeField] private int _healAmount;
     [SerializeField] private Button[] _slotButton;
     [SerializeField] private Image[] _slotImage;
-    [SerializeField] private TextMeshPro[] _slotName;
+    [SerializeField] private TextMeshProUGUI[] _slotName;
 
     private List<EnhanceBase> _tempTable = new();
 
-    private void OnEnable() => SetSlot();
+    private void OnEnable()
+    {
+        SetSlot();
+        SetHealth(_healAmount);
+    }
     private void OnDisable() => UnbindEvents();
+
+    private void SetHealth(int amount)
+    {
+        _healthButton.onClick.AddListener(() =>
+        {
+            ServiceLocator.Get<PlayerData>().CurrentHealth.Value += amount;
+            ServiceLocator.Get<IGameService>().Resume();
+            gameObject.SetActive(false);
+        });
+    }
 
     private void SetSlot()
     {
+        ServiceLocator.Get<IGameService>().Pause();
         _tempTable.Clear();
         _tempTable = _slotMacihne.RollAngel(_slotButton.Length);
 
         for(int i = 0;  i < _tempTable.Count; i++)
         {
-            _slotButton[i].onClick.AddListener(() => EnhanceManager.Instance.ApplyEnhance(_tempTable[i]));
+            int temp = i;
+            _slotButton[i].onClick.AddListener(() =>
+            {
+                EnhanceManager.Instance.ApplyEnhance(_tempTable[temp]);
+                ServiceLocator.Get<IGameService>().Resume();
+                gameObject.SetActive(false);
+            });
             _slotImage[i].sprite = _tempTable[i].EnhanceImage;
+            _slotName[i].text = _tempTable[i].Name;
         }
     }
 
     private void UnbindEvents()
     {
+        _healthButton.onClick.RemoveAllListeners();
+
         foreach(Button button in _slotButton)
         {
             button.onClick.RemoveAllListeners();
