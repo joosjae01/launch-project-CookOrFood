@@ -14,6 +14,11 @@ public class AngelUIController : MonoBehaviour
 
     private List<EnhanceBase> _tempTable = new();
 
+    private void Awake()
+    {
+        gameObject.SetActive(false);
+    }
+
     private void OnEnable()
     {
         SetSlot();
