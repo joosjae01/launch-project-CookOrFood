@@ -11,7 +11,7 @@ public abstract class CombatStageBase : StageBase
 
     private void OnEnable()
     {
-        MonsterList = StageManager.Instance.GetMonsterList().MonsterList;
+        //MonsterList = StageManager.Instance.GetMonsterList().MonsterList;
     }
 
     protected abstract void CombatStageEnter();

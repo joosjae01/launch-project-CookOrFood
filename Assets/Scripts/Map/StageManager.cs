@@ -8,9 +8,9 @@ public class StageManager : SingletonBehaviour<StageManager>
 {
     [SerializeField] private PlayerController _player;
     [SerializeField] private List<StageBase> _stages;
-    [SerializeField] private List<SO_ChapterMonster> _chapterMonsters;
+    [SerializeField] private List<SO_ChapterData> _chapterMonsters;
     
-    private Dictionary<int, SO_ChapterMonster> _chapterMonsterDic = new();
+    private Dictionary<int, SO_ChapterData> _chapterMonsterDic = new();
     private StageBase _tutorialStage;
     private StageBase _bossStage;
     private StageBase _currentStage;
@@ -162,7 +162,7 @@ public class StageManager : SingletonBehaviour<StageManager>
     }
     
     // 챕터별 MonsterList 반환해주는 함수
-    public SO_ChapterMonster GetMonsterList()
+    public SO_ChapterData GetMonsterList()
     {
         return _chapterMonsters[0];
     }
