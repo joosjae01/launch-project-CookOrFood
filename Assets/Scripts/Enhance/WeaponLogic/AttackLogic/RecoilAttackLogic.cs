@@ -10,7 +10,7 @@ public sealed class RecoilAttackLogic : AttackLogicEnhance
     [SerializeField] private float _range;
 
     
-    public override void Attack(IDamageable damageable, WeaponData weaponData)
+    public override void Attack(IDamageable damageable, WeaponData weaponData, DamageContext context)
     {
         foreach(MonsterController monster in ServiceLocator.Get<IMonsterService>().GetList())
         {

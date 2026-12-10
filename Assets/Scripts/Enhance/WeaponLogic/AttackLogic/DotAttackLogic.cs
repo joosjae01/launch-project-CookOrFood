@@ -22,14 +22,14 @@ public sealed class DotAttackLogic : AttackLogicEnhance
     [Header("이펙트 프리팹")]
     [SerializeField] private GameObject _effectPrefab;
 
-    public override void Attack(IDamageable damageable, WeaponData weaponData)
+    public override void Attack(IDamageable damageable, WeaponData weaponData, DamageContext context)
     {
         CheckHashSet(weaponData);
         if (weaponData.CurrentTargets[_damageType].Contains(damageable)) return;
-        weaponData.StartCoroutine(DotRoutine(damageable, weaponData));
+        weaponData.StartCoroutine(DotRoutine(damageable, weaponData, context));
     }
 
-    private IEnumerator DotRoutine(IDamageable target, WeaponData weaponData)
+    private IEnumerator DotRoutine(IDamageable target, WeaponData weaponData, DamageContext context)
     {
         IEffectService effectService = ServiceLocator.Get<IEffectService>();
         weaponData.CurrentTargets[_damageType].Add(target);
@@ -40,7 +40,7 @@ public sealed class DotAttackLogic : AttackLogicEnhance
 
         while (elapsed < _duration)
         {
-            target.TakeDamage(_damageRate * weaponData.AttackValue);
+            target.TakeDamage(_damageRate * context.Calculate());
             yield return WaitCache.GetWait(_interval);
             elapsed += _interval;
         }

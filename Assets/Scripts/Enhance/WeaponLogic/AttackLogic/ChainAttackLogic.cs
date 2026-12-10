@@ -29,15 +29,15 @@ public class ChainAttackLogic : AttackLogicEnhance
         context.ProjectileData.OnAttacked.RemoveListener(Attack);
     }
 
-    public override void Attack(IDamageable damageable, WeaponData weaponData)
+    public override void Attack(IDamageable damageable, WeaponData weaponData, DamageContext context)
     {
         CheckHashSet(weaponData);
         weaponData.CurrentTargets[_damageType].Add(damageable);
         ServiceLocator.Get<IEffectService>().PlayInstantVFX(_vfx, damageable.GameObject.transform.position);
-        ChainLightning(damageable, weaponData);
+        ChainLightning(damageable, weaponData, context);
     }
 
-    private void ChainLightning(IDamageable target, WeaponData weaponData)
+    private void ChainLightning(IDamageable target, WeaponData weaponData, DamageContext context)
     {
         IDamageable temp = null;
         IDamageable nearest = null;
@@ -64,13 +64,13 @@ public class ChainAttackLogic : AttackLogicEnhance
         {
             ServiceLocator.Get<IEffectService>().PlayInstantVFX(_vfx, nearest.GameObject.transform.position);
             weaponData.CurrentTargets[_damageType].Add(nearest);
-            ChainLightning(nearest, weaponData);
+            ChainLightning(nearest, weaponData, context);
         }
         else
         {
             foreach (IDamageable enemy in weaponData.CurrentTargets[_damageType])
             {
-                enemy.TakeDamage(weaponData.AttackValue * _damageRate);
+                enemy.TakeDamage(context.Calculate() * _damageRate);
             }
 
             weaponData.CurrentTargets[_damageType].Clear();

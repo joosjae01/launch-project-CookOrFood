@@ -7,9 +7,9 @@ public sealed class DrainAttackLogic : AttackLogicEnhance
     [Header("흡혈 비율")]
     [SerializeField] private float _drainRate;
 
-    public override void Attack(IDamageable damageable, WeaponData weaponData)
+    public override void Attack(IDamageable damageable, WeaponData weaponData, DamageContext context)
     {
-        ServiceLocator.Get<PlayerData>().CurrentHealth.Value += (int)(weaponData.AttackValue * _drainRate);
+        ServiceLocator.Get<PlayerData>().CurrentHealth.Value += (int)(context.Calculate() * _drainRate);
     }
 
     public override void Apply(EnhanceContext context)

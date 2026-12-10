@@ -15,19 +15,21 @@ public class EnhanceListSO : ScriptableObject
     [Header("이동 강화")][SerializeField] private List<MoveLogicEnhance> _moveLogicEnhance;
     [Header("공격 강화")][SerializeField] private List<AttackLogicEnhance> _attackLogicEnhance;
     [Header("충돌 강화")][SerializeField] private List<BlockLogicEnhance> _blockLogicEnhance;
+    [Header("대미지 계산 강화")][SerializeField] private List<CalculateLogicEnhance> _calcLogicEnhance;
 
     public List<EnhanceBase> GetTotalEnhance()
     {
         List<EnhanceBase> enhanceList = new();
 
-        foreach(EnhanceBase playerStat in _playerStatusEnhance) enhanceList.Add(playerStat);
-        foreach (EnhanceBase weaponStat in _weaponStatusEnhance) enhanceList.Add(weaponStat);
-        foreach(EnhanceBase playerUpdate in _playerUpdateEnhances) enhanceList.Add(playerUpdate);
-        foreach(EnhanceBase fire in _fireLogicEnhance) enhanceList.Add(fire);
-        foreach (EnhanceBase lateFire in _latefireLogicEnhance) enhanceList.Add(lateFire);
-        foreach(EnhanceBase move in _moveLogicEnhance) enhanceList.Add(move);
-        foreach(EnhanceBase attack in _attackLogicEnhance) enhanceList.Add(attack);
-        foreach(EnhanceBase block in _blockLogicEnhance) enhanceList.Add(block);
+        enhanceList.AddRange(_playerStatusEnhance);
+        enhanceList.AddRange(_weaponStatusEnhance);
+        enhanceList.AddRange(_playerUpdateEnhances);
+        enhanceList.AddRange(_fireLogicEnhance);
+        enhanceList.AddRange(_latefireLogicEnhance);
+        enhanceList.AddRange(_moveLogicEnhance);
+        enhanceList.AddRange(_attackLogicEnhance);
+        enhanceList.AddRange(_blockLogicEnhance);
+        enhanceList.AddRange(_calcLogicEnhance);
 
         return enhanceList;
     }

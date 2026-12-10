@@ -555,9 +555,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   <Name>k__BackingField: "\uAE30\uBCF8 \uBB34\uAE30"
-  <AttackValue>k__BackingField: 20
+  <AttackValue>k__BackingField: 10
   AttackSpeed:
-    _value: 2
+    _value: 1
   <CritRate>k__BackingField: 0
   <CritDamage>k__BackingField: 0
   OnFired:
