@@ -18,4 +18,4 @@ MonoBehaviour:
   Grade: 2
   CanOverlap: 0
   CanCoExist: 1
-  _damage: 0.05
+  _damage: 0.01
