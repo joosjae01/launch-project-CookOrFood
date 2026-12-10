@@ -264,9 +264,9 @@ MonoBehaviour:
   OnLateFire:
     m_PersistentCalls:
       m_Calls: []
-  CurrentTarget: {fileID: 0}
   <Prefab>k__BackingField: {fileID: 8163741608181358528, guid: 6727e92d53256a84cb3fb24b7ce7bb3e, type: 3}
   ProjectileData: {fileID: 11400000, guid: 4d2baf9761697ff4698d039560bede31, type: 2}
+  CurrentTarget: {fileID: 0}
 --- !u!114 &5057344603743619415
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -279,7 +279,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 586674469784e684da2a0ff5f97225e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterScanner
-  _target: {fileID: 0}
+  _vfx: {fileID: 5559767363683878482, guid: 0eaabe18fab8cc843a90c71f4a8f3572, type: 3}
 --- !u!1001 &6965775004439051013
 PrefabInstance:
   m_ObjectHideFlags: 0
