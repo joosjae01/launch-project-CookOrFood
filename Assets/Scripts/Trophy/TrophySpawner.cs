@@ -32,7 +32,7 @@ public class TrophySpawner : MonoBehaviour
         {
             foreach(ICollectable trophy in _currentTrophies)
             {
-                if(trophy is ExpShard) trophy.CanCollect = true;
+                if (trophy is ExpShard) trophy.CheckCanCollect();
             }
         }
     }

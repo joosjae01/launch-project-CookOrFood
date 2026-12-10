@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ExpShard : MonoBehaviour, ICollectable, IPoolable
@@ -6,6 +7,7 @@ public class ExpShard : MonoBehaviour, ICollectable, IPoolable
     [SerializeField] private float _expAmount;
     [SerializeField] private float _moveSpeed;
     [SerializeField] private float _distance;
+    [SerializeField] protected TrailRenderer _trailRenderer;
     [field : SerializeField] public string Name {  get; set; }
     [field: SerializeField] public bool CanCollect { get; set; }
     [field: SerializeField] public float DropRate {  get; set; }
@@ -26,6 +28,9 @@ public class ExpShard : MonoBehaviour, ICollectable, IPoolable
     {
         if(_targetData == null) _targetData = ServiceLocator.Get<PlayerData>();
         CanCollect = false;
+
+        _trailRenderer.emitting = false;
+        _trailRenderer.Clear();
     }
 
     public void Update()
@@ -43,8 +48,9 @@ public class ExpShard : MonoBehaviour, ICollectable, IPoolable
 
     public void CheckCanCollect()
     {
-        //TODO : 스테이지 클리어 되었을 시 획득 가능하도록 해당 이벤트에 구독 처리
         CanCollect = true;
+        _trailRenderer.Clear();
+        _trailRenderer.emitting = true;
     }
 
     public void MoveToPlayer()
