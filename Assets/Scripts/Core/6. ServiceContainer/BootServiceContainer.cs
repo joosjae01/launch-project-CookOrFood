@@ -7,32 +7,34 @@ public class BootServiceContainer : MonoBehaviour
 
     private void Awake()
     {
-        SetDontDestroy();
+        if (!SetDontDestroy()) return;
         CacheDependencies();
         Register();
     }
 
     private void OnDestroy()
     {
+        if (_instance != this) return;
         RefreshInstance();
         Unregister();
     }
 
-    private void SetDontDestroy()
+    private bool SetDontDestroy()
     {
         if( _instance != null)
         {
             Destroy(gameObject);
-            return;
+            return false;
         }
 
         _instance = this;
         DontDestroyOnLoad(gameObject);
+
+        return true;
     }
 
     private void RefreshInstance()
     {
-        if (_instance != this) return;
         _instance = null;
     }
 
@@ -48,6 +50,6 @@ public class BootServiceContainer : MonoBehaviour
 
     private void Unregister()
     {
-        ServiceLocator.Unregister<IGameService>();
+        ServiceLocator.Unregister<IGameService>(_gameService);
     }
 }

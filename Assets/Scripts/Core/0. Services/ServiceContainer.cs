@@ -26,7 +26,7 @@ public class ServiceContainer : MonoBehaviour
 
     private void Unregister()
     {
-        ServiceLocator.Unregister<IDelayService>();
-        ServiceLocator.Unregister<IGameService>();
+        ServiceLocator.Unregister<IDelayService>(_delayService);
+        ServiceLocator.Unregister<IGameService>(_gameService);
     }
 }

@@ -22,5 +22,5 @@ public class SoundService : MonoBehaviour, ISoundService
     public void StopBgm() => _bgmSource.Stop();
 
     private void Register() => ServiceLocator.Register<ISoundService>(this);
-    private void Unregister() => ServiceLocator.Unregister<ISoundService>();
+    private void Unregister() => ServiceLocator.Unregister<ISoundService>(this);
 }

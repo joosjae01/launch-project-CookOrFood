@@ -12,7 +12,10 @@ public class PoolService : MonoBehaviour, IPoolService
         RegisterService();
     }
 
-    private void OnDestroy() => UnregisterService();
+    private void OnDestroy()
+    {
+        UnregisterService();
+    }
 
     public void Init()
     {
@@ -57,6 +60,6 @@ public class PoolService : MonoBehaviour, IPoolService
 
     private void UnregisterService()
     {
-        ServiceLocator.Unregister<IPoolService>();
+        ServiceLocator.Unregister<IPoolService>(this);
     }
 }

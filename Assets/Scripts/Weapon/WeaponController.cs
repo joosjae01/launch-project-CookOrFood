@@ -99,9 +99,9 @@ public class WeaponController : MonoBehaviour
 
     private void Unregister()
     {
-        ServiceLocator.Unregister<WeaponController>();
-        ServiceLocator.Unregister<WeaponData>();
-        ServiceLocator.Unregister<ProjectileData>();
+        ServiceLocator.Unregister<WeaponController>(this);
+        ServiceLocator.Unregister<WeaponData>(_weaponData);
+        ServiceLocator.Unregister<ProjectileData>(_weaponData.ProjectileData);
     }
 
     private void BindInput()

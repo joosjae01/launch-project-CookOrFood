@@ -24,8 +24,8 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     private void OnDestroy()
     {
-        ServiceLocator.Unregister<PlayerController>();
-        ServiceLocator.Unregister<PlayerData>();
+        ServiceLocator.Unregister<PlayerController>(this);
+        ServiceLocator.Unregister<PlayerData>(_playerData);
     }
 
     private void Update()

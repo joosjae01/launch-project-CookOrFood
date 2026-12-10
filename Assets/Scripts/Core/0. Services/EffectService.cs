@@ -51,6 +51,6 @@ public class EffectService : MonoBehaviour, IEffectService
 
     private void UnregisterService()
     {
-        ServiceLocator.Unregister<IEffectService>();
+        ServiceLocator.Unregister<IEffectService>(this);
     }
 }
