@@ -455,139 +455,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!1 &754525440
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 754525441}
-  - component: {fileID: 754525444}
-  - component: {fileID: 754525443}
-  - component: {fileID: 754525442}
-  m_Layer: 0
-  m_Name: Weapon
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &754525441
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 754525440}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.25, z: 0.278}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 899308012}
-  m_Father: {fileID: 1868216112}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &754525442
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 754525440}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 586674469784e684da2a0ff5f97225e3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MonsterScanner
-  _target: {fileID: 0}
---- !u!114 &754525443
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 754525440}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03e3506c8f727444cb37d5ba330a23be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  <Name>k__BackingField: "\uAE30\uBCF8 \uBB34\uAE30"
-  <AttackValue>k__BackingField: 10
-  AttackSpeed:
-    _value: 1
-  <CritRate>k__BackingField: 0
-  <CritDamage>k__BackingField: 0
-  OnFired:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 11400000, guid: 8997681581a240a40a930b854ef1184b, type: 2}
-        m_TargetAssemblyTypeName: BasicFireLogic, Assembly-CSharp
-        m_MethodName: Fire
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  OnLateFire:
-    m_PersistentCalls:
-      m_Calls: []
-  CurrentTarget: {fileID: 0}
-  <Prefab>k__BackingField: {fileID: 8163741608181358528, guid: 6727e92d53256a84cb3fb24b7ce7bb3e, type: 3}
-  ProjectileData: {fileID: 11400000, guid: 4d2baf9761697ff4698d039560bede31, type: 2}
---- !u!114 &754525444
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 754525440}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e06fbd8187787ac4f82bedff42c9a09c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponController
-  _moveInput: {fileID: 4045190225682487738, guid: 3ed82ee23b0f5f749bd1ce02bdc9c716, type: 3}
-  _weaponData: {fileID: 754525443}
-  _muzzlePoint: {fileID: 899308012}
---- !u!1 &899308011
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 899308012}
-  m_Layer: 0
-  m_Name: MuzzlePoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &899308012
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 899308011}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 754525441}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!224 &1010782410 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8774334211037564447, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
@@ -759,10 +626,38 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 931734880355218838, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 931734880355218838, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 931734880355218838, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 943733864728178323, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 943733864728178323, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 2051372273119389234, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: c62c87111cc3ae349ade40ea4ef1c4fb, type: 3}
+    - target: {fileID: 3101207502596939124, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 3101207502596939124, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 5469461505336957281, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: _slotMachine
       value: 
@@ -794,6 +689,30 @@ PrefabInstance:
     - target: {fileID: 7750758444182739472, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 471
+      objectReference: {fileID: 0}
+    - target: {fileID: 8334809281456649227, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 8334809281456649227, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 8334809281456649227, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9155548458557132903, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 9155548458557132903, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 9155548458557132903, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -853,10 +772,42 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 291446914537910342, guid: f65a92647c1456644acc5c919faefed8, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 291446914537910342, guid: f65a92647c1456644acc5c919faefed8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2444724386753947481, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: _slotMachine
       value: 
       objectReference: {fileID: 426278420}
+    - target: {fileID: 3051857450330298565, guid: f65a92647c1456644acc5c919faefed8, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 3051857450330298565, guid: f65a92647c1456644acc5c919faefed8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3497341555579023902, guid: f65a92647c1456644acc5c919faefed8, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 3497341555579023902, guid: f65a92647c1456644acc5c919faefed8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3997310806312815071, guid: f65a92647c1456644acc5c919faefed8, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 3997310806312815071, guid: f65a92647c1456644acc5c919faefed8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5372955083103618622, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: m_Name
       value: Test_UI_EnhanceSlot
@@ -864,6 +815,14 @@ PrefabInstance:
     - target: {fileID: 5372955083103618622, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5624962704437123141, guid: f65a92647c1456644acc5c919faefed8, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 5624962704437123141, guid: f65a92647c1456644acc5c919faefed8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7515370877865358507, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: m_Pivot.x
@@ -944,6 +903,14 @@ PrefabInstance:
     - target: {fileID: 7515370877865358507, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7895880278054576677, guid: f65a92647c1456644acc5c919faefed8, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 7895880278054576677, guid: f65a92647c1456644acc5c919faefed8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1109,6 +1076,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2750151628878029998, guid: 7f6d93770072a2d45aa6d999005eaf65, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 2750151628878029998, guid: 7f6d93770072a2d45aa6d999005eaf65, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 2750151628878029998, guid: 7f6d93770072a2d45aa6d999005eaf65, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3587893531377168081, guid: 7f6d93770072a2d45aa6d999005eaf65, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -60
@@ -1257,6 +1236,18 @@ PrefabInstance:
     - target: {fileID: 6599976536734193206, guid: 0a818861528550048b904d25529b3fa1, type: 3}
       propertyPath: m_LocalScale.y
       value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630436681436688225, guid: 0a818861528550048b904d25529b3fa1, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 8630436681436688225, guid: 0a818861528550048b904d25529b3fa1, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 8630436681436688225, guid: 0a818861528550048b904d25529b3fa1, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1460,6 +1451,42 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 728587627019023739, guid: ec862e35658481a41a845904bc01976a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 728587627019023739, guid: ec862e35658481a41a845904bc01976a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 728587627019023739, guid: ec862e35658481a41a845904bc01976a, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1247702422304354158, guid: ec862e35658481a41a845904bc01976a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 1247702422304354158, guid: ec862e35658481a41a845904bc01976a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 1247702422304354158, guid: ec862e35658481a41a845904bc01976a, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4080804003589444002, guid: ec862e35658481a41a845904bc01976a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 4080804003589444002, guid: ec862e35658481a41a845904bc01976a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 4080804003589444002, guid: ec862e35658481a41a845904bc01976a, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6739388849191608720, guid: ec862e35658481a41a845904bc01976a, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1540,6 +1567,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7308623727474120109, guid: ec862e35658481a41a845904bc01976a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 7308623727474120109, guid: ec862e35658481a41a845904bc01976a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 7308623727474120109, guid: ec862e35658481a41a845904bc01976a, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7866785165981297300, guid: ec862e35658481a41a845904bc01976a, type: 3}
       propertyPath: m_Name
       value: UI_Test_Angel
@@ -1570,9 +1609,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 378179776932071806, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: aca637988aaa7a14ca61c2f22a163f49, type: 2}
+    - target: {fileID: 378179776932071806, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2975756692235941483, guid: aca637988aaa7a14ca61c2f22a163f49, type: 2}
+    - target: {fileID: 378179776932071806, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1382602436585262178, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
       propertyPath: _cameraTransform
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1754738673564384944, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
+      propertyPath: <AttackValue>k__BackingField
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 2107472511923916714, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
       propertyPath: m_Name
@@ -1594,6 +1649,10 @@ PrefabInstance:
       propertyPath: m_Constraints
       value: 116
       objectReference: {fileID: 0}
+    - target: {fileID: 5057344603743619415, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
+      propertyPath: _vfx
+      value: 
+      objectReference: {fileID: 5559767363683878482, guid: 0eaabe18fab8cc843a90c71f4a8f3572, type: 3}
     - target: {fileID: 5947981734619388202, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
       propertyPath: <Speed>k__BackingField
       value: 10
@@ -1641,10 +1700,7 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 3085522077370594332, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 9153765659262836727, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 754525441}
+    m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8412514085942985385, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
       insertIndex: -1
@@ -1669,11 +1725,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23feb4990e9a31345906afc00fdbae56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerData
---- !u!4 &1868216112 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 9153765659262836727, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
-  m_PrefabInstance: {fileID: 1868216108}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1868216113 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3449524913133369028, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
