@@ -13,11 +13,11 @@ public class FullHealthBonusLogic : CalculateLogicEnhance
 
     public override void Apply(EnhanceContext context)
     {
-        throw new System.NotImplementedException();
+        context.ProjectileData.OnCalculated.AddListener(Calculate);
     }
 
     public override void Remove(EnhanceContext context)
     {
-        throw new System.NotImplementedException();
+        context.ProjectileData.OnCalculated.RemoveListener(Calculate);
     }
 }
