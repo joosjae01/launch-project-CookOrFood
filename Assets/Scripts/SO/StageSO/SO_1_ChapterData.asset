@@ -12,5 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3646fb025f9bea45afd3cbff4beb2e5, type: 3}
   m_Name: SO_1_ChapterData
   m_EditorClassIdentifier: Assembly-CSharp::SO_ChapterMonster
-  monsterList:
-  - {fileID: 5056090773406275261, guid: c74c1340f977f5344a3d0590cd1841cc, type: 3}
+  StageList:
+  - {fileID: 11400000, guid: 7c8ecc0510008914781df82999d97835, type: 2}
+  - {fileID: 11400000, guid: 1989ac021f2f65c4eb7e0ff64e852fe1, type: 2}
+  - {fileID: 11400000, guid: a837778a535633b4ab6aaa99895ca792, type: 2}
+  - {fileID: 11400000, guid: 67718b4c712f50743b673d515cd4f748, type: 2}
+  - {fileID: 11400000, guid: ded06977fa681e44d994321424a5f2f7, type: 2}
+  - {fileID: 11400000, guid: e423de0a1a7f88a489d5f199c44f51e7, type: 2}
+  - {fileID: 11400000, guid: c569bea344660214a92fd422a4437b7a, type: 2}
+  - {fileID: 11400000, guid: 4455af92a0a95234fbfb9cdbaaea9ec0, type: 2}
+  - {fileID: 11400000, guid: 7e40cb8483a94344382436062906c161, type: 2}
+  - {fileID: 11400000, guid: 5b404c0f830256e4ab612460348c4c2a, type: 2}
+  - {fileID: 11400000, guid: dbd38d0587b7dad49b3476102ee78849, type: 2}
+  - {fileID: 11400000, guid: e4f1356c0671eaa4da0e5f482c5c703e, type: 2}
+  - {fileID: 11400000, guid: 394074bcc0737234fb60f7dbc9bf77d8, type: 2}
+  - {fileID: 11400000, guid: 49436bd48c5268641a7f1a93a7d1cb2a, type: 2}

@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e6fcb53a76865441acac28a8eefa028, type: 3}
   m_Name: SO_18_BossStageData
   m_EditorClassIdentifier: Assembly-CSharp::SO_StageData
-  MonsterList: []
-  MonsterCount: 0
+  MonsterList:
+  - {fileID: 6987462061104047226, guid: fc4689864d9d7624380ef72139fe8413, type: 3}
+  MonsterCount: 1
