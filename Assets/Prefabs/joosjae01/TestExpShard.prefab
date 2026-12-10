@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 10747668290342941}
-  - component: {fileID: 2372340518579973040}
   - component: {fileID: 1586480201022344890}
   m_Layer: 0
   m_Name: TestExpShard
@@ -34,27 +33,6 @@ Transform:
   - {fileID: 7073270685370456363}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &2372340518579973040
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6332222039848104685}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1586480201022344890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67,11 +45,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 594b9b1df7b0e564abdb7d1b9d400d58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExpShard
-  _playerLayer:
-    serializedVersion: 2
-    m_Bits: 512
   _expAmount: 20
   _moveSpeed: 2.5
+  _distance: 1
   <Name>k__BackingField: ExpShard
   <CanCollect>k__BackingField: 0
   <DropRate>k__BackingField: 1

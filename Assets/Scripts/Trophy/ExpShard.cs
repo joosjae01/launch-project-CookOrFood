@@ -1,10 +1,11 @@
+using System;
 using UnityEngine;
 
 public class ExpShard : MonoBehaviour, ICollectable, IPoolable
 {
-    [SerializeField] private LayerMask _playerLayer;
     [SerializeField] private float _expAmount;
     [SerializeField] private float _moveSpeed;
+    [SerializeField] private float _distance;
     [field : SerializeField] public string Name {  get; set; }
     [field: SerializeField] public bool CanCollect { get; set; }
     [field: SerializeField] public float DropRate {  get; set; }
@@ -50,6 +51,10 @@ public class ExpShard : MonoBehaviour, ICollectable, IPoolable
     {
         _moveTo = _targetData.transform.position - transform.position;
         transform.Translate(_moveTo * _moveSpeed * Time.deltaTime);
+        if(_distance >= Vector3.Distance(_targetData.transform.position, transform.position))
+        {
+            Collect();
+        }
     }
 
     public void Collect()
@@ -63,14 +68,5 @@ public class ExpShard : MonoBehaviour, ICollectable, IPoolable
     public void ReturnToPool()
     {
         Source.Push(this);
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (CanCollect && _playerLayer.Contains(other))
-        {
-            Debug.Log("경험치 조각 획득");
-            Collect();
-        }
     }
 }
