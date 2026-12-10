@@ -17,7 +17,7 @@ public sealed class SlowAttackLogic : AttackLogicEnhance
     [SerializeField] private GameObject _vfx;
     
 
-    public override void Attack(IDamageable damageable, WeaponData weaponData)
+    public override void Attack(IDamageable damageable, WeaponData weaponData, DamageContext context)
     {
         CheckHashSet(weaponData);
         if (weaponData.CurrentTargets[_damageType].Contains(damageable)) return;

@@ -3,9 +3,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "BasicAttackLogic", menuName = "Scriptable Objects/Basic/Attack")]
 public class BasicAttackLogic : AttackLogicEnhance
 {
-    public override void Attack(IDamageable damageable, WeaponData weaponData)
+    public override void Attack(IDamageable damageable, WeaponData weaponData, DamageContext context)
     {
-        damageable.TakeDamage(weaponData.AttackValue);
+        damageable.TakeDamage(context.Calculate());
     }
 
     public override void Apply(EnhanceContext context)
