@@ -21,12 +21,10 @@ public class RouletteNode : MonoBehaviour
         if(_enhance != null)
         {
             EnhanceManager.Instance.ApplyEnhance(_enhance);
-            Debug.Log($"{gameObject.name} : {_enhance.Name} 당첨");
         }
         else
         {
-            GameManager.Instance.CurrentPlayerData.CurrentHealth.Value += _amount;
-            Debug.Log($"{gameObject.name} : 체력 회복 당첨");
+            ServiceLocator.Get<PlayerData>().CurrentHealth.Value += _amount;
         }
     }
 
