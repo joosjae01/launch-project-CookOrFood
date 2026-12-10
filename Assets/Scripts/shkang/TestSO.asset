@@ -17,11 +17,15 @@ MonoBehaviour:
     Count: 45
   - Prefab: {fileID: 8163741608181358528, guid: 6727e92d53256a84cb3fb24b7ce7bb3e, type: 3}
     Count: 45
+  - Prefab: {fileID: 3883636435917208342, guid: 0f17f865219112443a6d41b5417a2197, type: 3}
+    Count: 49
   _monsterContexts:
   - Prefab: {fileID: 5638532714569290031, guid: 08c5ff0dda9da2d41a571c822a92d016, type: 3}
     Count: 10
   - Prefab: {fileID: 5056090773406275261, guid: c74c1340f977f5344a3d0590cd1841cc, type: 3}
     Count: 10
+  - Prefab: {fileID: 6987462061104047226, guid: fc4689864d9d7624380ef72139fe8413, type: 3}
+    Count: 5
   _effectContexts: []
   _trophyContexts:
   - Prefab: {fileID: 6332222039848104685, guid: 858b5a29bcc821e4792058604382db6d, type: 3}

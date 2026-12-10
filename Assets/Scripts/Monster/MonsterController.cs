@@ -41,7 +41,6 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
         if (_attackType == null) _attackType = GetComponent<AttackBase>();
         if (Data == null) Data = new MonsterData(_monsterSO);
         if (_behaviorAgent == null) _behaviorAgent = GetComponent<BehaviorGraphAgent>();
-        if (_navMeshAgent == null) _navMeshAgent = GetComponent<NavMeshAgent>();
         if (_collider == null) _collider = GetComponent<Collider>();
     }
 
@@ -50,7 +49,11 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
         Data.SetIsDeadData(true);
         _collider.enabled = false;
         _behaviorAgent.enabled = false;
-        _navMeshAgent.enabled = false;
+        
+        if(_navMeshAgent != null)
+        {
+            _navMeshAgent.enabled = false;
+        }
     }
     
     private void DataReset()
@@ -58,7 +61,11 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
         Data.SetData(_monsterSO);
         _collider.enabled = true;
         _behaviorAgent.enabled = true;
-        _navMeshAgent.enabled = true;
+        
+        if(_navMeshAgent != null)
+        {
+            _navMeshAgent.enabled = true;
+        }
     }
     
     // ---------- Public Method ----------

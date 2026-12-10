@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class NormalMonsterController : MonsterController
 {
@@ -7,6 +8,8 @@ public class NormalMonsterController : MonsterController
     
     private void Init()
     {
+        if (_navMeshAgent == null) _navMeshAgent = GetComponent<NavMeshAgent>();
+        
         _player = ServiceLocator.Get<PlayerController>();
         _behaviorAgent.SetVariableValue("player", _player.transform);
         _behaviorAgent.SetVariableValue("attackType", _attackType);

@@ -1,3 +1,4 @@
+using UnityEngine;
 using Random = UnityEngine.Random;
 
 public class CombatStage : CombatStageBase
@@ -18,11 +19,11 @@ public class CombatStage : CombatStageBase
     protected override void SpawnMonster()
     {
         _poolService = ServiceLocator.Get<IPoolService>();
-        for (int i = 0; i < MonsterSpawnPoints.Length; i++)
+        for (int i = 0; i < _monsterCount; i++)
         {
-            int rand = Random.Range(0, MonsterList.Count);
+            int rand = Random.Range(0, _monsterList.Count);
             
-            Monster = _poolService.Take(MonsterList[rand]);
+            Monster = _poolService.Take(_monsterList[rand]);
 
             if (!Monster.GameObject.TryGetComponent(out MonsterController monster)) return;
 
@@ -36,11 +37,14 @@ public class CombatStage : CombatStageBase
 
     protected override void MonsterDead(MonsterController monster)
     {
+        monster.Data.OnKilled -= MonsterDead;
+        
         RemainMonsterList.Remove(monster);
-
+        
         if (RemainMonsterList.Count == 0)
         {
             ClearStage();
+            StageManager.Instance.CombatStageIndex++;
         }
     }
 }
