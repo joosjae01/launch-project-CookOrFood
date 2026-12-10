@@ -14,7 +14,8 @@ public class WeaponData : MonoBehaviour
     [Header("강화 발사 이벤트")] public UnityEvent<Transform, WeaponData> OnLateFire;
 
     [Header("공격 중인 적 목록")][SerializeReference] public Dictionary<DamageTypeSO, HashSet<IDamageable>> CurrentTargets = new();
-    [Header("메인 타겟")][SerializeField] public MonsterController CurrentTarget;
     [Header("탄환 프리팹")][field:SerializeField] public GameObject Prefab { get; private set; }
     [Header("투사체 데이터")][SerializeField] public ProjectileData ProjectileData;
+
+    public MonsterController CurrentTarget;
 }

@@ -37,6 +37,8 @@ MonoBehaviour:
     Count: 10
   - Prefab: {fileID: 1211211411975968249, guid: 678dcc2d0ba14a34c9a85bdd1ccd32f0, type: 3}
     Count: 10
+  - Prefab: {fileID: 5559767363683878482, guid: 0eaabe18fab8cc843a90c71f4a8f3572, type: 3}
+    Count: 5
   _trophyContexts:
   - Prefab: {fileID: 6332222039848104685, guid: 858b5a29bcc821e4792058604382db6d, type: 3}
     Count: 10
