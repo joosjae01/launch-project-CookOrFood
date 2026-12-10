@@ -8,9 +8,8 @@ public class StageManager : SingletonBehaviour<StageManager>
 {
     [SerializeField] private PlayerController _player;
     [SerializeField] private List<StageBase> _stages;
-    [SerializeField] private List<SO_ChapterData> _chapterMonsters;
+    [SerializeField] private List<SO_ChapterData> _chapterDatas;
     
-    private Dictionary<int, SO_ChapterData> _chapterMonsterDic = new();
     private StageBase _tutorialStage;
     private StageBase _bossStage;
     private StageBase _currentStage;
@@ -20,8 +19,7 @@ public class StageManager : SingletonBehaviour<StageManager>
     private Vector3 _mapPosition;
     private int _stageIndex;
     private int _shuffleIndex;
-    private int _currentChapterIndex;
-
+    
     public StageBase CurrentStage { get => _currentStage; }
     public event Action OnEntered;
     public event Action OnExited;
@@ -31,6 +29,10 @@ public class StageManager : SingletonBehaviour<StageManager>
     public Action OnAngelExited;
     public Action OnDevilExited;
     public Action OnRouletteExited;
+    
+    // TODO 추후 챕터 추가 시에 현재 ChapterIndex 받아올 변수
+    [HideInInspector] public int CurrentChapterIndex;
+    [HideInInspector] public int CombatStageIndex; // StageSO 분류용
 
     // ---------- Event Method ----------
     
@@ -40,13 +42,13 @@ public class StageManager : SingletonBehaviour<StageManager>
         
         InitStages();
         _stageIndex = 0;
+        CombatStageIndex = 0;
     }
 
     private void Start()
     {
         _player = ServiceLocator.Get<PlayerController>();
         StartStage();
-        SetMonsterList();
     }
     
     // ---------- Private Method ----------
@@ -137,12 +139,12 @@ public class StageManager : SingletonBehaviour<StageManager>
                 (_combatStageList[index], _combatStageList[i - 1]);
         }
     }
-    private void SetMonsterList()
+    
+    // TODO 추후 챕터 추가시
+    // 챕터별 ChapterSO 반환해주는 함수
+    private SO_ChapterData GetChapterMonsterList()
     {
-        for (int i = 0; i < _chapterMonsters.Count; i++)
-        {
-            _chapterMonsterDic[i] = _chapterMonsters[i];
-        }
+        return _chapterDatas[CurrentChapterIndex];
     }
     
     // ---------- Public Method ----------
@@ -160,10 +162,9 @@ public class StageManager : SingletonBehaviour<StageManager>
         
         StartStage();
     }
-    
-    // 챕터별 MonsterList 반환해주는 함수
-    public SO_ChapterData GetMonsterList()
+
+    public SO_StageData GetCurrentStageMonsterSO()
     {
-        return _chapterMonsters[0];
+        return _chapterDatas[0].StageList[CombatStageIndex];
     }
 }
