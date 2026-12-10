@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - MAST_Holder
+  - MAST_Greeble
   layers:
   - Default
   - TransparentFX
