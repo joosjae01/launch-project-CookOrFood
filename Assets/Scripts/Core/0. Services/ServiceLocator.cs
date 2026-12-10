@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 public static class ServiceLocator
 {
@@ -19,9 +20,9 @@ public static class ServiceLocator
         return (T)_services[typeof(T)];
     }
 
-    public static bool Unregister<T>()
+    public static bool Unregister<T>(T service)
     {
-        if (!_services.ContainsKey(typeof(T))) return false;
+        if (!_services.TryGetValue(typeof(T), out object current) || !Equals(current, service)) return false;
 
         _services.Remove(typeof(T));
         return true;

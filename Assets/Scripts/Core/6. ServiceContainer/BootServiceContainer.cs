@@ -2,15 +2,41 @@ using UnityEngine;
 
 public class BootServiceContainer : MonoBehaviour
 {
+    private static BootServiceContainer _instance;
     private GameService _gameService;
 
     private void Awake()
     {
+        if (!SetDontDestroy()) return;
         CacheDependencies();
         Register();
     }
 
-    private void OnDestroy() => Unregister();
+    private void OnDestroy()
+    {
+        if (_instance != this) return;
+        RefreshInstance();
+        Unregister();
+    }
+
+    private bool SetDontDestroy()
+    {
+        if( _instance != null)
+        {
+            Destroy(gameObject);
+            return false;
+        }
+
+        _instance = this;
+        DontDestroyOnLoad(gameObject);
+
+        return true;
+    }
+
+    private void RefreshInstance()
+    {
+        _instance = null;
+    }
 
     private void CacheDependencies()
     {
@@ -24,6 +50,6 @@ public class BootServiceContainer : MonoBehaviour
 
     private void Unregister()
     {
-        ServiceLocator.Unregister<IGameService>();
+        ServiceLocator.Unregister<IGameService>(_gameService);
     }
 }
