@@ -7,7 +7,9 @@ public class WeaponController : MonoBehaviour
     [SerializeField] private InputActionReference _moveInput;
     [SerializeField] private WeaponData _weaponData;
     [SerializeField] private Transform _muzzlePoint;
+    [SerializeField] private AudioClip _throwSound;
 
+    private ISoundService _soundService;
     private MonsterScanner _scanner;
     private PlayerData _playerData;
     private Vector3 _targetPos;
@@ -24,10 +26,19 @@ public class WeaponController : MonoBehaviour
     private void Start()
     {
         _playerData = ServiceLocator.Get<PlayerData>();
+        _soundService = ServiceLocator.Get<ISoundService>();
         StartFire();
     }
-    private void OnEnable() => BindInput();
-    private void OnDisable() => UnBindInput();
+    private void OnEnable()
+    {
+        BindInput();
+        BindEvents();
+    }
+    private void OnDisable()
+    {
+        UnBindInput();
+        UnbindEvents();
+    }
     private void OnDestroy() => Unregister();
 
     private void OnMove(InputAction.CallbackContext ctx) => StopFire();
@@ -63,6 +74,7 @@ public class WeaponController : MonoBehaviour
                 ServiceLocator.Get<PlayerController>().transform.LookAt(_targetPos);
                 _weaponData.OnFired?.Invoke(_muzzlePoint, false, _weaponData.Prefab);
                 _weaponData.OnLateFire?.Invoke(_muzzlePoint, _weaponData);
+                _soundService.PlaySfx(_throwSound);
             }
         }
     }
@@ -112,6 +124,6 @@ public class WeaponController : MonoBehaviour
 
     private void UnbindEvents()
     {
-
+        _weaponData.AttackSpeed.RemoveListener(RefreshCoolDown);
     }
 }

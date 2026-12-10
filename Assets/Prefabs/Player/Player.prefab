@@ -227,6 +227,7 @@ MonoBehaviour:
   _moveInput: {fileID: 4045190225682487738, guid: 3ed82ee23b0f5f749bd1ce02bdc9c716, type: 3}
   _weaponData: {fileID: 1754738673564384944}
   _muzzlePoint: {fileID: 8100105553516420734}
+  _throwSound: {fileID: 8300000, guid: c266e86e5ec11e344bf66dede26cbc46, type: 3}
 --- !u!114 &1754738673564384944
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -240,7 +241,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   <Name>k__BackingField: "\uAE30\uBCF8 \uBB34\uAE30"
-  <AttackValue>k__BackingField: 0
+  <AttackValue>k__BackingField: 10
   AttackSpeed:
     _value: 2
   <CritRate>k__BackingField: 0
@@ -439,17 +440,41 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0310c84588299df46ad221fc4f8962d3, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5551443593446791023}
+      addedObject: {fileID: 1803852047376270707}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0310c84588299df46ad221fc4f8962d3, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1803852047376270707}
+      addedObject: {fileID: 447265067232945323}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0310c84588299df46ad221fc4f8962d3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7196253625988419589}
   m_SourcePrefab: {fileID: 100100000, guid: 0310c84588299df46ad221fc4f8962d3, type: 3}
 --- !u!1 &8412514085942985385 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 0310c84588299df46ad221fc4f8962d3, type: 3}
   m_PrefabInstance: {fileID: 8682422402796699640}
   m_PrefabAsset: {fileID: 0}
---- !u!95 &5551443593446791023
+--- !u!114 &1803852047376270707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8412514085942985385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab9f8958c2d615843ab71ec980b53771, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimHandler
+  _animDatas:
+  - Type: 0
+    Clip: {fileID: 7400000, guid: 1dfff58ff31b9364a88d3f0560a8b022, type: 2}
+  - Type: 1
+    Clip: {fileID: 7400000, guid: bd702e3b8d3cb2744b55bd5321b00991, type: 2}
+  - Type: 2
+    Clip: {fileID: 7400000, guid: d2a330660a9a7054ba5ad69b4c41ed66, type: 2}
+  - Type: 3
+    Clip: {fileID: 7400000, guid: bd20ba14fe42b0b409e801f353ad7739, type: 2}
+--- !u!95 &447265067232945323
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
@@ -471,7 +496,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1803852047376270707
+--- !u!114 &7196253625988419589
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
