@@ -26,9 +26,4 @@ public class PlayerData : MonoBehaviour
         MaxHealth.Value = _maxHealth;
         CurrentHealth.Value = _maxHealth;
     }
-
-    private void Start()
-    {
-        //GameManager.Instance.CurrentPlayerData = this;
-    }
 }

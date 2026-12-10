@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class HpBarController : MonoBehaviour
+public class MonsterHpBarController : MonoBehaviour
 {
     [SerializeField] private Image _firstHpBar;
     [SerializeField] private Image _secondHpBar;
