@@ -41,13 +41,11 @@ public class TutorialStage : CombatStageBase
         monster.Data.OnKilled -= MonsterDead;
         
         RemainMonsterList.Remove(monster);
-        Debug.Log($"남은 몬스터 수 : {RemainMonsterList.Count}");
 
         if (RemainMonsterList.Count == 0)
         {
             ClearStage();
             StageManager.Instance.CombatStageIndex++;
-            Debug.Log($"CombatStageIndex : {StageManager.Instance.CombatStageIndex}");
         }
     }
 }
