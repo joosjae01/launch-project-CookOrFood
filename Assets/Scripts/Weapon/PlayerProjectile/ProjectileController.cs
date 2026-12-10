@@ -16,6 +16,8 @@ public class ProjectileController : MonoBehaviour, IPoolable
     private WaitForSeconds _waitForReturn;
 
     private IDamageable _target;
+    private PlayerData _playerData;
+    private DamageContext _damageContext;
     private bool _isSecondCreated;
 
     public GameObject GameObject { get => gameObject;}
@@ -29,6 +31,7 @@ public class ProjectileController : MonoBehaviour, IPoolable
     {
         StartReturnRoutine();
         StageManager.Instance.OnExited += ReturnToPool;
+        _projectileData.Calculate(_damageContext, _playerData, WeaponData);
     }
     private void OnDisable()
     {
@@ -47,7 +50,8 @@ public class ProjectileController : MonoBehaviour, IPoolable
         if (!_enemyMask.Contains(other)) return;
 
         other.TryGetComponent<IDamageable>(out _target);
-        _projectileData.Attack(_target, WeaponData);
+        _projectileData.Attack(_target, WeaponData, _damageContext);
+        _damageContext.Reset(WeaponData);
         ReturnToPool();
     }
 
@@ -103,5 +107,7 @@ public class ProjectileController : MonoBehaviour, IPoolable
     private void Init()
     {
         WeaponData = ServiceLocator.Get<WeaponData>();
+        _playerData = ServiceLocator.Get<PlayerData>();
+        _damageContext = new(WeaponData);
     }
 }
