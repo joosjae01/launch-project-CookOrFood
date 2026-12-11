@@ -1,3 +1,4 @@
+using Unity.VisualScripting.Antlr3.Runtime.Tree;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -70,6 +71,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void PlayerRotate()
     {
+        if (_moveDirection == Vector3.zero) return;
+
         transform.forward  = _moveDirection;
     }
     
