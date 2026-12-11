@@ -13,18 +13,26 @@ MonoBehaviour:
   m_Name: SO_TotalEnhance
   m_EditorClassIdentifier: Assembly-CSharp::EnhanceListSO
   _playerStatusEnhance:
-  - {fileID: 11400000, guid: fc030dd7a70f1de45890da1bf1514df7, type: 2}
-  - {fileID: 11400000, guid: c04568d68169ef44e9c92949ea3d65d6, type: 2}
-  - {fileID: 11400000, guid: 1c820e707a5495c459e7a2c6d4bac93d, type: 2}
-  - {fileID: 11400000, guid: afe593f0ab1ada94aa18492f779db610, type: 2}
-  - {fileID: 11400000, guid: 1b1305301b3884b4ba1e5d5efe58558f, type: 2}
-  - {fileID: 11400000, guid: d41f4a3ec6c1e4040b4b6b07bf457289, type: 2}
-  - {fileID: 11400000, guid: 20d446dbb1748304b9e45b7b773ea307, type: 2}
+  - {fileID: 11400000, guid: 57a02bee79020ca42ae4a8438ee44c60, type: 2}
+  - {fileID: 11400000, guid: 345bb4ad2dbf5b84f8c3b1a102123fc9, type: 2}
+  - {fileID: 11400000, guid: 34c21ac5db1669148a1814430c3d379b, type: 2}
+  - {fileID: 11400000, guid: 150f9059b4a4d824382f1c44cdc147c0, type: 2}
+  - {fileID: 11400000, guid: 95566d5418cc38447b1c15c52dc675fd, type: 2}
+  - {fileID: 11400000, guid: 494a95930a076bc469fc183353c4a3c9, type: 2}
+  - {fileID: 11400000, guid: 3cfd8074e43e7b245970687aa24e2ae4, type: 2}
   _weaponStatusEnhance:
-  - {fileID: 11400000, guid: 570a07934d220de49969b5e835bcddeb, type: 2}
-  - {fileID: 11400000, guid: f258d0632d1f9a24c88816ef90f98404, type: 2}
-  - {fileID: 11400000, guid: 371aef005c57e5c4393604cc0bc602a0, type: 2}
-  - {fileID: 11400000, guid: f258d0632d1f9a24c88816ef90f98404, type: 2}
+  - {fileID: 11400000, guid: 69634883d3308a94fa5e5c992751df13, type: 2}
+  - {fileID: 11400000, guid: 457815a6f0b7d114ca19da8b2ac80ae3, type: 2}
+  - {fileID: 11400000, guid: 64ed67c33ba993448a5460202f9b190e, type: 2}
+  - {fileID: 11400000, guid: 7dca328166f6d64448cc5a9eaf0f0f15, type: 2}
+  - {fileID: 11400000, guid: e7b602f33b590ee49973bd7a2a73c73c, type: 2}
+  - {fileID: 11400000, guid: 0156ca8520a55cd40a2c65684de76f80, type: 2}
+  - {fileID: 11400000, guid: 8ed5789ba41cee64a95b4117672d410a, type: 2}
+  - {fileID: 11400000, guid: fa133bf4f418650448c23a437675b2ad, type: 2}
+  - {fileID: 11400000, guid: 6776f253b9dc42c48991d41553011520, type: 2}
+  - {fileID: 11400000, guid: 6171c00a08cd7f842a9f95d0a79def0f, type: 2}
+  - {fileID: 11400000, guid: 59d4a68238b686a439d273b50a423b60, type: 2}
+  - {fileID: 11400000, guid: 0410379061e41f44a928e203395daf81, type: 2}
   _playerUpdateEnhances:
   - {fileID: 11400000, guid: 5dc957d37b3339042888d756c7c5a046, type: 2}
   _fireLogicEnhance:
@@ -46,3 +54,4 @@ MonoBehaviour:
   _calcLogicEnhance:
   - {fileID: 11400000, guid: a5915177879fb1d49bc1abe7f8e7921d, type: 2}
   - {fileID: 11400000, guid: f9baf82aaabb91c459e72f38122e9d1d, type: 2}
+  - {fileID: 11400000, guid: 8e3b58145f019fa489d05bddebdee24e, type: 2}

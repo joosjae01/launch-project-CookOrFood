@@ -814,11 +814,15 @@ PrefabInstance:
     - target: {fileID: 943733864728178323, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
     - target: {fileID: 943733864728178323, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+      objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 943733864728178323, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2051372273119389234, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -826,11 +830,15 @@ PrefabInstance:
     - target: {fileID: 3101207502596939124, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
     - target: {fileID: 3101207502596939124, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+      objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 3101207502596939124, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5469461505336957281, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: _slotMachine
       value: 
@@ -955,7 +963,7 @@ PrefabInstance:
       objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
     - target: {fileID: 291446914537910342, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: m_hasFontAssetChanged
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2444724386753947481, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: _slotMachine
@@ -971,7 +979,7 @@ PrefabInstance:
       objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
     - target: {fileID: 3051857450330298565, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: m_hasFontAssetChanged
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3497341555579023902, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: m_fontAsset
@@ -983,7 +991,7 @@ PrefabInstance:
       objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
     - target: {fileID: 3497341555579023902, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: m_hasFontAssetChanged
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3997310806312815071, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: m_fontAsset
@@ -995,7 +1003,7 @@ PrefabInstance:
       objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
     - target: {fileID: 3997310806312815071, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: m_hasFontAssetChanged
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5372955083103618622, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: m_Name
@@ -1015,7 +1023,7 @@ PrefabInstance:
       objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
     - target: {fileID: 5624962704437123141, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: m_hasFontAssetChanged
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7515370877865358507, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: m_Pivot.x
@@ -1107,7 +1115,7 @@ PrefabInstance:
       objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
     - target: {fileID: 7895880278054576677, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: m_hasFontAssetChanged
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2677,6 +2685,10 @@ PrefabInstance:
       propertyPath: ProjectileData
       value: 
       objectReference: {fileID: 348744164}
+    - target: {fileID: 1754738673564384944, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
+      propertyPath: <AttackValue>k__BackingField
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 2107472511923916714, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
       propertyPath: m_Name
       value: Player
@@ -2969,8 +2981,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3990737802834812145, guid: e15324ebd6cace84789c934500c52e77, type: 3}
       propertyPath: _luckLevel
-      value: 0
+      value: 50000
       objectReference: {fileID: 0}
+    - target: {fileID: 3990737802834812145, guid: e15324ebd6cace84789c934500c52e77, type: 3}
+      propertyPath: _enhanceListSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 52c83b0ebc48c8247865dc11f7de4c64, type: 2}
     - target: {fileID: 4967316787531295168, guid: e15324ebd6cace84789c934500c52e77, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

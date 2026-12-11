@@ -29,13 +29,13 @@ public class MonsterData
 
     public void SetData(MonsterSO so)
     {
-        _name = so.name;
-        _maxHealth = so.maxHealth;
-        _damage = so.damage;
-        _speed = so.speed;
-        _attackRange = so.attackRange;
-        _attackCoolTime = so.attackCoolTime;
-        CurrentHealth.Value = so.maxHealth;
+        _name = so.Name;
+        _maxHealth = so.MaxHealth;
+        _damage = so.Damage;
+        _speed = so.Speed;
+        _attackRange = so.AttackRange;
+        _attackCoolTime = so.AttackCoolTime;
+        CurrentHealth.Value = so.MaxHealth;
         _isDead = false;
     }
 
