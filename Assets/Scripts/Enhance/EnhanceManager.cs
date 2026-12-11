@@ -56,7 +56,7 @@ public class EnhanceManager : SingletonBehaviour<EnhanceManager>
         List<EnhanceBase> result = new();
 
         _tempTable.Clear();
-        _totalEnhance.AddRange(_totalEnhance);
+        _tempTable.AddRange(_totalEnhance);
 
         for(int i = 0; i < count; i++)
         {
@@ -67,6 +67,7 @@ public class EnhanceManager : SingletonBehaviour<EnhanceManager>
             _tempTable.Remove(item);
         }
 
+        Debug.Log("result:" + result.Count);
         return result;
     }
 

@@ -24,7 +24,6 @@ public class GeneralSlotBinder : MonoBehaviour
         _slotMachine.TryGeneralSlot();
         _gameService.Pause();
 
-
         for (int i = 0; i < _slotView.Count; i++)
         {
             _slotView[i].enhance = _slotMachine.GeneralSlotMachine[i].Enhance;
@@ -37,6 +36,7 @@ public class GeneralSlotBinder : MonoBehaviour
 
     private void ReturnToGame()
     {
+        if (_gameService == null) return;
         _gameService.Resume();
     }
 

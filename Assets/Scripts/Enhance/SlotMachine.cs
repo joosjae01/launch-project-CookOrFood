@@ -22,15 +22,11 @@ public class SlotMachine : MonoBehaviour
 
     public bool TryGeneralSlot()
     {
-        EnhanceBase temp;
-        foreach(Slot slot in GeneralSlotMachine)
-        {
-            temp = EnhanceManager.Instance.GetRandom();
-            if(temp == null) return false;
-            
-            slot.SetSlot(temp);
-        }
+        List<EnhanceBase> tempList = EnhanceManager.Instance.GetRandom(_size);
+        Debug.Log("tempList" + tempList.Count);
+        Debug.Log("GeneralSlotMachine" + GeneralSlotMachine.Count);
 
+        for(int i = 0; i < _size; i++) GeneralSlotMachine[i].SetSlot(tempList[i]);
         return true;
     }
 

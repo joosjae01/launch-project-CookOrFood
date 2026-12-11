@@ -783,11 +783,15 @@ PrefabInstance:
     - target: {fileID: 943733864728178323, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
     - target: {fileID: 943733864728178323, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+      objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 943733864728178323, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2051372273119389234, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -795,11 +799,15 @@ PrefabInstance:
     - target: {fileID: 3101207502596939124, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+      objectReference: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
     - target: {fileID: 3101207502596939124, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+      objectReference: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
+    - target: {fileID: 3101207502596939124, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5469461505336957281, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: _slotMachine
       value: 
@@ -2955,8 +2963,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3990737802834812145, guid: e15324ebd6cace84789c934500c52e77, type: 3}
       propertyPath: _luckLevel
-      value: 0
+      value: 50000
       objectReference: {fileID: 0}
+    - target: {fileID: 3990737802834812145, guid: e15324ebd6cace84789c934500c52e77, type: 3}
+      propertyPath: _enhanceListSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 52c83b0ebc48c8247865dc11f7de4c64, type: 2}
     - target: {fileID: 4967316787531295168, guid: e15324ebd6cace84789c934500c52e77, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

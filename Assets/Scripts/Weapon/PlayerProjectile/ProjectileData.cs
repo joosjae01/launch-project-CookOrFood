@@ -26,5 +26,6 @@ public class ProjectileData : MonoBehaviour
         OnMoved = null;
         OnBlocked = null;
         OnAttacked = null;
+        OnCalculated = null;
     }
 }

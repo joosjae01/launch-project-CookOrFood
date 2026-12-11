@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f350f91f3e8fbc4a93f2cccb7766f19, type: 3}
   m_Name: Chili
   m_EditorClassIdentifier: Assembly-CSharp::MonsterSO
-  name: Chili
-  damage: 10
-  speed: 3
-  attackRange: 100
-  attackCoolTime: 1.175
-  maxHealth: 50
+  Name: Chili
+  Damage: 10
+  Speed: 3
+  AttackRange: 100
+  AttackCoolTime: 1.175
+  MaxHealth: 50

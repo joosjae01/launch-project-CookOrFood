@@ -83,6 +83,9 @@ public class TrophySpawner : MonoBehaviour
 
     private void UnbindEvents()
     {
-        StageManager.Instance.OnEntered -= OnEntered;
+        if(StageManager.Instance != null)
+        {
+            StageManager.Instance.OnEntered -= OnEntered;
+        }
     }
 }
