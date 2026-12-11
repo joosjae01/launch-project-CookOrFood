@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: SO_18_BossStageData
   m_EditorClassIdentifier: Assembly-CSharp::SO_StageData
   MonsterList:
-  - {fileID: 6987462061104047226, guid: fc4689864d9d7624380ef72139fe8413, type: 3}
+  - {fileID: 6987462061104047226, guid: 8f1f11aab82512d45a5b2f4e8573d2cd, type: 3}
   MonsterCount: 1
