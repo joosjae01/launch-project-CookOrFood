@@ -24,7 +24,6 @@ public class PlayerExpBarController : MonoBehaviour
 
     private void RefreshLevelText(int value)
     {
-        Debug.Log($"플레이어 레벨 받음 : {value}");
         _levelText.text = $"레벨 {value}";
     }
 }

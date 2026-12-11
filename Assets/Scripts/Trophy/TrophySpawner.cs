@@ -41,7 +41,10 @@ public class TrophySpawner : MonoBehaviour
     {
         foreach(ICollectable trophy in _currentTrophies)
         {
-            (trophy as IPoolable).ReturnToPool();
+            if((trophy as IPoolable).GameObject.activeSelf)
+            {
+                (trophy as IPoolable).ReturnToPool();
+            }
         }
         _currentTrophies.Clear();
     }

@@ -15,11 +15,16 @@ public class ResultUIBinder : MonoBehaviour
     private void BindEvents()
     {
         _playerData.IsDead.AddListener(_controller.SetLoseText);
+        StageManager.Instance.OnBossDead += _controller.SetWinText;
     }
 
     private void UnbindEvents()
     {
         _playerData.IsDead.RemoveListener(_controller.SetLoseText);
+        if (StageManager.Instance != null)
+        {
+            StageManager.Instance.OnBossDead -= _controller.SetWinText;
+        }
     }
 
     private void Init()

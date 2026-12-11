@@ -74,7 +74,7 @@ MonoBehaviour:
   _wallMask:
     serializedVersion: 2
     m_Bits: 128
-  _projectileData: {fileID: 11400000, guid: 4d2baf9761697ff4698d039560bede31, type: 2}
+  _projectileData: {fileID: 0}
   Target: {fileID: 0}
   WeaponData: {fileID: 0}
 --- !u!54 &-8529929471813069525

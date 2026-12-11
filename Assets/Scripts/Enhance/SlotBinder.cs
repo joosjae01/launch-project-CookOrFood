@@ -7,6 +7,8 @@ public class GeneralSlotBinder : MonoBehaviour
     [SerializeField] private SlotMachine _slotMachine;
     private IGameService _gameService;
 
+    private void Awake() => gameObject.SetActive(false);
+
     private void OnEnable()
     {
         GetServices();
