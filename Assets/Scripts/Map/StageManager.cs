@@ -29,6 +29,7 @@ public class StageManager : SingletonBehaviour<StageManager>
     public Action OnAngelExited;
     public Action OnDevilExited;
     public Action OnRouletteExited;
+    public Action OnBossStageEntered;
     public Action OnBossDead;
     
     // TODO 추후 챕터 추가 시에 현재 ChapterIndex 받아올 변수
