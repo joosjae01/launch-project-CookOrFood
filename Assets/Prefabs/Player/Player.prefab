@@ -189,6 +189,7 @@ GameObject:
   - component: {fileID: 1869579601211914269}
   - component: {fileID: 1754738673564384944}
   - component: {fileID: 5057344603743619415}
+  - component: {fileID: 2897987024186383512}
   m_Layer: 0
   m_Name: Weapon
   m_TagString: Untagged
@@ -265,7 +266,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   <Prefab>k__BackingField: {fileID: 8163741608181358528, guid: 6727e92d53256a84cb3fb24b7ce7bb3e, type: 3}
-  ProjectileData: {fileID: 11400000, guid: 4d2baf9761697ff4698d039560bede31, type: 2}
+  ProjectileData: {fileID: 2897987024186383512}
   CurrentTarget: {fileID: 0}
 --- !u!114 &5057344603743619415
 MonoBehaviour:
@@ -280,6 +281,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterScanner
   _vfx: {fileID: 5559767363683878482, guid: 0eaabe18fab8cc843a90c71f4a8f3572, type: 3}
+--- !u!114 &2897987024186383512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8723397725116694766}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 506c159590221bc44a04e7efeb038c26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileData
+  MoveSpeed: 30
+  LifeTime: 3
+  OnMoved:
+    m_PersistentCalls:
+      m_Calls: []
+  OnBlocked:
+    m_PersistentCalls:
+      m_Calls: []
+  OnAttacked:
+    m_PersistentCalls:
+      m_Calls: []
+  OnCalculated:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &6965775004439051013
 PrefabInstance:
   m_ObjectHideFlags: 0
