@@ -21,6 +21,11 @@ public partial class NavChaseAction : Action
 
     protected override Status OnUpdate()
     {
+        if(!Nav.Value.isActiveAndEnabled || !Nav.Value.isOnNavMesh)
+        {
+            return Status.Running;
+        }
+
         Nav.Value.SetDestination(Player.Value.transform.position);
         return Status.Success;
     }
