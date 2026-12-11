@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class ProjectileController : MonoBehaviour, IPoolable
@@ -25,18 +26,20 @@ public class ProjectileController : MonoBehaviour, IPoolable
     public MonsterController Target;
     public WeaponData WeaponData;
 
-    private void Awake() => CacheComponents();
     private void Start() => Init();
     private void OnEnable()
     {
         StartReturnRoutine();
+        
         StageManager.Instance.OnExited += ReturnToPool;
-        _projectileData.Calculate(_damageContext, _playerData, WeaponData);
     }
     private void OnDisable()
     {
         StopReturnRoutine();
-        StageManager.Instance.OnExited -= ReturnToPool;
+        if(StageManager.Instance != null)
+        {
+            StageManager.Instance.OnExited -= ReturnToPool;
+        }
     }
     private void FixedUpdate() => _projectileData.Move(this, _projectileData.MoveSpeed);
     private void OnTriggerEnter(Collider other)
@@ -47,6 +50,7 @@ public class ProjectileController : MonoBehaviour, IPoolable
 
     private void CheckEnemy(Collider other)
     {
+        _projectileData.Calculate(_damageContext, _playerData, WeaponData);
         if (!_enemyMask.Contains(other)) return;
 
         other.TryGetComponent<IDamageable>(out _target);
@@ -99,15 +103,12 @@ public class ProjectileController : MonoBehaviour, IPoolable
         _isSecondCreated = false;
     }
 
-    private void CacheComponents()
-    {
-        _waitForReturn = new WaitForSeconds(_projectileData.LifeTime);
-    }
-
     private void Init()
     {
         WeaponData = ServiceLocator.Get<WeaponData>();
         _playerData = ServiceLocator.Get<PlayerData>();
+        _projectileData = ServiceLocator.Get<ProjectileData>();
         _damageContext = new(WeaponData);
+        _waitForReturn = WaitCache.GetWait(_projectileData.LifeTime);
     }
 }

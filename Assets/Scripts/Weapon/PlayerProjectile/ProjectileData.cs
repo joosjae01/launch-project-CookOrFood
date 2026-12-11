@@ -2,8 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Events;
 
-[CreateAssetMenu(fileName = "ProjectileData", menuName = "Scriptable Objects/ProjectileData")]
-public class ProjectileData : ScriptableObject
+public class ProjectileData : MonoBehaviour
 {
     [Header("투사체 이동 속도")]
     public float MoveSpeed;
