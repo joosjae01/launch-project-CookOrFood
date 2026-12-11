@@ -2622,6 +2622,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1754738673564384944, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
+      propertyPath: <AttackValue>k__BackingField
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 2107472511923916714, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
       propertyPath: m_Name
       value: Player
@@ -2781,7 +2785,7 @@ MonoBehaviour:
   _player: {fileID: 1868216113}
   _stages:
   - {fileID: 363761365846086956, guid: d2f63347cc66b3e4e81005935b460c15, type: 3}
-  - {fileID: 4504791284232071317, guid: e8ef18cbddd599a49b8326d0ee3d78d4, type: 3}
+  - {fileID: 6814484624305143320, guid: 8ad33e2c2b58ff342b7c3be7ea18abe3, type: 3}
   - {fileID: -2295864809526256804, guid: e229e61a324212d41acb69823423d8f1, type: 3}
   - {fileID: 3309679331728500764, guid: 30c1d23f943b8eb49a040ad098bf071b, type: 3}
   - {fileID: -9199236633790138149, guid: c491d93339d156c48968a84a84a475a7, type: 3}
@@ -2911,7 +2915,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3990737802834812145, guid: e15324ebd6cace84789c934500c52e77, type: 3}
       propertyPath: _luckLevel
-      value: 50000
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3990737802834812145, guid: e15324ebd6cace84789c934500c52e77, type: 3}
       propertyPath: _enhanceListSO
