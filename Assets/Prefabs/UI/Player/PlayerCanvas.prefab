@@ -644,6 +644,18 @@ PrefabInstance:
       value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 5268646081819501715, guid: fa8a61a58c5143b43ad6e000df701db0, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1748264717, guid: d25ad45c88e5b6d4cb17740ca6491d69, type: 3}
+    - target: {fileID: 5268646081819501715, guid: fa8a61a58c5143b43ad6e000df701db0, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5268646081819501715, guid: fa8a61a58c5143b43ad6e000df701db0, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5268646081819501715, guid: fa8a61a58c5143b43ad6e000df701db0, type: 3}
       propertyPath: m_RaycastTarget
       value: 0
       objectReference: {fileID: 0}
@@ -655,6 +667,22 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 400
       objectReference: {fileID: 0}
+    - target: {fileID: 7490471028572828071, guid: fa8a61a58c5143b43ad6e000df701db0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7490471028572828071, guid: fa8a61a58c5143b43ad6e000df701db0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7490471028572828071, guid: fa8a61a58c5143b43ad6e000df701db0, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8319562097844551526, guid: fa8a61a58c5143b43ad6e000df701db0, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1071024020, guid: d25ad45c88e5b6d4cb17740ca6491d69, type: 3}
     - target: {fileID: 8319562097844551526, guid: fa8a61a58c5143b43ad6e000df701db0, type: 3}
       propertyPath: m_RaycastTarget
       value: 0

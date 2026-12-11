@@ -11,13 +11,14 @@ public class DPadController : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     [SerializeField] private CanvasGroup _canvasGroup;
 
     private Vector2 _defaultPosition;
+    private IGameService _gameService;
 
     private void Start() => Init();
 
     public void OnPointerDown(PointerEventData eventData)
     {
         _stickBase.position = eventData.position;
-        _canvasGroup.alpha = 1.0f;
+        if(!_gameService.IsPaused) _canvasGroup.alpha = 1.0f;
         _stick.OnPointerDown(eventData);
     }
 
@@ -35,6 +36,7 @@ public class DPadController : MonoBehaviour, IPointerDownHandler, IPointerUpHand
 
     private void Init()
     {
+        _gameService = ServiceLocator.Get<IGameService>();
         _defaultPosition = _stickBase.anchoredPosition;
         _stickBase.gameObject.SetActive(true);
         _canvasGroup.alpha = 0.0f;
