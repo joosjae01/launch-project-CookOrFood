@@ -1275,7 +1275,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1272859007}
   m_Direction: 0
   m_Value: 0.5
-  m_Size: 0.184
+  m_Size: 0.24
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1714,6 +1714,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 889203541}
   m_CullTransparentMesh: 1
+--- !u!1 &911156427
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 911156429}
+  - component: {fileID: 911156428}
+  m_Layer: 0
+  m_Name: TestFadeService
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &911156428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 911156427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06eb6f1cff3f30d4fa9f3846ae0f3e87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TestFadeService
+  _fadeInTestInput: {fileID: 2411907206095950430, guid: bed11bd3d146b674397888890237a394, type: 3}
+  _fadeOutTestInput: {fileID: 7476244043514120974, guid: bed11bd3d146b674397888890237a394, type: 3}
+  _fadeInOutTestInput: {fileID: -2099379676528639254, guid: bed11bd3d146b674397888890237a394, type: 3}
+  _delay: 2
+--- !u!4 &911156429
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 911156427}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 526.2427, y: 960.8036, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1012204515
 GameObject:
   m_ObjectHideFlags: 0
@@ -2388,6 +2436,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1406608920
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1406608922}
+  - component: {fileID: 1406608921}
+  m_Layer: 0
+  m_Name: FadeService
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1406608921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1406608920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff94a017e37535a47bc9ab5a03c43062, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeService
+  _fadePrefab: {fileID: 4031823242956434654, guid: 85ac68369d22f584ba13252c510d18ff, type: 3}
+  _smooth: 0.05
+--- !u!4 &1406608922
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1406608920}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 540, y: 960, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1668302614
 GameObject:
   m_ObjectHideFlags: 0
@@ -2738,50 +2832,6 @@ MonoBehaviour:
   _activeIconPivot: 135
   _lerpSpeed: 5
   _index: 0
---- !u!1 &1826555366
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1826555368}
-  - component: {fileID: 1826555367}
-  m_Layer: 0
-  m_Name: EffectService
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1826555367
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1826555366}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2a392aba9ff5434ba6b45d765db6677, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EffectService
---- !u!4 &1826555368
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1826555366}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1902463715
 GameObject:
   m_ObjectHideFlags: 0
@@ -2896,5 +2946,6 @@ SceneRoots:
   - {fileID: 1220784729}
   - {fileID: 1902463716}
   - {fileID: 391534399}
-  - {fileID: 1826555368}
   - {fileID: 1393764162}
+  - {fileID: 1406608922}
+  - {fileID: 911156429}
