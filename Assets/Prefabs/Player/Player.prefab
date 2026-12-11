@@ -241,7 +241,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   <Name>k__BackingField: "\uAE30\uBCF8 \uBB34\uAE30"
-  <AttackValue>k__BackingField: 10
+  <AttackValue>k__BackingField: 50
   AttackSpeed:
     _value: 2
   <CritRate>k__BackingField: 0
@@ -446,10 +446,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -1924330416772942832, guid: 0310c84588299df46ad221fc4f8962d3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 630fa9582037ed745988079df527b623, type: 2}
     - target: {fileID: 919132149155446097, guid: 0310c84588299df46ad221fc4f8962d3, type: 3}
       propertyPath: m_Name
       value: Brown_Beard
       objectReference: {fileID: 0}
+    - target: {fileID: 6435320000920075851, guid: 0310c84588299df46ad221fc4f8962d3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 630fa9582037ed745988079df527b623, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -460,9 +468,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0310c84588299df46ad221fc4f8962d3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 447265067232945323}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0310c84588299df46ad221fc4f8962d3, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7196253625988419589}
   m_SourcePrefab: {fileID: 100100000, guid: 0310c84588299df46ad221fc4f8962d3, type: 3}
 --- !u!1 &8412514085942985385 stripped
 GameObject:
@@ -512,27 +517,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &7196253625988419589
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8412514085942985385}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab9f8958c2d615843ab71ec980b53771, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimHandler
-  _animDatas:
-  - Type: 0
-    Clip: {fileID: 7400000, guid: 1dfff58ff31b9364a88d3f0560a8b022, type: 2}
-  - Type: 1
-    Clip: {fileID: 7400000, guid: bd702e3b8d3cb2744b55bd5321b00991, type: 2}
-  - Type: 2
-    Clip: {fileID: 7400000, guid: d2a330660a9a7054ba5ad69b4c41ed66, type: 2}
-  - Type: 3
-    Clip: {fileID: 7400000, guid: bd20ba14fe42b0b409e801f353ad7739, type: 2}
 --- !u!4 &9220153018898077715 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0310c84588299df46ad221fc4f8962d3, type: 3}

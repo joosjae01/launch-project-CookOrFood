@@ -2809,8 +2809,10 @@ MonoBehaviour:
   - {fileID: 1492095049163173961, guid: 52ea83d6346870a4192e62f56eac135d, type: 3}
   - {fileID: -7410520432553284462, guid: e4fefaa6001e33748ab459cf86ac548b, type: 3}
   - {fileID: 892559027576110275, guid: 7aeec957d8003e64c9ab0dd47c972bc7, type: 3}
-  _chapterMonsters:
+  _chapterDatas:
   - {fileID: 11400000, guid: f75402f49ee6f5e448ec27417e804c45, type: 2}
+  CurrentChapterIndex: 0
+  CombatStageIndex: 0
 --- !u!4 &2086439195
 Transform:
   m_ObjectHideFlags: 0
