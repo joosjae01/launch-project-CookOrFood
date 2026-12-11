@@ -266,7 +266,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   <Prefab>k__BackingField: {fileID: 8163741608181358528, guid: 6727e92d53256a84cb3fb24b7ce7bb3e, type: 3}
-  ProjectileData: {fileID: 0}
+  ProjectileData: {fileID: 2897987024186383512}
   CurrentTarget: {fileID: 0}
 --- !u!114 &5057344603743619415
 MonoBehaviour:
