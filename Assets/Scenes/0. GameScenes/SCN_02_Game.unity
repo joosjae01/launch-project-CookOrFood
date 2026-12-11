@@ -2788,7 +2788,7 @@ MonoBehaviour:
   - {fileID: -1573177495590006275, guid: bb7df28d54605ad4685f55eba394efb9, type: 3}
   - {fileID: 1492095049163173961, guid: 52ea83d6346870a4192e62f56eac135d, type: 3}
   - {fileID: -7410520432553284462, guid: e4fefaa6001e33748ab459cf86ac548b, type: 3}
-  - {fileID: 4396706878948858605, guid: 611dd9a6460e5fa41b4ab91c770e115f, type: 3}
+  - {fileID: 7549272332360355660, guid: 7edc0cac7ad396e4ea42cbccc9df68df, type: 3}
   _chapterDatas:
   - {fileID: 11400000, guid: f75402f49ee6f5e448ec27417e804c45, type: 2}
   CurrentChapterIndex: 0
