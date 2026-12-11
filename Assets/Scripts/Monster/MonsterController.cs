@@ -42,6 +42,7 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
         if (Data == null) Data = new MonsterData(_monsterSO);
         if (_behaviorAgent == null) _behaviorAgent = GetComponent<BehaviorGraphAgent>();
         if (_collider == null) _collider = GetComponent<Collider>();
+        _behaviorAgent.enabled = false;
     }
 
     private void DataOff()

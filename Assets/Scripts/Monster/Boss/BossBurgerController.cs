@@ -12,6 +12,7 @@ public class BossBurgerController : MonsterController
     private void Init()
     {
         _player = ServiceLocator.Get<PlayerController>();
+        _behaviorAgent.enabled = true;
         _behaviorAgent.SetVariableValue("Player", _player.transform);
         _behaviorAgent.SetVariableValue("AttackType", _attackType);
         _behaviorAgent.SetVariableValue("AttackCoolTime", Data.AttackCoolTime);

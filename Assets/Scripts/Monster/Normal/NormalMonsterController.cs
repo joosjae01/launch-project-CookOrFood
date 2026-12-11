@@ -11,6 +11,7 @@ public class NormalMonsterController : MonsterController
         if (_navMeshAgent == null) _navMeshAgent = GetComponent<NavMeshAgent>();
         
         _player = ServiceLocator.Get<PlayerController>();
+        _behaviorAgent.enabled = true;
         _behaviorAgent.SetVariableValue("player", _player.transform);
         _behaviorAgent.SetVariableValue("attackType", _attackType);
         _behaviorAgent.SetVariableValue("moveSpeed", Data.Speed);

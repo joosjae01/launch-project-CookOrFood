@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2169294992fe8e4f8521d29a7f5492f, type: 3}
+  m_Name: Pheonix
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAdditionEnhance
+  Name: "\uBD88\uC0AC\uC870"
+  Desc: "\uBD80\uD65C+ \uCCB4\uB825+"
+  EnhanceImage: {fileID: 0}
+  Grade: 3
+  CanOverlap: 0
+  CanCoExist: 1
+  _health: 100
+  _speed: 0
+  _reviveCount: 1

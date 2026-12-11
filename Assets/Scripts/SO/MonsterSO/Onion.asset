@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f350f91f3e8fbc4a93f2cccb7766f19, type: 3}
   m_Name: Onion
   m_EditorClassIdentifier: Assembly-CSharp::MonsterSO
-  name: Onion
-  damage: 15
-  speed: 3
-  attackRange: 5
-  attackCoolTime: 1
-  maxHealth: 60
+  Name: Onion
+  Damage: 15
+  Speed: 3
+  AttackRange: 5
+  AttackCoolTime: 1
+  MaxHealth: 60

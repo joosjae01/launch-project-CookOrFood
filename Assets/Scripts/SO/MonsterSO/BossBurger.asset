@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f350f91f3e8fbc4a93f2cccb7766f19, type: 3}
   m_Name: BossBurger
   m_EditorClassIdentifier: Assembly-CSharp::MonsterSO
-  name: BossBurger
-  damage: 20
-  speed: 0
-  attackRange: 100
-  attackCoolTime: 1
-  maxHealth: 100
+  Name: BossBurger
+  Damage: 20
+  Speed: 0
+  AttackRange: 100
+  AttackCoolTime: 1
+  MaxHealth: 100
