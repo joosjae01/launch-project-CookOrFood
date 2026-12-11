@@ -278,37 +278,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 249263153}
   m_CullTransparentMesh: 1
---- !u!1 &348744159 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8723397725116694766, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
-  m_PrefabInstance: {fileID: 1868216108}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &348744164
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 348744159}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 506c159590221bc44a04e7efeb038c26, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectileData
-  MoveSpeed: 30
-  LifeTime: 3
-  OnMoved:
-    m_PersistentCalls:
-      m_Calls: []
-  OnBlocked:
-    m_PersistentCalls:
-      m_Calls: []
-  OnAttacked:
-    m_PersistentCalls:
-      m_Calls: []
-  OnCalculated:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &379589732
 GameObject:
   m_ObjectHideFlags: 0
@@ -2656,10 +2625,6 @@ PrefabInstance:
     - target: {fileID: 1754738673564384944, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
       propertyPath: ProjectileData
       value: 
-      objectReference: {fileID: 348744164}
-    - target: {fileID: 1754738673564384944, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
-      propertyPath: <AttackValue>k__BackingField
-      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2107472511923916714, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
       propertyPath: m_Name
@@ -2708,10 +2673,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8723397725116694766, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 348744164}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
 --- !u!114 &1868216113 stripped
 MonoBehaviour:
@@ -2830,7 +2792,7 @@ MonoBehaviour:
   - {fileID: -1573177495590006275, guid: bb7df28d54605ad4685f55eba394efb9, type: 3}
   - {fileID: 1492095049163173961, guid: 52ea83d6346870a4192e62f56eac135d, type: 3}
   - {fileID: -7410520432553284462, guid: e4fefaa6001e33748ab459cf86ac548b, type: 3}
-  - {fileID: 892559027576110275, guid: 7aeec957d8003e64c9ab0dd47c972bc7, type: 3}
+  - {fileID: 4396706878948858605, guid: 611dd9a6460e5fa41b4ab91c770e115f, type: 3}
   _chapterDatas:
   - {fileID: 11400000, guid: f75402f49ee6f5e448ec27417e804c45, type: 2}
   CurrentChapterIndex: 0
@@ -3011,15 +2973,15 @@ SceneRoots:
   - {fileID: 1791599046}
   - {fileID: 2138886344}
   - {fileID: 540748900}
+  - {fileID: 1159035407}
+  - {fileID: 379589733}
   - {fileID: 1901737958}
+  - {fileID: 1406834579}
   - {fileID: 1868216108}
   - {fileID: 1302680697}
-  - {fileID: 1406834579}
   - {fileID: 1847605516}
   - {fileID: 1127654278}
   - {fileID: 1328527177}
-  - {fileID: 1159035407}
-  - {fileID: 379589733}
   - {fileID: 1529293753}
   - {fileID: 131812076}
   - {fileID: 1772400159}
