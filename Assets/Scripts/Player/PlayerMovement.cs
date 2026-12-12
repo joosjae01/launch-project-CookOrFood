@@ -66,12 +66,13 @@ public class PlayerMovement : MonoBehaviour
 
     private void PlayerMove()
     {
+        if (!_playerData.CanMove) return;
         _rigidbody.linearVelocity = (_moveDirection * _playerData.Speed);
     }
 
     private void PlayerRotate()
     {
-        if (_moveDirection == Vector3.zero) return;
+        if (_moveDirection == Vector3.zero || !_playerData.CanMove) return;
 
         transform.forward  = _moveDirection;
     }

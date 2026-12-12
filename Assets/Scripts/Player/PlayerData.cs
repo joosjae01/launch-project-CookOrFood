@@ -19,6 +19,9 @@ public class PlayerData : MonoBehaviour
     public ObservableProperty<bool> IsInvincible = new(false); // 무적 여부
     public ObservableProperty<PlayerState> CurrentState = new(PlayerState.Idle);
 
+    public bool CanAnimate = true;
+    public bool CanMove = true;
+
     private void Awake() => InitData();
     
     private void InitData()

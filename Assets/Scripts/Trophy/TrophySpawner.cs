@@ -5,6 +5,7 @@ public class TrophySpawner : MonoBehaviour
 {
     [SerializeField] private List<GameObject> _trophies = new();
     List<ICollectable> _currentTrophies = new();
+    List<ExpShard> _expShardList = new();
     List<MonsterController> monsters = new();
 
     private IPoolable _temp;
@@ -14,6 +15,20 @@ public class TrophySpawner : MonoBehaviour
 
     private void OnEnable() => BindEvents();
     private void Start() => Init();
+    private void Update()
+    {
+        if(_expShardList.Count == 0)
+        {
+            PlayerData playerData = ServiceLocator.Get<PlayerData>();
+            playerData.CanAnimate = true;
+            playerData.CanMove = true;
+        }
+
+        foreach (ExpShard shard in _expShardList)
+        {
+            if (!shard.gameObject.activeSelf) _expShardList.Remove(shard);
+        }
+    }
     private void OnDisable() => UnbindEvents();
 
     private void OnEntered()
@@ -32,10 +47,20 @@ public class TrophySpawner : MonoBehaviour
         {
             foreach(ICollectable trophy in _currentTrophies)
             {
-                if (trophy is ExpShard) trophy.CheckCanCollect();
+                if (trophy is ExpShard)
+                {
+                    _expShardList.Add(trophy as ExpShard);
+                    trophy.CheckCanCollect();
+                }
             }
+
+            PlayerData playerData = ServiceLocator.Get<PlayerData>();
+            playerData.CanAnimate = false;
+            playerData.CanMove = false;
         }
     }
+
+    
 
     private void CleanTrophies()
     {
