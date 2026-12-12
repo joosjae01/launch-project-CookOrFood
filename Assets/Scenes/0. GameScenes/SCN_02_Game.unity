@@ -3092,11 +3092,11 @@ MonoBehaviour:
   _isDontDestroyOnLoad: 0
   _player: {fileID: 1868216113}
   _stages:
-  - {fileID: 363761365846086956, guid: d2f63347cc66b3e4e81005935b460c15, type: 3}
-  - {fileID: 6814484624305143320, guid: 8ad33e2c2b58ff342b7c3be7ea18abe3, type: 3}
-  - {fileID: 8222089099537105560, guid: cbf0d3d9d5539444cabdc4c22ab0291b, type: 3}
-  - {fileID: 3309679331728500764, guid: 30c1d23f943b8eb49a040ad098bf071b, type: 3}
-  - {fileID: -9199236633790138149, guid: c491d93339d156c48968a84a84a475a7, type: 3}
+  - {fileID: 4194812557117084654, guid: acf31405000acb14bb13261267e78cfd, type: 3}
+  - {fileID: 2344079398581120991, guid: 931468de8d3b5bd44ac1321ea1d6d14e, type: 3}
+  - {fileID: 2344079398581120991, guid: 931468de8d3b5bd44ac1321ea1d6d14e, type: 3}
+  - {fileID: 4576371138774061599, guid: c39bfd97a1366f4439c6a8330a1ee4e4, type: 3}
+  - {fileID: 2344079398581120991, guid: 931468de8d3b5bd44ac1321ea1d6d14e, type: 3}
   - {fileID: -1573177495590006275, guid: bb7df28d54605ad4685f55eba394efb9, type: 3}
   - {fileID: 1492095049163173961, guid: 52ea83d6346870a4192e62f56eac135d, type: 3}
   - {fileID: -7410520432553284462, guid: e4fefaa6001e33748ab459cf86ac548b, type: 3}
