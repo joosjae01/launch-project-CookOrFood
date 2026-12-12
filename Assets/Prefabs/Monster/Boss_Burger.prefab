@@ -201,6 +201,7 @@ MonoBehaviour:
   _attackType: {fileID: 2552439828225321841}
   _monsterSO: {fileID: 11400000, guid: 55ff413e71142bb4d84afcefc741cac3, type: 2}
   _animator: {fileID: 4923363094783763233}
+  _hitSfx: {fileID: 8300000, guid: 5174415e9879415498f7b0dd794d19c5, type: 3}
 --- !u!114 &2552439828225321841
 MonoBehaviour:
   m_ObjectHideFlags: 0
