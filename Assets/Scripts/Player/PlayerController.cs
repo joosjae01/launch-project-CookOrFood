@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour, IDamageable
     [SerializeField] private GameObject _reviveVfx;
     private Dictionary<PlayerUpdateEnhance, float> _coolDict = new();
     private List<PlayerUpdateEnhance> _coolCache = new();
+    private IEffectService _effectService;
 
     public GameObject GameObject { get; }
 
@@ -21,6 +22,11 @@ public class PlayerController : MonoBehaviour, IDamageable
         _playerData.CurrentExp.AddListener(LevelUp);
         _playerData.CurrentLevel.AddListener(ClampLevel);
         _playerData.CurrentHealth.AddListener(ClampHealth);
+    }
+
+    private void Start()
+    {
+        _effectService = ServiceLocator.Get<IEffectService>();
     }
 
     private void OnDestroy()
@@ -100,6 +106,7 @@ public class PlayerController : MonoBehaviour, IDamageable
             {
                 _playerData.ReviveCount.Value--;
                 _playerData.CurrentHealth.Value = (int)(_playerData.MaxHealth.Value * 0.5f);
+                _effectService.PlayInstantVFX(_reviveVfx, transform.position);
                 return;
             }
 
