@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExpShard
   _expAmount: 20
-  _moveSpeed: 2
+  _moveSpeed: 3.5
   _distance: 1
   _trailRenderer: {fileID: 9021674375024178175}
   <Name>k__BackingField: ExpShard

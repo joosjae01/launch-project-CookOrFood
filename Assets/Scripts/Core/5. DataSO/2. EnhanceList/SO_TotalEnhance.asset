@@ -41,8 +41,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7ce6561d8d38acc42a034cbbe55eebe3, type: 2}
   - {fileID: 11400000, guid: 6dfd5258d4417e3498d143185a630779, type: 2}
   - {fileID: 11400000, guid: 2f83dbf6fdde4f24d99cf05c4c2cf4f8, type: 2}
-  _moveLogicEnhance:
-  - {fileID: 11400000, guid: 9bf1dbd8d52f05942a6a1eacbe1822fb, type: 2}
+  _moveLogicEnhance: []
   _attackLogicEnhance:
   - {fileID: 11400000, guid: e969409032dd80647930849f1e7e05c8, type: 2}
   - {fileID: 11400000, guid: 6abda4e8d2c733c4ebe2046a437700a4, type: 2}

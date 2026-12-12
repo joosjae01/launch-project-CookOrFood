@@ -8,15 +8,17 @@ public class PlayerMultiflierEnhance : PlayerStatEnhance
 
     public override void Apply(EnhanceContext context)
     {
-        context.PlayerData.MaxHealth.Value = (int)(_health * context.PlayerData.MaxHealth.Value);
-        context.PlayerData.CurrentHealth.Value = (int)(_health * context.PlayerData.CurrentHealth.Value);
+        PlayerData data = context.PlayerData;
+        context.PlayerData.MaxHealth.Value = Mathf.RoundToInt(data.MaxHealth.Value * _health);
+        context.PlayerData.CurrentHealth.Value = Mathf.RoundToInt(data.CurrentHealth.Value * _health);
         context.PlayerData.Speed *= _speed;
     }
 
     public override void Remove(EnhanceContext context)
     {
-        context.PlayerData.MaxHealth.Value = (int)(_health / context.PlayerData.MaxHealth.Value);
-        context.PlayerData.CurrentHealth.Value = (int)(_health / context.PlayerData.CurrentHealth.Value);
+        PlayerData data = context.PlayerData;
+        data.MaxHealth.Value = Mathf.RoundToInt(data.MaxHealth.Value / _health);
+        data.CurrentHealth.Value = Mathf.RoundToInt(data.CurrentHealth.Value / _health);
         context.PlayerData.Speed /= _speed;
     }
 }
