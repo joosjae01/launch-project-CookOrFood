@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 using Random = UnityEngine.Random;
 
 public class CombatStage : CombatStageBase
@@ -26,9 +27,14 @@ public class CombatStage : CombatStageBase
             Monster = _poolService.Take(_monsterList[rand]);
 
             if (!Monster.GameObject.TryGetComponent(out MonsterController monster)) return;
-
-            monster.transform.position = MonsterSpawnPoints[i].position;
             monster.gameObject.SetActive(true);
+            
+            if (monster.TryGetComponent(out NavMeshAgent agent))
+            {
+                agent.Warp(MonsterSpawnPoints[i].position);
+            }
+            
+            Debug.Log(monster.transform.position);
             monster.Data.OnKilled += MonsterDead;
             monster.BehaviorAgent.Restart();
             RemainMonsterList.Add(monster);
