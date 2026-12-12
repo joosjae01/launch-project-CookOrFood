@@ -67,6 +67,7 @@ public class EnhanceManager : SingletonBehaviour<EnhanceManager>
             _tempTable.Remove(item);
         }
 
+        Debug.Log("result:" + result.Count);
         return result;
     }
 
