@@ -69,14 +69,24 @@ public class WeaponController : MonoBehaviour
             if (_weaponData.CurrentTarget != null)
             {
                 _playerData.CurrentState.Value = PlayerState.Attack;
+                
                 PlayerController player = ServiceLocator.Get<PlayerController>();
                 _targetPos = new Vector3(_weaponData.CurrentTarget.transform.position.x, player.transform.position.y, _weaponData.CurrentTarget.transform.position.z);
-                ServiceLocator.Get<PlayerController>().transform.LookAt(_targetPos);
+                FaceTarget(player.transform, _targetPos);
+
                 _weaponData.OnFired?.Invoke(_muzzlePoint, false, _weaponData.Prefab);
                 _weaponData.OnLateFire?.Invoke(_muzzlePoint, _weaponData);
                 _soundService.PlaySfx(_throwSound);
             }
         }
+    }
+
+    private void FaceTarget(Transform player, Vector3 targetPos)
+    {
+        Vector3 direction = targetPos - player.position;
+        direction.y = 0.0f;
+
+        player.rotation = Quaternion.LookRotation(direction.normalized, Vector3.up);
     }
 
     private void RefreshCoolDown(float attackSpeed)

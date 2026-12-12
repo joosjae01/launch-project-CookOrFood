@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using TMPro;
+using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -10,6 +11,10 @@ public class RouletteController : MonoBehaviour
     [SerializeField] private List<RouletteNode> _items;
     [SerializeField] private Button _startButton;
     [SerializeField] private TextMeshProUGUI _buttonText;
+    
+    [SerializeField] private GameObject _rewardSlot;
+    [SerializeField] private TextMeshProUGUI _rewardText;
+    [SerializeField] private Image _rewardImage;
 
     [SerializeField] private float _spinSpeed;
     private bool _onSpin;
@@ -26,6 +31,7 @@ public class RouletteController : MonoBehaviour
         Set();
         Bind();
         _onSpin = false;
+        _rewardSlot.gameObject.SetActive(false);
     }
 
     private void Update()
@@ -76,7 +82,22 @@ public class RouletteController : MonoBehaviour
                 min = item;
             }
         }
-        min.GetEffect();
+        EnhanceBase reward = min.GetEffect();
+
+        if(reward != null)
+        {
+            _rewardImage.sprite = reward.EnhanceImage;
+            _rewardText.text = $"{reward.Name} 당첨!";
+            _rewardSlot.SetActive(true);
+        }
+        else
+        {
+            _rewardImage.sprite = min.GetIcon();
+            _rewardText.text = $"체력 회복 당첨!";
+            _rewardSlot.SetActive(true);
+        }
+        
+
         Change(Quit);
         _buttonText.text = "나가기";
     }
@@ -86,6 +107,7 @@ public class RouletteController : MonoBehaviour
         StageManager.Instance.OnRouletteExited?.Invoke();
         ServiceLocator.Get<IGameService>().Resume();
         gameObject.SetActive(false);
+        _rewardSlot.SetActive(false);
     }
 
     private void Bind()
