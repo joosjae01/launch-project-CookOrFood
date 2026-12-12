@@ -40,6 +40,7 @@ public class OnionRushAttack : AttackBase
     
     private IEnumerator RushRoutine()
     {
+        _monster.NavMeshAgent.enabled = true;
         float elapsedTime = 0;
 
         while (elapsedTime < _lookPlayerTime)
@@ -64,6 +65,8 @@ public class OnionRushAttack : AttackBase
         _targetPosition = _targetPlayer.transform.position;
         
         elapsedTime = 0;
+        
+        _monster.NavMeshAgent.enabled = false;
         
         _monster.Animator.SetTrigger("Attack");
         

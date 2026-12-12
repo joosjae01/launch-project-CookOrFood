@@ -34,7 +34,6 @@ public class CombatStage : CombatStageBase
                 agent.Warp(MonsterSpawnPoints[i].position);
             }
             
-            Debug.Log(monster.transform.position);
             monster.Data.OnKilled += MonsterDead;
             monster.BehaviorAgent.Restart();
             RemainMonsterList.Add(monster);

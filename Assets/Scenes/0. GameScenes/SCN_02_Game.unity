@@ -442,7 +442,7 @@ GameObject:
   - component: {fileID: 482764569}
   - component: {fileID: 482764570}
   m_Layer: 0
-  m_Name: BossUIHandler
+  m_Name: BossUIBinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2887,7 +2887,7 @@ PrefabInstance:
     - target: {fileID: 587311533146595291, guid: e15324ebd6cace84789c934500c52e77, type: 3}
       propertyPath: _slot
       value: 
-      objectReference: {fileID: 354613375}
+      objectReference: {fileID: 0}
     - target: {fileID: 587311533146595291, guid: e15324ebd6cace84789c934500c52e77, type: 3}
       propertyPath: _angelEvent
       value: 
