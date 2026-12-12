@@ -105,7 +105,6 @@ public class PlayerController : MonoBehaviour, IDamageable
 
             _playerData.CurrentHealth.Value = 0;
             _playerData.IsDead.Value = true;
-            Debug.Log($"{name} : 플레이어 사망");
         }
     }
 
