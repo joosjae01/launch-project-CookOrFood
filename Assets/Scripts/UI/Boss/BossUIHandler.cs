@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class BossUIHandler : MonoBehaviour
 {
-    [SerializeField] private GameObject _bossHpCanvas;
+    [SerializeField] private GameObject _bossHpBar;
     [SerializeField] private GameObject _playerExpBar;
     
     // ---------- Event Method ----------
@@ -16,7 +16,7 @@ public class BossUIHandler : MonoBehaviour
 
     private void BindBossStageEnterEvent()
     {
-        _bossHpCanvas.SetActive(false);
+        _bossHpBar.SetActive(false);
         StageManager.Instance.OnBossStageEntered += EnableBossHp;
     }
     
@@ -25,9 +25,9 @@ public class BossUIHandler : MonoBehaviour
         StageManager.Instance.OnBossStageEntered -= EnableBossHp;
     }
 
-    private void EnableBossHp()
+    private void EnableBossHp(MonsterController monster)
     {
         _playerExpBar.SetActive(false);
-        _bossHpCanvas.SetActive(true);
+        _bossHpBar.SetActive(true);
     }
 }

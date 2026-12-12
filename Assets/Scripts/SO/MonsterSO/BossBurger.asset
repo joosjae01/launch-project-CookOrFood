@@ -17,4 +17,4 @@ MonoBehaviour:
   Speed: 0
   AttackRange: 100
   AttackCoolTime: 1
-  MaxHealth: 100
+  MaxHealth: 1000

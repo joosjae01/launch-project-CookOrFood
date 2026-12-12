@@ -278,6 +278,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 249263153}
   m_CullTransparentMesh: 1
+--- !u!1 &347021915 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6189513015540226100, guid: 04cf24221575c324e9da7df814b17e49, type: 3}
+  m_PrefabInstance: {fileID: 1921496542861716739}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &379589732
 GameObject:
   m_ObjectHideFlags: 0
@@ -371,7 +376,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0e70f7ca7c073a47ab836f1b8aef979, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossUIHandler
-  _bossHpCanvas: {fileID: 1573199337838051309}
+  _bossHpBar: {fileID: 347021915}
   _playerExpBar: {fileID: 1877418829}
 --- !u!1 &540748897
 GameObject:
@@ -1521,7 +1526,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1573199336751479285, guid: 0a818861528550048b904d25529b3fa1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1797334538295347577, guid: 0a818861528550048b904d25529b3fa1, type: 3}
       propertyPath: m_Pivot.x
@@ -2944,11 +2949,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e8e1b57fde12c60468a205d2952d2af1, type: 3}
---- !u!1 &1573199337838051309 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8107667071682463932, guid: 04cf24221575c324e9da7df814b17e49, type: 3}
-  m_PrefabInstance: {fileID: 1921496542861716739}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1921496542861716739
 PrefabInstance:
   m_ObjectHideFlags: 0
