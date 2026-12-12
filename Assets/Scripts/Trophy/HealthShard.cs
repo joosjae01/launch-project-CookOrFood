@@ -1,17 +1,23 @@
+using System;
 using UnityEngine;
 
 public class HealthShard : MonoBehaviour, ICollectable, IPoolable
 {
     [SerializeField] private int _healthAmount;
-    [SerializeField] private LayerMask _playerLayer;
-    [SerializeField] private PlayerData _playerData;
+
+    [SerializeField] private float _magnetDistance;
+    [SerializeField] private float _gainDistance;
+    
+    [SerializeField] private float _moveSpeed;
 
     [field: SerializeField] public string Name { get; set; }
-    [field: SerializeField] public bool CanCollect { get; set; }
     [field: SerializeField] public float DropRate { get; set; }
+    public bool CanCollect { get; set; }
 
     public GameObject GameObject { get => gameObject; }
     public ObjectPool Source { get; set; }
+    private PlayerData _playerData;
+
     [field: SerializeField] public PoolableType Type { get; set; }
 
     private void Awake()
@@ -19,13 +25,31 @@ public class HealthShard : MonoBehaviour, ICollectable, IPoolable
         gameObject.SetActive(false);
     }
 
+    private void FixedUpdate() => CheckDistance();
+
+    private void CheckDistance()
+    {
+        if (!CanCollect) return;
+
+        float distance = Vector3.Distance(transform.position, _playerData.transform.position);
+
+        if(distance <= _magnetDistance)
+        {
+            Vector3 moveTo = _playerData.transform.position - transform.position;
+            transform.Translate(moveTo * _moveSpeed * Time.deltaTime);
+        }
+
+        if(_gainDistance >= distance)
+        {
+            Collect();
+            ReturnToPool();
+        }
+    }    
+
     private void OnEnable()
     {
-        if(_playerData == null)
-        {
-            _playerData = ServiceLocator.Get<PlayerData>();
-        }
-        
+        if(_playerData == null) _playerData = ServiceLocator.Get<PlayerData>();
+
         CanCollect = false;
         _playerData.CurrentHealth.AddListener(CheckPlayerHealth);
         CheckPlayerHealth(_playerData.CurrentHealth.Value);
@@ -37,27 +61,12 @@ public class HealthShard : MonoBehaviour, ICollectable, IPoolable
         _playerData.CurrentHealth.RemoveListener(CheckPlayerHealth);
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (CanCollect && _playerLayer.Contains(other))
-        {
-            Collect();
-            ReturnToPool();
-        }
-    }
-
     private void CheckPlayerHealth(int health)
     {
         if (health < _playerData.MaxHealth.Value)
         {
             CanCollect = true;
         }
-    }
-
-    // TODO : 다음 방으로 넘어가는 이벤트에서, 소환된 체력 조각을 풀로 되돌려야 한다.
-    private void CleanShard()
-    {
-        ReturnToPool();
     }
 
     public void CheckCanCollect()
