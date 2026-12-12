@@ -20,6 +20,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 95566d5418cc38447b1c15c52dc675fd, type: 2}
   - {fileID: 11400000, guid: 494a95930a076bc469fc183353c4a3c9, type: 2}
   - {fileID: 11400000, guid: 3cfd8074e43e7b245970687aa24e2ae4, type: 2}
+  - {fileID: 11400000, guid: 1542438f34fa32b4093469b1ba8ec865, type: 2}
   _weaponStatusEnhance:
   - {fileID: 11400000, guid: 69634883d3308a94fa5e5c992751df13, type: 2}
   - {fileID: 11400000, guid: 457815a6f0b7d114ca19da8b2ac80ae3, type: 2}

@@ -345,6 +345,7 @@ MonoBehaviour:
   _stickBase: {fileID: 2916054769511472731}
   _stick: {fileID: 8485909383714547811}
   _canvasGroup: {fileID: 7361497701683671587}
+  _alpha: 0.5
 --- !u!1 &6400341505034076820
 GameObject:
   m_ObjectHideFlags: 0
