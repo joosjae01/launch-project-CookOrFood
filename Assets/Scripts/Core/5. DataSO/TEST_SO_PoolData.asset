@@ -21,9 +21,9 @@ MonoBehaviour:
     Count: 100
   _monsterContexts:
   - Prefab: {fileID: 5638532714569290031, guid: 1a3391a0dda51b2458083f73ed2961dc, type: 3}
-    Count: 10
+    Count: 20
   - Prefab: {fileID: 5056090773406275261, guid: c74c1340f977f5344a3d0590cd1841cc, type: 3}
-    Count: 10
+    Count: 20
   - Prefab: {fileID: 6987462061104047226, guid: 8f1f11aab82512d45a5b2f4e8573d2cd, type: 3}
     Count: 5
   _effectContexts:

@@ -3,7 +3,6 @@ using UnityEngine.AI;
 
 public class NormalMonsterController : MonsterController
 {
-
     private void Start() => Init();
     
     private void Init()

@@ -21,14 +21,6 @@ public partial class NavChaseAction : Action
 
     protected override Status OnUpdate()
     {
-        if (!Nav.Value.isOnNavMesh)
-        {
-            if (NavMesh.SamplePosition(Monser.Value.transform.position, out NavMeshHit hit, 2f, NavMesh.AllAreas))
-            {
-                Nav.Value.Warp(hit.position);
-            }
-        }
-        
         if(!Nav.Value.isActiveAndEnabled || !Nav.Value.isOnNavMesh)
         {
             return Status.Running;
