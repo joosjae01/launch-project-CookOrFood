@@ -9,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
     private PlayerData _playerData;
     private Vector3 _moveDirection;
     private Rigidbody _rigidbody;
+    private IGameService _gameService;
 
     private void Awake()
     {
@@ -24,6 +25,7 @@ public class PlayerMovement : MonoBehaviour
     {
         BindInputActions();
         _playerData = ServiceLocator.Get<PlayerData>();
+        _gameService = ServiceLocator.Get<IGameService>();
     }
 
     private void FixedUpdate()
@@ -66,13 +68,16 @@ public class PlayerMovement : MonoBehaviour
 
     private void PlayerMove()
     {
-        if (!_playerData.CanMove) return;
+        if (!_playerData.CanMove)
+        {
+            _moveDirection = Vector3.zero;
+        }
         _rigidbody.linearVelocity = (_moveDirection * _playerData.Speed);
     }
 
     private void PlayerRotate()
     {
-        if (_moveDirection == Vector3.zero || !_playerData.CanMove) return;
+        if (_moveDirection == Vector3.zero || !_playerData.CanMove || _gameService.IsPaused) return;
 
         transform.forward  = _moveDirection;
     }

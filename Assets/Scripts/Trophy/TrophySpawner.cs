@@ -6,6 +6,7 @@ public class TrophySpawner : MonoBehaviour
     [SerializeField] private List<GameObject> _trophies = new();
     List<ICollectable> _currentTrophies = new();
     List<ExpShard> _expShardList = new();
+    List<ExpShard> _tempList = new();
     List<MonsterController> monsters = new();
 
     private IPoolable _temp;
@@ -26,7 +27,12 @@ public class TrophySpawner : MonoBehaviour
 
         foreach (ExpShard shard in _expShardList)
         {
-            if (!shard.gameObject.activeSelf) _expShardList.Remove(shard);
+            if (!shard.gameObject.activeSelf) _tempList.Add(shard);
+        }
+
+        foreach(ExpShard shard in _tempList)
+        {
+            _expShardList.Remove(shard);
         }
     }
     private void OnDisable() => UnbindEvents();

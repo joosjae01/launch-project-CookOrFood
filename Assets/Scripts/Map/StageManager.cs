@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -8,6 +9,7 @@ public class StageManager : SingletonBehaviour<StageManager>
     [SerializeField] private PlayerController _player;
     [SerializeField] private List<StageBase> _stages;
     [SerializeField] private List<SO_ChapterData> _chapterDatas;
+    [SerializeField] private AudioClip _mainBgm;
     
     private StageBase _tutorialStage;
     private StageBase _bossStage;
@@ -19,6 +21,9 @@ public class StageManager : SingletonBehaviour<StageManager>
     private Vector3 _mapPosition;
     private int _stageIndex;
     private int _shuffleIndex;
+    private IFadeService _fadeService;
+    private IDelayService _delayService;
+    private ISoundService _soundService;
     
     public StageBase CurrentStage { get => _currentStage; }
     public event Action OnEntered;
@@ -50,6 +55,11 @@ public class StageManager : SingletonBehaviour<StageManager>
     private void Start()
     {
         _player = ServiceLocator.Get<PlayerController>();
+        _fadeService = ServiceLocator.Get<IFadeService>();
+        _delayService = ServiceLocator.Get<IDelayService>();
+        _soundService = ServiceLocator.Get<ISoundService>();
+
+        _soundService.PlayBgm(_mainBgm);
         StartStage();
     }
     
@@ -85,6 +95,7 @@ public class StageManager : SingletonBehaviour<StageManager>
     
     private void StartStage()
     {
+        _fadeService.FadeOut();
         _currentStage = SetStage();
         _currentStage.gameObject.SetActive(true);
         _currentStage.ResetStage();
@@ -156,6 +167,7 @@ public class StageManager : SingletonBehaviour<StageManager>
 
     public void ExitStage()
     {
+        _fadeService.FadeIn();
         foreach(MonsterController monster in _currentMonsters)
         {
             if (monster.gameObject.activeSelf) monster.ReturnToPool();
@@ -167,12 +179,13 @@ public class StageManager : SingletonBehaviour<StageManager>
         
         _currentStage.Exit();
         OnExited?.Invoke();
-        
-        _currentStage.gameObject.SetActive(false);
-        
+
         // TODO 페이드인
-        
-        StartStage();
+        _delayService.RunRealTime(1.5f, () =>
+        {
+            _currentStage.gameObject.SetActive(false);
+            StartStage();
+        });
     }
 
     public SO_StageData GetCurrentStageMonsterSO()

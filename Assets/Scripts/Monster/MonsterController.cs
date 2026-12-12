@@ -16,6 +16,9 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     
     [Header("애니메이터")]
     [SerializeField] private Animator _animator;
+
+    [Header("피격 효과음")]
+    [SerializeField] private AudioClip _hitSfx;
     
     protected PlayerController _player; 
     protected BehaviorGraphAgent _behaviorAgent;
@@ -32,6 +35,7 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
 
     private bool _isReturned;
     private Coroutine _returnRoutine;
+    private ISoundService _soundService;
     
     // ---------- Event Method ----------
     
@@ -78,11 +82,12 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     public void TakeDamage(float damage)
     {
         Data.CurrentHealth.Value -= damage;
-
+        if(_soundService == null) _soundService = ServiceLocator.Get<ISoundService>();
+        
         if (Data.CurrentHealth.Value <= 0)
         {
             if (Data.IsDead) return;
-            
+            _soundService.PlaySfx(_hitSfx);
             Dead();
         }
     }

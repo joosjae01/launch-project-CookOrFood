@@ -989,6 +989,7 @@ GameObject:
   - component: {fileID: 1318123366}
   - component: {fileID: 1318123363}
   - component: {fileID: 1318123367}
+  - component: {fileID: 1318123368}
   m_Layer: 0
   m_Name: ServiceContainer
   m_TagString: Untagged
@@ -1064,6 +1065,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoundService
   _bgmSource: {fileID: 1787995855}
   _sfxSource: {fileID: 1461395236}
+--- !u!114 &1318123368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1318123362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff94a017e37535a47bc9ab5a03c43062, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeService
+  _fadePrefab: {fileID: 4031823242956434654, guid: 85ac68369d22f584ba13252c510d18ff, type: 3}
+  _smooth: 0.05
 --- !u!1 &1347714133
 GameObject:
   m_ObjectHideFlags: 0
@@ -1760,7 +1775,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -2366,7 +2381,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1754738673564384944, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
       propertyPath: <AttackValue>k__BackingField
-      value: 100
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2107472511923916714, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
       propertyPath: m_Name
@@ -2693,6 +2708,7 @@ MonoBehaviour:
   - {fileID: 7549272332360355660, guid: 7edc0cac7ad396e4ea42cbccc9df68df, type: 3}
   _chapterDatas:
   - {fileID: 11400000, guid: f75402f49ee6f5e448ec27417e804c45, type: 2}
+  _mainBgm: {fileID: 8300000, guid: a38893aed5c7d49d6a05b91b06cb3297, type: 3}
   CurrentChapterIndex: 0
   CombatStageIndex: 0
 --- !u!4 &2086439195
@@ -2887,7 +2903,7 @@ PrefabInstance:
     - target: {fileID: 587311533146595291, guid: e15324ebd6cace84789c934500c52e77, type: 3}
       propertyPath: _slot
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 354613375}
     - target: {fileID: 587311533146595291, guid: e15324ebd6cace84789c934500c52e77, type: 3}
       propertyPath: _angelEvent
       value: 
@@ -2910,7 +2926,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3990737802834812145, guid: e15324ebd6cace84789c934500c52e77, type: 3}
       propertyPath: _luckLevel
-      value: 0
+      value: 10000
       objectReference: {fileID: 0}
     - target: {fileID: 3990737802834812145, guid: e15324ebd6cace84789c934500c52e77, type: 3}
       propertyPath: _enhanceListSO

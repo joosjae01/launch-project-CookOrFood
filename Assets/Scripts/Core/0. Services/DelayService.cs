@@ -16,6 +16,11 @@ public class DelayService : IDelayService
         return _runner.StartCoroutine(DelayRoutine(sec, action));
     }
 
+    public Coroutine RunRealTime(float sec, Action action)
+    {
+        return _runner.StartCoroutine(DelayRoutineRealtime(sec, action));
+    }
+
     public void Stop(Coroutine routine)
     {
         if(routine != null && _runner != null)
@@ -27,6 +32,12 @@ public class DelayService : IDelayService
     private IEnumerator DelayRoutine(float sec, Action action)
     {
         yield return WaitCache.GetWait(sec);
+        action?.Invoke();
+    }
+
+    private IEnumerator DelayRoutineRealtime(float sec, Action action)
+    {
+        yield return WaitCache.GetWaitRealTime(sec);
         action?.Invoke();
     }
 }
