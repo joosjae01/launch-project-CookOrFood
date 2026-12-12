@@ -39,6 +39,21 @@ public class EffectService : MonoBehaviour, IEffectService
         _takedPrefabs.Remove(tempData);
     }
 
+    public void StopAura(Transform target)
+    {
+        List<AuraVFXData> tempList = new();
+
+        foreach(KeyValuePair<AuraVFXData, IPoolable> pair in _takedPrefabs)
+        {
+            if(pair.Key.Target == target) tempList.Add(pair.Key);
+        }
+
+        foreach(AuraVFXData data in tempList)
+        {
+            StopAura(data.Prefab, target);
+        }
+    }
+
     private void GetServices()
     {
         _poolService = ServiceLocator.Get<IPoolService>();
