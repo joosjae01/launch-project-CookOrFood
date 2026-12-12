@@ -4,8 +4,10 @@ using System.Collections.Generic;
 public class PlayerController : MonoBehaviour, IDamageable
 {
     [SerializeField] private PlayerData _playerData;
+    [SerializeField] private GameObject _reviveVfx;
     private Dictionary<PlayerUpdateEnhance, float> _coolDict = new();
     private List<PlayerUpdateEnhance> _coolCache = new();
+    private IEffectService _effectService;
 
     public GameObject GameObject { get; }
 
@@ -20,6 +22,11 @@ public class PlayerController : MonoBehaviour, IDamageable
         _playerData.CurrentExp.AddListener(LevelUp);
         _playerData.CurrentLevel.AddListener(ClampLevel);
         _playerData.CurrentHealth.AddListener(ClampHealth);
+    }
+
+    private void Start()
+    {
+        _effectService = ServiceLocator.Get<IEffectService>();
     }
 
     private void OnDestroy()
@@ -56,7 +63,6 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     private void ClampHealth(int health)
     {
-        // 최대 체력 이상 검사
         if (health > _playerData.MaxHealth.Value)
         {
             _playerData.CurrentHealth.Value = _playerData.MaxHealth.Value;
@@ -89,14 +95,8 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     public void TakeDamage(float damage)
     {
-        if (_playerData.IsInvincible.Value)
-        {
-            Debug.Log($"{name} : 플레이어 무적");
-        }
-        else if (_playerData.IsDead.Value)
-        {
-            Debug.Log($"{name} : 플레이어 사망");
-        }
+        if (_playerData.IsInvincible.Value) return;
+        else if (_playerData.IsDead.Value) return;
 
         _playerData.CurrentHealth.Value -= (int)damage;
 
@@ -106,13 +106,12 @@ public class PlayerController : MonoBehaviour, IDamageable
             {
                 _playerData.ReviveCount.Value--;
                 _playerData.CurrentHealth.Value = (int)(_playerData.MaxHealth.Value * 0.5f);
-                Debug.Log($"{name} : 플레이어 부활");
+                _effectService.PlayInstantVFX(_reviveVfx, transform.position);
                 return;
             }
 
             _playerData.CurrentHealth.Value = 0;
             _playerData.IsDead.Value = true;
-            Debug.Log($"{name} : 플레이어 사망");
         }
     }
 
