@@ -230,6 +230,11 @@ Transform:
   - {fileID: 354613374}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &347021915 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6189513015540226100, guid: 04cf24221575c324e9da7df814b17e49, type: 3}
+  m_PrefabInstance: {fileID: 1921496542861716739}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &354613373
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -372,13 +377,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7515370877865358507, guid: f65a92647c1456644acc5c919faefed8, type: 3}
   m_PrefabInstance: {fileID: 354613373}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 249263153}
-  m_CullTransparentMesh: 1
---- !u!1 &347021915 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6189513015540226100, guid: 04cf24221575c324e9da7df814b17e49, type: 3}
-  m_PrefabInstance: {fileID: 1921496542861716739}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &379589732
 GameObject:
   m_ObjectHideFlags: 0
@@ -439,7 +437,7 @@ GameObject:
   - component: {fileID: 482764569}
   - component: {fileID: 482764570}
   m_Layer: 0
-  m_Name: BossUIHandler
+  m_Name: BossUIBinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1588,37 +1586,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1679767898
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1679767899}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1679767899
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1679767898}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 434.59357, y: 958.20667, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1772400155
 GameObject:
   m_ObjectHideFlags: 0
@@ -1638,7 +1605,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1772400156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2911,7 +2878,7 @@ PrefabInstance:
     - target: {fileID: 587311533146595291, guid: e15324ebd6cace84789c934500c52e77, type: 3}
       propertyPath: _slot
       value: 
-      objectReference: {fileID: 354613375}
+      objectReference: {fileID: 0}
     - target: {fileID: 587311533146595291, guid: e15324ebd6cace84789c934500c52e77, type: 3}
       propertyPath: _angelEvent
       value: 
@@ -3003,3 +2970,5 @@ SceneRoots:
   - {fileID: 1772400159}
   - {fileID: 591089984}
   - {fileID: 482764569}
+  - {fileID: 297307567}
+  - {fileID: 1347714134}

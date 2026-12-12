@@ -67,8 +67,11 @@ public class BossHpBarController : MonoBehaviour
 
     private void UnBindBossStageEvents()
     {
-        StageManager.Instance.OnBossStageEntered -= BindBossHpChangeEvents;
-        StageManager.Instance.OnBossDead -= UnBindBossHpChangeEvents;
+        if (StageManager.Instance != null)
+        {
+            StageManager.Instance.OnBossStageEntered -= BindBossHpChangeEvents;
+            StageManager.Instance.OnBossDead -= UnBindBossHpChangeEvents;
+        }
     }
 
     private void BindBossHpChangeEvents(MonsterController boss)

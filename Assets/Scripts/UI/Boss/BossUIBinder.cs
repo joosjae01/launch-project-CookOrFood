@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class BossUIHandler : MonoBehaviour
+public class BossUIBinder : MonoBehaviour
 {
     [SerializeField] private GameObject _bossHpBar;
     [SerializeField] private GameObject _playerExpBar;
@@ -22,7 +22,10 @@ public class BossUIHandler : MonoBehaviour
     
     private void UnbindBossStageEnterEvent()
     {
-        StageManager.Instance.OnBossStageEntered -= EnableBossHp;
+        if (StageManager.Instance != null)
+        {
+            StageManager.Instance.OnBossStageEntered -= EnableBossHp;
+        }
     }
 
     private void EnableBossHp(MonsterController monster)
