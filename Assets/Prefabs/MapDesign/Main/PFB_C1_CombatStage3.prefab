@@ -2001,6 +2001,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 4110394823790018896, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
+      propertyPath: m_Size.z
+      value: 0.921316
+      objectReference: {fileID: 0}
+    - target: {fileID: 4110394823790018896, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
+      propertyPath: m_Center.z
+      value: 0.039341986
+      objectReference: {fileID: 0}
     - target: {fileID: 4765521298422341144, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
       propertyPath: m_LocalScale.x
       value: 4
@@ -2301,6 +2309,22 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 4110394823790018896, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
+      propertyPath: m_Size.y
+      value: 3.014259
+      objectReference: {fileID: 0}
+    - target: {fileID: 4110394823790018896, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
+      propertyPath: m_Size.z
+      value: 0.84606546
+      objectReference: {fileID: 0}
+    - target: {fileID: 4110394823790018896, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
+      propertyPath: m_Center.y
+      value: 1.4928705
+      objectReference: {fileID: 0}
+    - target: {fileID: 4110394823790018896, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
+      propertyPath: m_Center.z
+      value: -0.0027460323
+      objectReference: {fileID: 0}
     - target: {fileID: 4765521298422341144, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
       propertyPath: m_LocalScale.x
       value: 5.98
@@ -2456,6 +2480,14 @@ PrefabInstance:
     - target: {fileID: 1965430514967647057, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
       propertyPath: m_Layer
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4110394823790018896, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
+      propertyPath: m_Size.z
+      value: 0.92292774
+      objectReference: {fileID: 0}
+    - target: {fileID: 4110394823790018896, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
+      propertyPath: m_Center.z
+      value: 0.03853613
       objectReference: {fileID: 0}
     - target: {fileID: 4765521298422341144, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
       propertyPath: m_LocalScale.x
