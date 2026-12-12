@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 816623738539986128}
   - component: {fileID: 2228857116327419589}
   - component: {fileID: 2552439828225321841}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Boss_Burger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
