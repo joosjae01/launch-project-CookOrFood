@@ -1091,9 +1091,9 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.083333336
+  m_VoxelSize: 0.13333334
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 303c7319091f9724589000dc97439ca9, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: ff4f9058fedf0364b9b02662b193bd77, type: 2}
   m_BuildHeightMesh: 0
 --- !u!1001 &617294452122813114
 PrefabInstance:
@@ -1995,8 +1995,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 4, z: 1}
-  m_Center: {x: 0, y: 2, z: 0}
+  m_Size: {x: 0.911798, y: 4, z: 0.38119507}
+  m_Center: {x: -0.0029167652, y: 2, z: -0.03866005}
 --- !u!1001 &1974499875124915077
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2391,8 +2391,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 4, z: 1}
-  m_Center: {x: 0, y: 2, z: 0}
+  m_Size: {x: 0.886298, y: 4, z: 0.44153214}
+  m_Center: {x: 0.016990662, y: 2, z: 0.0004377365}
 --- !u!4 &7684757145028635482 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4765521298422341144, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
@@ -2500,8 +2500,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 4, z: 1}
-  m_Center: {x: 0, y: 2, z: 0}
+  m_Size: {x: 0.8900482, y: 4, z: 0.38296652}
+  m_Center: {x: -0.0055060387, y: 2, z: 0.0069801807}
 --- !u!4 &7529031037246138301 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4765521298422341144, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
