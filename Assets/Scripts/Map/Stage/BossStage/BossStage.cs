@@ -9,7 +9,6 @@ public class BossStage : CombatStageBase
     protected override void CombatStageEnter()
     {
         SpawnMonster();
-        StageManager.Instance.OnBossStageEntered?.Invoke(RemainMonsterList[0]);
     }
 
     protected override void CombatStageExit()
