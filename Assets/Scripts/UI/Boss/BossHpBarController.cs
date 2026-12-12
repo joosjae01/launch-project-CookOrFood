@@ -16,15 +16,9 @@ public class BossHpBarController : MonoBehaviour
 
     // ---------- Event Method ----------
 
-    private void Awake() => CacheComponents();
+    private void OnEnable() => BindBossStageEvents();
 
-    private void OnEnable()
-    {
-        Init();
-        BindBossHpChangeEvents();
-    }
-
-    private void OnDisable() => UnBindBossHpChangeEvents();
+    private void OnDisable() => UnBindBossStageEvents();
 
     private void Update()
     {
@@ -65,16 +59,25 @@ public class BossHpBarController : MonoBehaviour
         ChangeFirstHpBar();
     }
     
-    private void CacheComponents()
+    private void BindBossStageEvents()
     {
-        _boss = GetComponentInParent<MonsterController>();
+        StageManager.Instance.OnBossStageEntered += BindBossHpChangeEvents;
+        StageManager.Instance.OnBossDead += UnBindBossHpChangeEvents;
     }
 
-    private void BindBossHpChangeEvents()
+    private void UnBindBossStageEvents()
     {
-        _boss.Data.CurrentHealth.AddListener(RefreshCurrentHealth);
+        StageManager.Instance.OnBossStageEntered -= BindBossHpChangeEvents;
+        StageManager.Instance.OnBossDead -= UnBindBossHpChangeEvents;
     }
-    
+
+    private void BindBossHpChangeEvents(MonsterController boss)
+    {
+        _boss = boss;
+        Init();
+        boss.Data.CurrentHealth.AddListener(RefreshCurrentHealth);
+    }
+
     private void UnBindBossHpChangeEvents()
     {
         _boss.Data.CurrentHealth.RemoveListener(RefreshCurrentHealth);

@@ -296,7 +296,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7787796321111634511}
-  - component: {fileID: 8062945348906208483}
   m_Layer: 5
   m_Name: BossHpBar
   m_TagString: Untagged
@@ -327,21 +326,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -120}
   m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 1}
---- !u!114 &8062945348906208483
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6189513015540226100}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ad29903e2603e804cb945236e4cbfcac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BossHpBarController
-  _firstHpBar: {fileID: 7865157418773165923}
-  _secondHpBar: {fileID: 1653492672088850336}
-  _lerpSpeed: 1.5
 --- !u!1 &8107667071682463932
 GameObject:
   m_ObjectHideFlags: 0
@@ -354,6 +338,7 @@ GameObject:
   - component: {fileID: 6778131414804887498}
   - component: {fileID: 800222046495152849}
   - component: {fileID: 9123088568595411593}
+  - component: {fileID: 8353603624804621346}
   m_Layer: 5
   m_Name: BossCanvas
   m_TagString: Untagged
@@ -444,6 +429,21 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &8353603624804621346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8107667071682463932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad29903e2603e804cb945236e4cbfcac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossHpBarController
+  _firstHpBar: {fileID: 1653492672088850336}
+  _secondHpBar: {fileID: 7865157418773165923}
+  _lerpSpeed: 1.5
 --- !u!1 &8300127906650639082
 GameObject:
   m_ObjectHideFlags: 0
