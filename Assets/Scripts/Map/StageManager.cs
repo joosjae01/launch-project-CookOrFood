@@ -12,6 +12,7 @@ public class StageManager : SingletonBehaviour<StageManager>
     private StageBase _tutorialStage;
     private StageBase _bossStage;
     private StageBase _currentStage;
+    private List<MonsterController> _currentMonsters = new();
     private List<StageBase> _combatStageList = new();
     private List<StageBase> _eventStageList = new();
     private GameObject _stagePrefab;
@@ -89,8 +90,11 @@ public class StageManager : SingletonBehaviour<StageManager>
         _currentStage.ResetStage();
         
         _currentStage.transform.position = Vector3.zero;
-        
         _currentStage.Enter();
+
+        _currentMonsters.Clear();
+        _currentMonsters.AddRange(_currentStage.RemainMonsterList);
+
         OnEntered?.Invoke();
         
         _player.transform.position = _currentStage.PlayerSpawnPoint.position;
@@ -152,6 +156,13 @@ public class StageManager : SingletonBehaviour<StageManager>
 
     public void ExitStage()
     {
+        foreach(MonsterController monster in _currentMonsters)
+        {
+            if (monster.gameObject.activeSelf) monster.ReturnToPool();
+            IEffectService effectService = ServiceLocator.Get<IEffectService>();
+            effectService.StopAura(monster.transform);
+        }
+
         // TODO 페이드아웃
         
         _currentStage.Exit();

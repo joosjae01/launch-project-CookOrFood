@@ -1,7 +1,5 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "DotLogicEnhance", menuName = "Scriptable Objects/Enhance/Attack/DotLogicEnhance")]
@@ -32,20 +30,34 @@ public sealed class DotAttackLogic : AttackLogicEnhance
     private IEnumerator DotRoutine(IDamageable target, WeaponData weaponData, DamageContext context)
     {
         IEffectService effectService = ServiceLocator.Get<IEffectService>();
+        Transform targetTransform = target.GameObject.transform;
+        StageManager stageManager = StageManager.Instance;
+
         weaponData.CurrentTargets[_damageType].Add(target);
+        effectService.PlayAura(_effectPrefab, targetTransform);
 
-        float elapsed = 0;
+        bool exited = false;
+        void OnExited() => exited = true;
+        stageManager.OnExited += OnExited;
 
-        effectService.PlayAura(_effectPrefab, target.GameObject.transform);
+        float elapsed = 0f;
+        float tickTimer = 0f;
 
-        while (elapsed < _duration)
+        while (elapsed < _duration && !exited && target.GameObject.activeInHierarchy)
         {
-            target.TakeDamage(_damageRate * context.Calculate());
-            yield return WaitCache.GetWait(_interval);
-            elapsed += _interval;
+            if (tickTimer <= 0f)
+            {
+                target.TakeDamage(_damageRate * context.Calculate());
+                tickTimer = _interval;
+            }
+
+            yield return null;
+            elapsed += Time.deltaTime;
+            tickTimer -= Time.deltaTime;
         }
 
-        effectService.StopAura(_effectPrefab, target.GameObject.transform);
+        stageManager.OnExited -= OnExited;
+        effectService.StopAura(_effectPrefab, targetTransform);
         weaponData.CurrentTargets[_damageType].Remove(target);
     }
 
