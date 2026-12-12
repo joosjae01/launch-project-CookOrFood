@@ -80,9 +80,10 @@ MonoBehaviour:
   _playerLayer:
     serializedVersion: 2
     m_Bits: 512
-  _playerData: {fileID: 0}
+  _magnetDistance: 3
+  _gainDistance: 1
+  _moveSpeed: 4.5
   <Name>k__BackingField: "\uCCB4\uB825 \uC870\uAC01"
-  <CanCollect>k__BackingField: 0
   <DropRate>k__BackingField: 0.5
   <Type>k__BackingField: 4
 --- !u!1001 &3073957844073708114
