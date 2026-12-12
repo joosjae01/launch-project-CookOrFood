@@ -23,8 +23,6 @@ public class SlotMachine : MonoBehaviour
     public bool TryGeneralSlot()
     {
         List<EnhanceBase> tempList = EnhanceManager.Instance.GetRandom(_size);
-        Debug.Log("tempList" + tempList.Count);
-        Debug.Log("GeneralSlotMachine" + GeneralSlotMachine.Count);
 
         for(int i = 0; i < _size; i++) GeneralSlotMachine[i].SetSlot(tempList[i]);
         return true;
