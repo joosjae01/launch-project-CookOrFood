@@ -16,16 +16,23 @@ public class RouletteNode : MonoBehaviour
         gameObject.SetActive(true);
     }
 
-    public void GetEffect()
+    public EnhanceBase GetEffect()
     {
         if(_enhance != null)
         {
             EnhanceManager.Instance.ApplyEnhance(_enhance);
+            return _enhance;
         }
         else
         {
             ServiceLocator.Get<PlayerData>().CurrentHealth.Value += _amount;
+            return null;
         }
+    }
+
+    public Sprite GetIcon()
+    {
+        return _default;
     }
 
     private void OnDisable()

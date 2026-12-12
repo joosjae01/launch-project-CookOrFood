@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class DevilUIController : MonoBehaviour
 {
-    [Header("최대 체력 감소량")][SerializeField] private int _healthAmount;
+    [Range(0.0f, 1.0f)][Header("최대 체력 비율")][SerializeField] private float _healthRange;
     [Header("강화 슬롯")][SerializeField] private Button[] _slotButtons;
     [Header("강화 아이콘")][SerializeField] private Image[] _slotSprites;
     [Header("강화명")][SerializeField] private TextMeshProUGUI[] _slotName;
@@ -37,7 +37,9 @@ public class DevilUIController : MonoBehaviour
                 {
                     EnhanceManager.Instance.ApplyEnhance(_tempList[temp]);
                     ServiceLocator.Get<IGameService>().Resume();
-                    ServiceLocator.Get<PlayerData>().MaxHealth.Value -= _healthAmount;
+                    PlayerData data = ServiceLocator.Get<PlayerData>();
+                    data.MaxHealth.Value = (int)(ServiceLocator.Get<PlayerData>().MaxHealth.Value * _healthRange);
+                    if(data.CurrentHealth.Value > data.MaxHealth.Value) data.CurrentHealth.Value = data.MaxHealth.Value;
                     gameObject.SetActive(false);
                 }
                 );
