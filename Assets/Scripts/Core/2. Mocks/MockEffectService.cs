@@ -54,4 +54,9 @@ public class MockEffectService : MonoBehaviour, IEffectService
 
         } 
     }
+
+    public void StopAura(Transform target)
+    {
+        throw new System.NotImplementedException();
+    }
 }

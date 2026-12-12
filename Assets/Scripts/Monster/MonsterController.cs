@@ -29,13 +29,17 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
     public Animator Animator => _animator;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
     public BehaviorGraphAgent BehaviorAgent => _behaviorAgent;
+
+    private bool _isReturned;
+    private Coroutine _returnRoutine;
     
     // ---------- Event Method ----------
     
     private void Awake() => CacheComponents();
+    private void OnEnable() => _isReturned = false;
 
     // ---------- Private Method ----------
-    
+
     private void CacheComponents()
     {
         if (_attackType == null) _attackType = GetComponent<AttackBase>();
@@ -93,15 +97,25 @@ public abstract class MonsterController : MonoBehaviour,IPoolable,IDamageable
 
         IDelayService delayService = ServiceLocator.Get<IDelayService>();
 
-        delayService.Run(3f, () =>
+        _returnRoutine = delayService.Run(3f, () =>
         {
-            DataReset();
             ReturnToPool();
         });
     }
     
     public void ReturnToPool()
     {
+        if (_isReturned) return;
+        DataReset();
         Source.Push(this);
+
+        IDelayService delayService = ServiceLocator.Get<IDelayService>();
+        if (_returnRoutine != null)
+        {
+            delayService.Stop(_returnRoutine);
+            _returnRoutine = null;
+        }
+
+        _isReturned = true;
     }
 }

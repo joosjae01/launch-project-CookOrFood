@@ -43,6 +43,9 @@ public class PlayerAnimHandler : MonoBehaviour
         if (_playerData.CurrentState.Value == _animState && _playerData.CurrentState.Value != PlayerState.Attack) return;
 
         _animState = state;
-        _animator.Play(_animDict[state], -1, 0f);
+
+        if (!_playerData.CanAnimate) _animState = PlayerState.Idle;
+
+        _animator.Play(_animDict[_animState], -1, 0f);
     }
 }
