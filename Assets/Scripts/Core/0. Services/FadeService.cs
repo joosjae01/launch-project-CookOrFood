@@ -83,6 +83,7 @@ public class FadeService : MonoBehaviour, IFadeService
     private IEnumerator FadeInRoutine()
     {
         float _alpha = _canvasGroup.alpha;
+        if (_gameService == null) GetServices();
         _gameService.Pause();
 
         while (_alpha < 1.0f)
@@ -113,6 +114,7 @@ public class FadeService : MonoBehaviour, IFadeService
             yield return WaitCache.GetWaitRealTime(_smooth);
         }
 
+        if (_gameService == null) GetServices();
         _gameService.Resume();
         _fadeRoutine = null;
     }
