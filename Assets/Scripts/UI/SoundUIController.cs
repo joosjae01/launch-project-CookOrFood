@@ -11,29 +11,58 @@ public class SoundUIController : MonoBehaviour
     [SerializeField] private Toggle _sfxMuteToggle;
     [SerializeField] private Button _closeButton;
     
-    private SoundService _soundService;
+    private ISoundService _soundService;
+    private ButtonSoundController _buttonSoundController;
 
     private void OnEnable()
+    {
+        BindEvents();
+        SetDefaultValue();
+    }
+
+    private void Start()
+    {
+        GetService();
+        ClosePanel();
+    }
+
+    private void OnDisable()
+    {
+        UnbindEvents();
+    }
+    
+    private void BindEvents()
     {
         _bgmSlider.onValueChanged.AddListener(SetBgmVolme);
         _sfxSlider.onValueChanged.AddListener(SetSFXVolme);
         _bgmMuteToggle.onValueChanged.AddListener(ToggleBgmMuted);
         _sfxMuteToggle.onValueChanged.AddListener(ToggleSfxMuted);
         _closeButton.onClick.AddListener(ClosePanel);
-    }
-    
-    private void Start()
-    {
-        _soundService = ServiceLocator.Get<SoundService>();
+        _closeButton.onClick.AddListener(_buttonSoundController.PlayButtonSound);
     }
 
-    private void OnDisable()
+    private void SetDefaultValue()
+    {
+        _bgmSlider.value = _soundService.BgmVolume;
+        _sfxSlider.value = _soundService.SfxVolume;
+        _bgmMuteToggle.isOn = _soundService.IsBgmMute;
+        _sfxMuteToggle.isOn = _soundService.IsSfxMute;
+    }
+
+    private void UnbindEvents()
     {
         _bgmSlider.onValueChanged.RemoveListener(SetBgmVolme);
         _sfxSlider.onValueChanged.RemoveListener(SetSFXVolme);
         _bgmMuteToggle.onValueChanged.RemoveListener(ToggleBgmMuted);
         _sfxMuteToggle.onValueChanged.RemoveListener(ToggleSfxMuted);
         _closeButton.onClick.RemoveListener(ClosePanel);
+        _closeButton.onClick.RemoveListener(_buttonSoundController.PlayButtonSound);
+    }
+    
+    private void GetService()
+    {
+        _soundService = ServiceLocator.Get<ISoundService>();
+        _buttonSoundController =  ServiceLocator.Get<ButtonSoundController>();
     }
 
     public void SetBgmVolme(float volume)

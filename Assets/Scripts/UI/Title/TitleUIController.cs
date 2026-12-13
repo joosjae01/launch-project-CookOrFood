@@ -43,6 +43,7 @@ public class TitleUIController : MonoBehaviour
         _creditButton.onClick.AddListener(ActiveCredit);
         _creditButton.onClick.AddListener(() => _buttonSound.PlayButtonSound());
         _settingsButton.onClick.AddListener(_soundOption.OpenPanel);
+        _settingsButton.onClick.AddListener(() => _buttonSound.PlayButtonSound());
     }
 
     private void UnbindEvents()
@@ -52,6 +53,7 @@ public class TitleUIController : MonoBehaviour
         _creditButton.onClick.RemoveListener(ActiveCredit);
         _creditButton.onClick.RemoveListener(() => _buttonSound.PlayButtonSound());
         _settingsButton.onClick.RemoveListener(_soundOption.OpenPanel);
+        _settingsButton.onClick.RemoveListener(() => _buttonSound.PlayButtonSound());
     }
 
     private void FadeInOut() => _fadeService.FadeOut(1.5f);
