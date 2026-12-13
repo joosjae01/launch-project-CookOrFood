@@ -399,7 +399,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC545\uB9C8\uC640 \uAC70\uB798 \uD558\uC2DC\uACA0\uC2B5\uB2C8\uAE4C?"
+  m_text: "\uC624\uBE10\uACFC \uAC70\uB798 \uD558\uC2DC\uACA0\uC2B5\uB2C8\uAE4C?"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 35036e98d25d8d84e8101163a257d680, type: 2}
   m_sharedMaterial: {fileID: 7287711111750302837, guid: 35036e98d25d8d84e8101163a257d680, type: 2}
@@ -648,7 +648,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC545\uB9C8 \uB4F1\uC7A5!"
+  m_text: "\uC624\uBE10 \uB4F1\uC7A5!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
   m_sharedMaterial: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
@@ -1234,7 +1234,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86c8948c6433abf44b620866fbf4108b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DevilUIController
-  _healthRange: 0
+  _healthRange: 0.8
   _slotButtons:
   - {fileID: 7249052410989899997}
   - {fileID: 6379533704003451801}
