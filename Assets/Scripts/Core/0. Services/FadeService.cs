@@ -43,6 +43,15 @@ public class FadeService : MonoBehaviour, IFadeService
         _fadeRoutine = StartCoroutine(FadeOutRoutine());
     }
 
+    public void FadeOut(float sec)
+    {
+        if (IsFadeIn) return;
+        IsFadeIn = true;
+        _canvasGroup.alpha = 1.0f;
+        StopCurrentRoutine();
+        _fadeRoutine = StartCoroutine(FadeInOutRoutine(sec));
+    }
+
     private void StopCurrentRoutine()
     {
         if (_fadeRoutine == null) return;
