@@ -9,8 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3935451427972576363}
-  - component: {fileID: 690960844865239226}
   - component: {fileID: 7305932883218135892}
+  - component: {fileID: 690960844865239226}
   m_Layer: 0
   m_Name: OvenDevil
   m_TagString: Untagged
@@ -34,21 +34,6 @@ Transform:
   - {fileID: 5761266363328114774}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &690960844865239226
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4311980047606734295}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c88fd0178fd05d4ab1452b6d8b09783, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Devil
-  _playerLayer:
-    serializedVersion: 2
-    m_Bits: 512
 --- !u!65 &7305932883218135892
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -70,6 +55,21 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.52073, y: 2.134462, z: 1.9436102}
   m_Center: {x: -0.012858152, y: 1.0659848, z: -0.20469141}
+--- !u!114 &690960844865239226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4311980047606734295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c88fd0178fd05d4ab1452b6d8b09783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Devil
+  _playerLayer:
+    serializedVersion: 2
+    m_Bits: 512
 --- !u!1001 &5223780047905183677
 PrefabInstance:
   m_ObjectHideFlags: 0
