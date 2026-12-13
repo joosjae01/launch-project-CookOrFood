@@ -4,5 +4,6 @@ public interface IFadeService
     public void FadeIn();
     public void FadeIn(float sec);
     public void FadeOut();
+    public void FadeOut(float sec);
     
 }
