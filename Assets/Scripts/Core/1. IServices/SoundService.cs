@@ -8,6 +8,15 @@ public class SoundService : MonoBehaviour, ISoundService
     private void Awake() => Register();
     private void OnDestroy() => Unregister();
 
+    public bool IsSfxMute
+    {
+        get => _sfxSource.mute;
+    }
+    public bool IsBgmMute
+    {
+        get => _bgmSource.mute;
+    }
+
     public void PlayBgm(AudioClip clip)
     {
         _bgmSource.clip = clip;
@@ -21,6 +30,16 @@ public class SoundService : MonoBehaviour, ISoundService
 
     public void StopBgm() => _bgmSource.Stop();
 
+    public void ToggleBgmMuted(bool state)
+    {
+        _bgmSource.mute = state;
+    }
+
+    public void ToggleSfxMuted(bool state)
+    {
+        _sfxSource.mute = state;
+    }
+    
     private void Register() => ServiceLocator.Register<ISoundService>(this);
     private void Unregister() => ServiceLocator.Unregister<ISoundService>(this);
 }

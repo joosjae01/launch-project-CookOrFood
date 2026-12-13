@@ -12,8 +12,6 @@ public interface ISoundService
     public void SetBgmVolume(float volume);
     public void SetSfxVolume(float volume);
     
-    public void MuteBgm(bool mute);
-    public void MuteSfx(bool mute);
-    public void UnMuteBgm(bool mute);
-    public void UnMuteSfx(bool mute);
+    public void ToggleBgmMuted(bool mute);
+    public void ToggleSfxMuted(bool mute);
 }

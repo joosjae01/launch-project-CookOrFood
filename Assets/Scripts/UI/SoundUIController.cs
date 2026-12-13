@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,7 +7,8 @@ public class SoundUIController : MonoBehaviour
     
     [SerializeField] private Slider _bgmSlider;
     [SerializeField] private Slider _sfxSlider;
-    [SerializeField] private Toggle _muteToggle;
+    [SerializeField] private Toggle _bgmMuteToggle;
+    [SerializeField] private Toggle _sfxMuteToggle;
     
     private SoundService _soundService;
 
@@ -14,7 +16,8 @@ public class SoundUIController : MonoBehaviour
     {
         _bgmSlider.onValueChanged.AddListener(SetBgmVolme);
         _sfxSlider.onValueChanged.AddListener(SetSFXVolme);
-        _muteToggle.onValueChanged.AddListener(SetMute);
+        _bgmMuteToggle.onValueChanged.AddListener(ToggleBgmMuted);
+        _sfxMuteToggle.onValueChanged.AddListener(ToggleSfxMuted);
     }
     
     private void Start()
@@ -26,7 +29,8 @@ public class SoundUIController : MonoBehaviour
     {
         _bgmSlider.onValueChanged.RemoveListener(SetBgmVolme);
         _sfxSlider.onValueChanged.RemoveListener(SetSFXVolme);
-        _muteToggle.onValueChanged.RemoveListener(SetMute);
+        _bgmMuteToggle.onValueChanged.RemoveListener(ToggleBgmMuted);
+        _sfxMuteToggle.onValueChanged.RemoveListener(ToggleSfxMuted);
     }
 
     public void SetBgmVolme(float volume)
@@ -39,8 +43,13 @@ public class SoundUIController : MonoBehaviour
         _soundService.SetSfxVolume(volume);
     }
 
-    public void SetMute(bool state)
+    public void ToggleBgmMuted(bool state)
     {
-        SoundManager.Instance.SetMute(state);
+        _soundService.ToggleBgmMuted(state);
+    }
+
+    public void ToggleSfxMuted(bool state)
+    {
+        _soundService.ToggleSfxMuted(state);
     }
 }
