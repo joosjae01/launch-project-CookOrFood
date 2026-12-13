@@ -3037,9 +3037,9 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.13333334
+  m_VoxelSize: 0.2
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: cef823b53a1700f4894f71ac10c5cd6d, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 3f22e492441b69b439c9586952f2659c, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &3361859564338828264 stripped
 Transform:

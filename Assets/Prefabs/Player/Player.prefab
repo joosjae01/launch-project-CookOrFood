@@ -132,7 +132,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23feb4990e9a31345906afc00fdbae56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerData
-  _maxHealth: 200
+  _maxHealth: 150
   <Speed>k__BackingField: 10
   <Name>k__BackingField: PlayerA
   MaxHealth:
@@ -247,7 +247,7 @@ MonoBehaviour:
   <Name>k__BackingField: "\uAE30\uBCF8 \uBB34\uAE30"
   <AttackValue>k__BackingField: 5
   AttackSpeed:
-    _value: 10
+    _value: 2
   <CritRate>k__BackingField: 0
   <CritDamage>k__BackingField: 0
   OnFired:
