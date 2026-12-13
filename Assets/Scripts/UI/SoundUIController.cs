@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 public class SoundUIController : MonoBehaviour
@@ -17,12 +18,12 @@ public class SoundUIController : MonoBehaviour
     private void OnEnable()
     {
         BindEvents();
-        SetDefaultValue();
     }
 
     private void Start()
     {
         GetService();
+        SetDefaultValue();
         ClosePanel();
     }
 
@@ -38,6 +39,7 @@ public class SoundUIController : MonoBehaviour
         _bgmMuteToggle.onValueChanged.AddListener(ToggleBgmMuted);
         _sfxMuteToggle.onValueChanged.AddListener(ToggleSfxMuted);
         _closeButton.onClick.AddListener(ClosePanel);
+        if (_buttonSoundController != null)
         _closeButton.onClick.AddListener(_buttonSoundController.PlayButtonSound);
     }
 
@@ -55,14 +57,19 @@ public class SoundUIController : MonoBehaviour
         _sfxSlider.onValueChanged.RemoveListener(SetSFXVolme);
         _bgmMuteToggle.onValueChanged.RemoveListener(ToggleBgmMuted);
         _sfxMuteToggle.onValueChanged.RemoveListener(ToggleSfxMuted);
+        // _closeButton.onClick.RemoveAllListeners();
         _closeButton.onClick.RemoveListener(ClosePanel);
+        if (_buttonSoundController != null)
         _closeButton.onClick.RemoveListener(_buttonSoundController.PlayButtonSound);
     }
     
     private void GetService()
     {
+        if (_buttonSoundController == null)
+        {
+            _buttonSoundController = ServiceLocator.Get<ButtonSoundController>();
+        }
         _soundService = ServiceLocator.Get<ISoundService>();
-        _buttonSoundController =  ServiceLocator.Get<ButtonSoundController>();
     }
 
     public void SetBgmVolme(float volume)
