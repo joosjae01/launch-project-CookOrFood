@@ -314,6 +314,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 1573199336751479285, guid: 0a818861528550048b904d25529b3fa1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1797334538295347577, guid: 0a818861528550048b904d25529b3fa1, type: 3}
       propertyPath: m_Pivot.x
       value: 0
