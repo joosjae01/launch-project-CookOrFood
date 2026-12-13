@@ -216,9 +216,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BurgerAttack
   _targetPlayer: {fileID: 0}
   _projectilePrefab: {fileID: 5982396448595845774, guid: 0f17f865219112443a6d41b5417a2197, type: 3}
-  _shootCount: 6
-  _jumpDamage: 30
-  _projectileDamage: 15
+  _shootCount: 12
+  _jumpDamage: 40
+  _projectileDamage: 20
 --- !u!1 &8731415619051150027
 GameObject:
   m_ObjectHideFlags: 0
