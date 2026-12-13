@@ -7,12 +7,19 @@ public class SoundUIController : MonoBehaviour
     [SerializeField] private Slider _bgmSlider;
     [SerializeField] private Slider _sfxSlider;
     [SerializeField] private Toggle _muteToggle;
+    
+    private SoundService _soundService;
 
     private void OnEnable()
     {
         _bgmSlider.onValueChanged.AddListener(SetBgmVolme);
         _sfxSlider.onValueChanged.AddListener(SetSFXVolme);
         _muteToggle.onValueChanged.AddListener(SetMute);
+    }
+    
+    private void Start()
+    {
+        _soundService = ServiceLocator.Get<SoundService>();
     }
 
     private void OnDisable()
@@ -24,12 +31,12 @@ public class SoundUIController : MonoBehaviour
 
     public void SetBgmVolme(float volume)
     {
-        SoundManager.Instance.SetBGMVolume(volume);
+        _soundService.SetBgmVolume(volume);
     }
     
     public void SetSFXVolme(float volume)
     {
-        SoundManager.Instance.SetSFXVolume(volume);
+        _soundService.SetSfxVolume(volume);
     }
 
     public void SetMute(bool state)

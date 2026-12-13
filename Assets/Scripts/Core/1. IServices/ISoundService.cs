@@ -2,6 +2,9 @@ using UnityEngine;
 
 public interface ISoundService
 {
+    public bool IsSfxMute { get; }
+    public bool IsBgmMute { get; }
+
     public void PlayBgm(AudioClip clip);
     public void StopBgm();
     public void PlaySfx(AudioClip clip);
