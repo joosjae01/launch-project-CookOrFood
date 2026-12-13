@@ -5,7 +5,9 @@ public class TitleUIController : MonoBehaviour
 {
     [SerializeField] private Button _startButton;
     [SerializeField] private Button _creditButton;
+    [SerializeField] private Button _settingsButton;
     [SerializeField] private GameObject _credit;
+    [SerializeField] private GameObject _soundOption;
     [SerializeField] private SceneTypeSO _sceneTypeSO;
     [SerializeField] private AudioClip _titleBgm;
 
