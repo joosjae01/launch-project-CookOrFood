@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Chili
   m_EditorClassIdentifier: Assembly-CSharp::MonsterSO
   Name: Chili
-  Damage: 10
+  Damage: 15
   Speed: 3
   AttackRange: 100
   AttackCoolTime: 1.175

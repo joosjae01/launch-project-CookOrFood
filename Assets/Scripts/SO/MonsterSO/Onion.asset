@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Onion
   m_EditorClassIdentifier: Assembly-CSharp::MonsterSO
   Name: Onion
-  Damage: 15
+  Damage: 25
   Speed: 3
   AttackRange: 5
   AttackCoolTime: 1
-  MaxHealth: 60
+  MaxHealth: 80
