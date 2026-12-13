@@ -14,4 +14,7 @@ public interface ISoundService
     
     public void ToggleBgmMuted(bool mute);
     public void ToggleSfxMuted(bool mute);
+
+    public float BgmVolume { get; }
+    public float SfxVolume { get; }
 }

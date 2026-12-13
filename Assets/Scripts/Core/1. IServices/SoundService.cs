@@ -7,6 +7,9 @@ public class SoundService : MonoBehaviour, ISoundService
 
     private void Awake() => Register();
     private void OnDestroy() => Unregister();
+    
+    public float BgmVolume {get => _bgmSource.volume;}
+    public float SfxVolume {get => _sfxSource.volume;}
 
     public bool IsSfxMute
     {
