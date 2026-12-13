@@ -11,54 +11,48 @@ public class PauseCanvasController : MonoBehaviour
     [SerializeField] private Button _resumeButton;
     [SerializeField] private GameObject _pausePanel;
     [SerializeField] private SoundUIController _soundUIController;
+    [SerializeField] private SceneTypeSO _sceneTypeSO;
     
     private ButtonSoundController _buttonSoundController;
     private IGameService  _gameService;
-
-    private void OnEnable()
-    {
-        BindEvents();
-    }
 
     private void Start()
     {
         GetServices();
         ClosePanel();
+        BindEvents();
     }
     
-    private void OnDisable()
-    {
-        UnbindEvents();
-    }
+    private void OnDestroy() => UnbindEvents();
     
     private void BindEvents()
     {
         _soundButton.onClick.AddListener(_soundUIController.OpenPanel);
         _pauseButton.onClick.AddListener(OpenPanel);
+        _resumeButton.onClick.AddListener(ClosePanel);
+        
         _pauseButton.onClick.AddListener(_gameService.Pause);
         _resumeButton.onClick.AddListener(_gameService.Resume);
-        _resumeButton.onClick.AddListener(ClosePanel);
-        if (_buttonSoundController != null)
+        
+        _lobbyButton.onClick.AddListener(() => _gameService.ChangeScene(_sceneTypeSO));
+        _lobbyButton.onClick.AddListener(() => _gameService.Resume());
+        
+        if (_buttonSoundController == null)
         {
-            _pauseButton.onClick.AddListener(_buttonSoundController.PlayButtonSound);
-            _soundButton.onClick.AddListener(_buttonSoundController.PlayButtonSound);
-            _resumeButton.onClick.AddListener(_buttonSoundController.PlayButtonSound);
+            _buttonSoundController = ServiceLocator.Get<ButtonSoundController>();
         }
+        _pauseButton.onClick.AddListener(_buttonSoundController.PlayButtonSound);
+        _soundButton.onClick.AddListener(_buttonSoundController.PlayButtonSound);
+        _resumeButton.onClick.AddListener(_buttonSoundController.PlayButtonSound);
+        _lobbyButton.onClick.AddListener(_buttonSoundController.PlayButtonSound);
     }
 
     private void UnbindEvents()
     {
-        _soundButton.onClick.RemoveListener(_soundUIController.OpenPanel);
-        _pauseButton.onClick.RemoveListener(_gameService.Pause);
-        _pauseButton.onClick.RemoveListener(OpenPanel);
-        _resumeButton.onClick.RemoveListener(_gameService.Resume);
-        _resumeButton.onClick.RemoveListener(ClosePanel);
-        if (_buttonSoundController != null)
-        {
-            _pauseButton.onClick.RemoveListener(_buttonSoundController.PlayButtonSound);
-            _soundButton.onClick.RemoveListener(_buttonSoundController.PlayButtonSound);
-            _resumeButton.onClick.RemoveListener(_buttonSoundController.PlayButtonSound);
-        }
+        _soundButton.onClick.RemoveAllListeners();
+        _pauseButton.onClick.RemoveAllListeners();
+        _resumeButton.onClick.RemoveAllListeners();
+        _lobbyButton.onClick.RemoveAllListeners();
     }
 
     private void GetServices()
