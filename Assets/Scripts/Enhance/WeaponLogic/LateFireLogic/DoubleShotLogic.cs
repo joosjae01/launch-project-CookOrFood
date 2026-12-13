@@ -10,7 +10,6 @@ public class DoubleShotLogic : LateFireLogicEnhance
     {
         ServiceLocator.Get<IDelayService>().Run(_delay, () =>
         {
-            ServiceLocator.Get<PlayerController>().transform.LookAt(weaponData.CurrentTarget.transform.position);
             weaponData.OnFired?.Invoke(muzzlePoint, false, weaponData.Prefab);
         });
     }
