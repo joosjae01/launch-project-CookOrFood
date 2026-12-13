@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7629405354514526481}
   - component: {fileID: 7622206370337670125}
   m_Layer: 5
-  m_Name: SoundCanvas
+  m_Name: SoundOptionCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
