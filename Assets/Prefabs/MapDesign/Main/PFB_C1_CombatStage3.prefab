@@ -2319,7 +2319,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4110394823790018896, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
       propertyPath: m_Size.x
-      value: 0.8853367
+      value: 0.98827153
       objectReference: {fileID: 0}
     - target: {fileID: 4110394823790018896, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
       propertyPath: m_Size.y
@@ -2331,7 +2331,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4110394823790018896, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
       propertyPath: m_Center.x
-      value: 0.002117141
+      value: 0.0014841357
       objectReference: {fileID: 0}
     - target: {fileID: 4110394823790018896, guid: e07f9997273e57d46a6383cf23ea0b57, type: 3}
       propertyPath: m_Center.y
@@ -3767,7 +3767,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.13333334
+  m_VoxelSize: 0.2
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: c54988bfd4f7d1f4d9703dca6286f2a6, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 6033ce6dc9d402b42a4da9bb7f0b85c9, type: 2}
   m_BuildHeightMesh: 0
