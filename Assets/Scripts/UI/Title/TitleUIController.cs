@@ -12,6 +12,7 @@ public class TitleUIController : MonoBehaviour
     private IGameService _gameService;
     private IFadeService _fadeService;
     private ISoundService _soundService;
+    private ButtonSoundController _buttonSound;
 
     private void OnEnable() => BindEvents();
     private void Start()
@@ -30,18 +31,23 @@ public class TitleUIController : MonoBehaviour
         _gameService = ServiceLocator.Get<IGameService>();
         _fadeService = ServiceLocator.Get<IFadeService>();
         _soundService = ServiceLocator.Get<ISoundService>();
+        _buttonSound = ServiceLocator.Get<ButtonSoundController>();
     }
 
     private void BindEvents()
     {
         _startButton.onClick.AddListener(GoToLobby);
+        _startButton.onClick.AddListener(() => _buttonSound.PlayButtonSound());
         _creditButton.onClick.AddListener(ActiveCredit);
+        _creditButton.onClick.AddListener(() => _buttonSound.PlayButtonSound());
     }
 
     private void UnbindEvents()
     {
         _startButton.onClick.RemoveListener(GoToLobby);
+        _startButton.onClick.RemoveListener(() => _buttonSound.PlayButtonSound());
         _creditButton.onClick.RemoveListener(ActiveCredit);
+        _creditButton.onClick.RemoveListener(() => _buttonSound.PlayButtonSound());
     }
 
     private void FadeInOut() => _fadeService.FadeOut(1.5f);
