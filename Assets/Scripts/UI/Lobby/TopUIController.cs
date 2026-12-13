@@ -4,7 +4,7 @@ using UnityEngine.UI;
 public class TopUIController : MonoBehaviour
 {
     [SerializeField] private Button _settingButton;
-    [SerializeField] SoundUIController _soundOptionPanel;
+    [SerializeField] private SoundUIController _soundOptionPanel;
     
     private ButtonSoundController  _buttonSoundController;
 
