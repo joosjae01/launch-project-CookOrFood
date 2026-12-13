@@ -9,6 +9,7 @@ public class SoundUIController : MonoBehaviour
     [SerializeField] private Slider _sfxSlider;
     [SerializeField] private Toggle _bgmMuteToggle;
     [SerializeField] private Toggle _sfxMuteToggle;
+    [SerializeField] private Button _closeButton;
     
     private SoundService _soundService;
 
@@ -18,6 +19,7 @@ public class SoundUIController : MonoBehaviour
         _sfxSlider.onValueChanged.AddListener(SetSFXVolme);
         _bgmMuteToggle.onValueChanged.AddListener(ToggleBgmMuted);
         _sfxMuteToggle.onValueChanged.AddListener(ToggleSfxMuted);
+        _closeButton.onClick.AddListener(ClosePanel);
     }
     
     private void Start()
@@ -31,6 +33,7 @@ public class SoundUIController : MonoBehaviour
         _sfxSlider.onValueChanged.RemoveListener(SetSFXVolme);
         _bgmMuteToggle.onValueChanged.RemoveListener(ToggleBgmMuted);
         _sfxMuteToggle.onValueChanged.RemoveListener(ToggleSfxMuted);
+        _closeButton.onClick.RemoveListener(ClosePanel);
     }
 
     public void SetBgmVolme(float volume)
@@ -51,5 +54,15 @@ public class SoundUIController : MonoBehaviour
     public void ToggleSfxMuted(bool state)
     {
         _soundService.ToggleSfxMuted(state);
+    }
+
+    public void OpenPanel()
+    {
+        transform.gameObject.SetActive(true);
+    }
+
+    private void ClosePanel()
+    {
+        transform.gameObject.SetActive(false);
     }
 }
