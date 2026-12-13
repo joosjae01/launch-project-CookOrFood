@@ -30,11 +30,13 @@ public class MonsterProjectile : MonoBehaviour, IPoolable
     
     private void OnEnable()
     {
+        BindStageEnterEvent();
         StartReturnRoutine();
     }
 
     private void OnDisable()
     {
+        UnbindStageEnterEvent();
         StopReturnRoutine();
     }
 
@@ -56,11 +58,15 @@ public class MonsterProjectile : MonoBehaviour, IPoolable
         }
     }
 
-    // ----------------------------------
+    // ---------- Private Method ----------
 
-    private void CacheComponents()
+    private void StageStarted()
     {
-        _waitForReturn = new WaitForSeconds(_lifeTime);
+        if (gameObject.activeSelf)
+        {
+            StopReturnRoutine();
+            ReturnToPool();
+        }
     }
     
     private void StartReturnRoutine()
@@ -85,5 +91,20 @@ public class MonsterProjectile : MonoBehaviour, IPoolable
     public void ReturnToPool()
     {
         Source.Push(this);
+    }
+    
+    private void CacheComponents()
+    {
+        _waitForReturn = new WaitForSeconds(_lifeTime);
+    }
+
+    private void BindStageEnterEvent()
+    {
+        StageManager.Instance.OnEntered += StageStarted;
+    }
+    
+    private void UnbindStageEnterEvent()
+    {
+        StageManager.Instance.OnEntered -= StageStarted;
     }
 }
