@@ -40,6 +40,7 @@ public class StageManager : SingletonBehaviour<StageManager>
     // TODO 추후 챕터 추가 시에 현재 ChapterIndex 받아올 변수
     [HideInInspector] public int CurrentChapterIndex;
     [HideInInspector] public int CombatStageIndex; // StageSO 분류용
+    public int CurrentStageIndex => _stageIndex; 
 
     // ---------- Event Method ----------
     
@@ -50,6 +51,9 @@ public class StageManager : SingletonBehaviour<StageManager>
         InitStages();
         _stageIndex = 0;
         CombatStageIndex = 0;
+        
+        // TODO 추후 로비씬에서 ChapterIndex 받게되면 제거필요
+        CurrentChapterIndex = 1;
     }
 
     private void Start()
@@ -109,8 +113,6 @@ public class StageManager : SingletonBehaviour<StageManager>
         OnEntered?.Invoke();
         
         _player.transform.position = _currentStage.PlayerSpawnPoint.position;
-        
-        _stageIndex++;
     }
 
     private StageBase SetStage()
@@ -160,7 +162,7 @@ public class StageManager : SingletonBehaviour<StageManager>
     // 챕터별 ChapterSO 반환해주는 함수
     private SO_ChapterData GetChapterMonsterList()
     {
-        return _chapterDatas[CurrentChapterIndex];
+        return _chapterDatas[CurrentChapterIndex - 1]; // Chapter시작이 0이 아닌 1부터 시작
     }
     
     // ---------- Public Method ----------
@@ -178,6 +180,7 @@ public class StageManager : SingletonBehaviour<StageManager>
         // TODO 페이드아웃
         
         _currentStage.Exit();
+        _stageIndex++;
         OnExited?.Invoke();
 
         // TODO 페이드인
