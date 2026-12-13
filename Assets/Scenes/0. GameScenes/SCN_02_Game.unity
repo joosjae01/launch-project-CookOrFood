@@ -919,20 +919,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5469461505336957281, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
-      propertyPath: _healthRange
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 5469461505336957281, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: _slotMachine
       value: 
       objectReference: {fileID: 426278420}
     - target: {fileID: 5631423633712102439, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: m_Name
       value: UI_Test_Devil
-      objectReference: {fileID: 0}
-    - target: {fileID: 5631423633712102439, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2337,10 +2329,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI_Test_Angel
       objectReference: {fileID: 0}
-    - target: {fileID: 7866785165981297300, guid: ec862e35658481a41a845904bc01976a, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8722099737392528777, guid: ec862e35658481a41a845904bc01976a, type: 3}
       propertyPath: _slotMacihne
       value: 
@@ -2374,7 +2362,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9153765659262836727, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9153765659262836727, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2382,7 +2370,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9153765659262836727, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -3.38
       objectReference: {fileID: 0}
     - target: {fileID: 9153765659262836727, guid: 93b6042b732f40240bce3168f85b7e2a, type: 3}
       propertyPath: m_LocalRotation.w
