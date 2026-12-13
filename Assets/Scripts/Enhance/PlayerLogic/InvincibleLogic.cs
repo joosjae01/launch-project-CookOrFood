@@ -14,12 +14,11 @@ public class InvincibleLogic : PlayerUpdateEnhance
 
         effectService.PlayAura(_vfx, data.transform);
         data.IsInvincible.Value = true;
-        Debug.Log("무적");
+        
         delayService.Run(_duration, () =>
         {
             data.IsInvincible.Value = false;
             effectService.StopAura(_vfx, data.transform);
-            Debug.Log("무적 끝");
         });
     }
 

@@ -28,7 +28,6 @@ public class OnionRushAttack : AttackBase
         {
             _isCollided = true;
             collision.gameObject.GetComponent<IDamageable>().TakeDamage(_monster.Data.Damage);   
-            Debug.Log($"데미지 : {_monster.Data.Damage}");
         }
         else if (_wallLayer.Contains(collision.gameObject))
         {
