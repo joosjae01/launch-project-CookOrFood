@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponMultiflier
   Name: "\uB178\uB9BC\uC218"
   Desc: "\uACF5\uACA9\uC18D\uB3C4- \uCE58\uBA85\uD655\uB960++"
-  EnhanceImage: {fileID: 0}
+  EnhanceImage: {fileID: -1859838029, guid: ab9457ee94d8d4642820824aff619f99, type: 3}
   Grade: 3
   CanOverlap: 0
   CanCoExist: 1

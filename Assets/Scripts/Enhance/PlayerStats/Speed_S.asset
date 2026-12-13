@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAdditionEnhance
   Name: "\uC774\uB3D9 \uC18D\uB3C4 (\uC18C)"
   Desc: "\uC18D\uB3C4+"
-  EnhanceImage: {fileID: 0}
+  EnhanceImage: {fileID: -299778751, guid: ab9457ee94d8d4642820824aff619f99, type: 3}
   Grade: 0
   CanOverlap: 1
   CanCoExist: 1
