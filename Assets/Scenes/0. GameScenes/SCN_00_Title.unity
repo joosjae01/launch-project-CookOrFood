@@ -2432,6 +2432,7 @@ GameObject:
   - component: {fileID: 1958452005}
   - component: {fileID: 1958452008}
   - component: {fileID: 1958452009}
+  - component: {fileID: 1958452010}
   m_Layer: 0
   m_Name: BootServiceContainer
   m_TagString: Untagged
@@ -2451,6 +2452,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad750d5e0361ac34c98de8b70007a42e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BootServiceContainer
+  _fadeService: {fileID: 1958452009}
+  _soundService: {fileID: 1958452008}
 --- !u!4 &1958452006
 Transform:
   m_ObjectHideFlags: 0
@@ -2496,6 +2499,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FadeService
   _fadePrefab: {fileID: 4031823242956434654, guid: 85ac68369d22f584ba13252c510d18ff, type: 3}
   _smooth: 0.05
+--- !u!114 &1958452010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1958452004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fd046acf6246824cb5c7b24569e6d72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSoundController
+  _buttonSfx: {fileID: 8300000, guid: ba4852cb10846f643b76081343b6157d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
