@@ -534,7 +534,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC7AC\uC2DC\uC791"
+  m_text: "\uC7AC\uAC1C\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
   m_sharedMaterial: {fileID: -5522393314215367699, guid: 7999487f9b2a05b49b7e25e2a5c963be, type: 2}
@@ -1685,7 +1685,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -75, y: -130}
+  m_AnchoredPosition: {x: -80, y: -160}
   m_SizeDelta: {x: 110, y: 110}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1375974690
@@ -4510,16 +4510,16 @@ SceneRoots:
   - {fileID: 1159035407}
   - {fileID: 379589733}
   - {fileID: 1901737958}
-  - {fileID: 1406834579}
-  - {fileID: 1921496542861716739}
   - {fileID: 1868216108}
   - {fileID: 1529293753}
-  - {fileID: 131812076}
-  - {fileID: 1772400159}
   - {fileID: 591089984}
   - {fileID: 482764569}
   - {fileID: 297307567}
   - {fileID: 1347714134}
   - {fileID: 2104727178}
+  - {fileID: 1772400159}
   - {fileID: 807844701}
+  - {fileID: 1406834579}
+  - {fileID: 1921496542861716739}
   - {fileID: 1562554347}
+  - {fileID: 131812076}
