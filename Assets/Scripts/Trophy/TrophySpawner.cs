@@ -51,6 +51,8 @@ public class TrophySpawner : MonoBehaviour
     {
         if(StageManager.Instance.CurrentStage.RemainMonsterList.Count <= 0)
         {
+            StageManager.Instance.OnAllMonsterDead?.Invoke();
+            
             foreach(ICollectable trophy in _currentTrophies)
             {
                 if (trophy is ExpShard)
