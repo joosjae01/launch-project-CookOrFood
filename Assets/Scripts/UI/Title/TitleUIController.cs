@@ -5,7 +5,9 @@ public class TitleUIController : MonoBehaviour
 {
     [SerializeField] private Button _startButton;
     [SerializeField] private Button _creditButton;
+    [SerializeField] private Button _settingsButton;
     [SerializeField] private GameObject _credit;
+    [SerializeField] private SoundUIController _soundOption;
     [SerializeField] private SceneTypeSO _sceneTypeSO;
     [SerializeField] private AudioClip _titleBgm;
 
@@ -40,6 +42,8 @@ public class TitleUIController : MonoBehaviour
         _startButton.onClick.AddListener(() => _buttonSound.PlayButtonSound());
         _creditButton.onClick.AddListener(ActiveCredit);
         _creditButton.onClick.AddListener(() => _buttonSound.PlayButtonSound());
+        _settingsButton.onClick.AddListener(_soundOption.OpenPanel);
+        _settingsButton.onClick.AddListener(() => _buttonSound.PlayButtonSound());
     }
 
     private void UnbindEvents()
@@ -48,6 +52,8 @@ public class TitleUIController : MonoBehaviour
         _startButton.onClick.RemoveListener(() => _buttonSound.PlayButtonSound());
         _creditButton.onClick.RemoveListener(ActiveCredit);
         _creditButton.onClick.RemoveListener(() => _buttonSound.PlayButtonSound());
+        _settingsButton.onClick.RemoveListener(_soundOption.OpenPanel);
+        _settingsButton.onClick.RemoveListener(() => _buttonSound.PlayButtonSound());
     }
 
     private void FadeInOut() => _fadeService.FadeOut(1.5f);

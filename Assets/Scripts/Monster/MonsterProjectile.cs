@@ -105,6 +105,7 @@ public class MonsterProjectile : MonoBehaviour, IPoolable
     
     private void UnbindStageEnterEvent()
     {
+        if(StageManager.Instance == null) return;
         StageManager.Instance.OnAllMonsterDead -= StageStarted;
     }
 }
