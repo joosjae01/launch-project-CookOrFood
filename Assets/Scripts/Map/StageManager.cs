@@ -34,6 +34,7 @@ public class StageManager : SingletonBehaviour<StageManager>
     public Action OnAngelExited;
     public Action OnDevilExited;
     public Action OnRouletteExited;
+    public Action OnAllMonsterDead;
     public Action<MonsterController> OnBossStageEntered;
     public Action OnBossDead;
     

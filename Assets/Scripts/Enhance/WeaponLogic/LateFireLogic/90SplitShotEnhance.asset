@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SplitShotLogic
   Name: "\uBD84\uC5F4(\uC9C1\uAC01)"
   Desc: "\uD22C\uC0AC\uCCB4 \uBD84\uC5F4"
-  EnhanceImage: {fileID: -751509450, guid: e4489699299f7f24da8a9c3fc152342c, type: 3}
+  EnhanceImage: {fileID: 297948273, guid: 97da1d5f5ee8177419b0996b3d1af231, type: 3}
   Grade: 2
   CanOverlap: 0
   CanCoExist: 1

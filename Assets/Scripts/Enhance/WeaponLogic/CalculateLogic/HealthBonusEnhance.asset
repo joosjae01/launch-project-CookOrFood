@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FullHealthBonusLogic
   Name: "\uB9CC\uBCF5"
   Desc: "\uCCB4\uB825\uC774 \uAC00\uB4DD \uCC28\uBA74 \uB300\uBBF8\uC9C0 \uC0C1\uC2B9"
-  EnhanceImage: {fileID: 0}
+  EnhanceImage: {fileID: -1366101980, guid: ab9457ee94d8d4642820824aff619f99, type: 3}
   Grade: 2
   CanOverlap: 0
   CanCoExist: 1

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponAdditionIncrease
   Name: "\uCE58\uBA85\uC801"
   Desc: "\uCE58\uBA85 \uD655\uB960++ \uCE58\uBA85 \uD53C\uD574+"
-  EnhanceImage: {fileID: 0}
+  EnhanceImage: {fileID: -1976948888, guid: ab9457ee94d8d4642820824aff619f99, type: 3}
   Grade: 2
   CanOverlap: 1
   CanCoExist: 1

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TrueDamageEnhanceLogic
   Name: "\uCD94\uAC00 \uB300\uBBF8\uC9C0"
   Desc: "\uACE0\uC815 \uD53C\uD574 \uC0C1\uC2B9"
-  EnhanceImage: {fileID: 0}
+  EnhanceImage: {fileID: -1325909843, guid: 97da1d5f5ee8177419b0996b3d1af231, type: 3}
   Grade: 3
   CanOverlap: 1
   CanCoExist: 1

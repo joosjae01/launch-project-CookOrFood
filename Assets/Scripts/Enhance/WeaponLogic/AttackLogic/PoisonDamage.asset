@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DotAttackLogic
   Name: "\uC911\uB3C5"
   Desc: "\uC911\uB3C5 \uD53C\uD574+"
-  EnhanceImage: {fileID: 1832948525, guid: e4489699299f7f24da8a9c3fc152342c, type: 3}
+  EnhanceImage: {fileID: -1341073087, guid: ab9457ee94d8d4642820824aff619f99, type: 3}
   Grade: 1
   CanOverlap: 0
   CanCoExist: 1
