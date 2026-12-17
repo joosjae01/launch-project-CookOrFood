@@ -87,9 +87,7 @@ public class ProjectileController : MonoBehaviour, IPoolable
 
     private IEnumerator ReturnRoutine()
     {
-        Debug.Log($"{name} : 코루틴 시작");
         yield return WaitCache.GetWait(_projectileData.LifeTime);
-        Debug.Log($"{name} : 코루틴 종료");
         ReturnToPool();
     }
 
@@ -107,7 +105,6 @@ public class ProjectileController : MonoBehaviour, IPoolable
 
     private void Init()
     {
-        Debug.Log($"{name} : 진입 발생");
         WeaponData = ServiceLocator.Get<WeaponData>();
         _playerData = ServiceLocator.Get<PlayerData>();
         _projectileData = ServiceLocator.Get<ProjectileData>();
