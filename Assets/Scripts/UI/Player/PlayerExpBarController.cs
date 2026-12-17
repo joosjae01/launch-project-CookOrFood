@@ -19,7 +19,7 @@ public class PlayerExpBarController : MonoBehaviour
 
     private void RefreshFillBar(float value)
     {
-        _fillBar.fillAmount = value / 100.0f;
+        _fillBar.fillAmount = _playerData.CurrentExp.Value / 100.0f;
     }
 
     private void RefreshLevelText(int value)

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerData : MonoBehaviour
 {
-    public readonly float MAX_EXP = 100f; // 레벨 업 하기 위한 최대 경험치
+    public readonly float MAX_EXP = 100.0f; // 레벨 업 하기 위한 최대 경험치
     public readonly int MAX_LEVEL = 20; // 최대 레벨
 
     [Header("초기 최대 체력 설정 값")]
