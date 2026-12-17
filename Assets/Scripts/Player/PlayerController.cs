@@ -76,7 +76,7 @@ public class PlayerController : MonoBehaviour, IDamageable
             if (_playerData.CurrentExp.Value >= _playerData.MAX_EXP)
             {
                 _playerData.CurrentLevel.Value++;
-                _playerData.CurrentExp.Value = 0.0f;
+                _playerData.CurrentExp.Value %= _playerData.MAX_EXP;
             }
         }
         else if (_playerData.CurrentLevel.Value == _playerData.MAX_LEVEL)
