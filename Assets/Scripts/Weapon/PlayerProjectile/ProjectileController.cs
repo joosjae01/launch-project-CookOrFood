@@ -1,5 +1,4 @@
 using System.Collections;
-using TMPro;
 using UnityEngine;
 
 public class ProjectileController : MonoBehaviour, IPoolable
@@ -14,7 +13,6 @@ public class ProjectileController : MonoBehaviour, IPoolable
     [SerializeField] private ProjectileData _projectileData;
 
     private Coroutine _returnRoutine;
-    private WaitForSeconds _waitForReturn;
 
     private IDamageable _target;
     private PlayerData _playerData;
@@ -25,11 +23,14 @@ public class ProjectileController : MonoBehaviour, IPoolable
     public ObjectPool Source { get; set; }
     public WeaponData WeaponData;
 
-    private void Start() => Init();
+    private void Awake()
+    {
+        gameObject.SetActive(false);
+        Init();
+    }
     private void OnEnable()
     {
         StartReturnRoutine();
-        
         StageManager.Instance.OnExited += ReturnToPool;
     }
     private void OnDisable()
@@ -71,7 +72,7 @@ public class ProjectileController : MonoBehaviour, IPoolable
         ReturnToPool();
     }
 
-    private void StartReturnRoutine()
+    public void StartReturnRoutine()
     {
         if (_returnRoutine != null) return;
         _returnRoutine = StartCoroutine(ReturnRoutine());
@@ -86,7 +87,9 @@ public class ProjectileController : MonoBehaviour, IPoolable
 
     private IEnumerator ReturnRoutine()
     {
-        yield return _waitForReturn;
+        Debug.Log($"{name} : 코루틴 시작");
+        yield return WaitCache.GetWait(_projectileData.LifeTime);
+        Debug.Log($"{name} : 코루틴 종료");
         ReturnToPool();
     }
 
@@ -104,10 +107,10 @@ public class ProjectileController : MonoBehaviour, IPoolable
 
     private void Init()
     {
+        Debug.Log($"{name} : 진입 발생");
         WeaponData = ServiceLocator.Get<WeaponData>();
         _playerData = ServiceLocator.Get<PlayerData>();
         _projectileData = ServiceLocator.Get<ProjectileData>();
         _damageContext = new(WeaponData);
-        _waitForReturn = WaitCache.GetWait(_projectileData.LifeTime);
     }
 }
