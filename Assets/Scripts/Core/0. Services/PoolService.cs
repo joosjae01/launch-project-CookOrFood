@@ -8,8 +8,12 @@ public class PoolService : MonoBehaviour, IPoolService
 
     private void Awake()
     {
-        Init();
         RegisterService();
+    }
+
+    private void Start()
+    {
+        Init();
     }
 
     private void OnDestroy()
