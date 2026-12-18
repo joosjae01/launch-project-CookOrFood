@@ -138,8 +138,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8475ee3d5b9ff7e41a520acb76f0d163
+      spriteID: d3f2b1190516ef847a24057d25b9fbd1
       internalID: 313114472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lobby_tab_sliced_icon_1
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 252
+        width: 12
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d6149ccdd4f49e4abad1b184521bd69
+      internalID: 1838391977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lobby_tab_sliced_icon_2
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 246
+        width: 4
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8cd00d099fcc624bab38ed5baa957d8
+      internalID: -1810922726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lobby_tab_sliced_icon_3
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 234
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff9d627e95651d74dadef22cb27781ed
+      internalID: 1266409704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lobby_tab_sliced_icon_4
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 0
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26f5bce6a2965814db74ebe66fdc9e96
+      internalID: -842705345
       vertices: []
       indices: 
       edges: []
@@ -163,6 +251,10 @@ TextureImporter:
         value: '{"sliceOnImport":true,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       lobby_tab_sliced_icon_0: 313114472
+      lobby_tab_sliced_icon_1: 1838391977
+      lobby_tab_sliced_icon_2: -1810922726
+      lobby_tab_sliced_icon_3: 1266409704
+      lobby_tab_sliced_icon_4: -842705345
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
