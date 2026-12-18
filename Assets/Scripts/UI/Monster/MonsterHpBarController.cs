@@ -29,9 +29,6 @@ public class MonsterHpBarController : MonoBehaviour
 
     private void Update()
     {
-        transform.forward = Vector3.back;
-        transform.eulerAngles = new Vector3(-45f, transform.rotation.eulerAngles.y, 0f);
-        
         if (!_isSecondBarChanging) return;
         
         ChangeSecondHpBar();

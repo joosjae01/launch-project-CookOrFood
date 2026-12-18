@@ -32,7 +32,6 @@ public class TutorialStage : CombatStageBase
             monster.gameObject.SetActive(true);
             monster.Data.OnKilled += MonsterDead;
             monster.BehaviorAgent.Restart();
-            //monster.NavMeshAgent.
             RemainMonsterList.Add(monster);
         }
     }
