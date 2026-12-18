@@ -62,7 +62,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -17.71179}
-  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2589454834082043827}
@@ -225,15 +225,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: e5c60cd14be874043a2a90ab05f01640, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2
+      value: 1.4
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: e5c60cd14be874043a2a90ab05f01640, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2
+      value: 1.4
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: e5c60cd14be874043a2a90ab05f01640, type: 3}
       propertyPath: m_LocalScale.z
-      value: 2
+      value: 1.4
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: e5c60cd14be874043a2a90ab05f01640, type: 3}
       propertyPath: m_LocalPosition.x
@@ -488,15 +488,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 676970786841531923, guid: bbd2d8210c006ab4bac6f5740a576b9b, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.4999999
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 676970786841531923, guid: bbd2d8210c006ab4bac6f5740a576b9b, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.4999999
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 676970786841531923, guid: bbd2d8210c006ab4bac6f5740a576b9b, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.4999999
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 676970786841531923, guid: bbd2d8210c006ab4bac6f5740a576b9b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -569,10 +569,31 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1292875918960282578, guid: bbd2d8210c006ab4bac6f5740a576b9b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3275831877183679345}
   m_SourcePrefab: {fileID: 100100000, guid: bbd2d8210c006ab4bac6f5740a576b9b, type: 3}
 --- !u!224 &2464914938503462393 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 676970786841531923, guid: bbd2d8210c006ab4bac6f5740a576b9b, type: 3}
   m_PrefabInstance: {fileID: 3121054240304065514}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4224659608108802104 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1292875918960282578, guid: bbd2d8210c006ab4bac6f5740a576b9b, type: 3}
+  m_PrefabInstance: {fileID: 3121054240304065514}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3275831877183679345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4224659608108802104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cf2b33d451300443b4c42675e8a0e43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConstantSizeUI
+  _fixedScale: 0.05
