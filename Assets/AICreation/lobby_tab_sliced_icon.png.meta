@@ -126,10 +126,10 @@ TextureImporter:
       name: lobby_tab_sliced_icon_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 2
-        width: 1021
-        height: 253
+        x: 0
+        y: 0
+        width: 1024
+        height: 256
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -138,7 +138,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3f2b1190516ef847a24057d25b9fbd1
+      spriteID: a15371a9748cea14584c8900bee58c6c
       internalID: 313114472
       vertices: []
       indices: 
@@ -160,7 +160,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2d6149ccdd4f49e4abad1b184521bd69
+      spriteID: 1ed613426ce46fb48a3e8c495d5fe8f0
       internalID: 1838391977
       vertices: []
       indices: 
@@ -182,7 +182,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b8cd00d099fcc624bab38ed5baa957d8
+      spriteID: ac676e33c189631478da49ae3eb5912e
       internalID: -1810922726
       vertices: []
       indices: 
@@ -204,7 +204,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ff9d627e95651d74dadef22cb27781ed
+      spriteID: 9d91485f3a4cc3c4687a9b9a48e49348
       internalID: 1266409704
       vertices: []
       indices: 
@@ -226,7 +226,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 26f5bce6a2965814db74ebe66fdc9e96
+      spriteID: 595d0bbe4513d1e4db6ee017f5de4fd0
       internalID: -842705345
       vertices: []
       indices: 
