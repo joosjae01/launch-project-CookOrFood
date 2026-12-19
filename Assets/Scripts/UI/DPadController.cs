@@ -12,13 +12,18 @@ public class DPadController : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     [Range(0.0f, 1.0f)][SerializeField] private float _alpha;
 
     private Vector2 _defaultPosition;
+    private RectTransform _baseParent;
     private IGameService _gameService;
 
     private void Start() => Init();
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        _stickBase.position = eventData.position;
+        if(RectTransformUtility.ScreenPointToLocalPointInRectangle(_baseParent, eventData.position,  eventData.pressEventCamera, out Vector2 localPoint))
+        {
+            _stickBase.localPosition = localPoint;
+        }
+
         if(!_gameService.IsPaused) _canvasGroup.alpha = _alpha;
         _stick.OnPointerDown(eventData);
     }
@@ -38,6 +43,7 @@ public class DPadController : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     private void Init()
     {
         _gameService = ServiceLocator.Get<IGameService>();
+        _baseParent = (RectTransform)_stickBase.parent;
         _defaultPosition = _stickBase.anchoredPosition;
         _stickBase.gameObject.SetActive(true);
         _canvasGroup.alpha = 0.0f;
