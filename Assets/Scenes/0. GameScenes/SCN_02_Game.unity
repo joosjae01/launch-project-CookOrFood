@@ -2364,6 +2364,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4274808428255929743, guid: a11dcba959d9d8c46888680b89a6f32a, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4274808428255929743, guid: a11dcba959d9d8c46888680b89a6f32a, type: 3}
       propertyPath: m_PlaneDistance
       value: 1
       objectReference: {fileID: 0}
