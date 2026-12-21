@@ -8,6 +8,7 @@ public class BootServiceContainer : MonoBehaviour
     private void Awake()
     {
         if (!SetDontDestroy()) return;
+        Application.targetFrameRate = 60;
         CacheDependencies();
         Register();
     }
