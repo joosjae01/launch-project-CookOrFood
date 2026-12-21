@@ -252,6 +252,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 339192913986128950, guid: f65a92647c1456644acc5c919faefed8, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 339192913986128950, guid: f65a92647c1456644acc5c919faefed8, type: 3}
       propertyPath: m_PlaneDistance
       value: 1
       objectReference: {fileID: 0}
@@ -1271,6 +1275,10 @@ PrefabInstance:
     - target: {fileID: 7013371935882039191, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: m_RenderMode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7013371935882039191, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7013371935882039191, guid: 477456280a6d55b41bfda6e7065f677f, type: 3}
       propertyPath: m_PlaneDistance
@@ -2618,7 +2626,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_TargetDisplay: 0
 --- !u!224 &1772400159
 RectTransform:
@@ -3330,6 +3338,10 @@ PrefabInstance:
     - target: {fileID: 1806544965884300975, guid: ec862e35658481a41a845904bc01976a, type: 3}
       propertyPath: m_RenderMode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1806544965884300975, guid: ec862e35658481a41a845904bc01976a, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1806544965884300975, guid: ec862e35658481a41a845904bc01976a, type: 3}
       propertyPath: m_PlaneDistance
@@ -4073,6 +4085,10 @@ PrefabInstance:
     - target: {fileID: 2722916319875095825, guid: 7f6d93770072a2d45aa6d999005eaf65, type: 3}
       propertyPath: m_RenderMode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2722916319875095825, guid: 7f6d93770072a2d45aa6d999005eaf65, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2722916319875095825, guid: 7f6d93770072a2d45aa6d999005eaf65, type: 3}
       propertyPath: m_PlaneDistance
