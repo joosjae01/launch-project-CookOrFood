@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 594b9b1df7b0e564abdb7d1b9d400d58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExpShard
-  _expAmount: 20
+  _expAmount: 67
   _moveSpeed: 3.5
   _distance: 1
   _trailRenderer: {fileID: 9021674375024178175}
